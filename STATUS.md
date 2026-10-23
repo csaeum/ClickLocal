@@ -40,6 +40,10 @@ Automation-, Theme-, Redirect- und MCP-Bundle.
   Docker-Dateien aus den Vorlagen übernehmen.
 - Kein Node auf dem Server. Assets werden immer lokal oder in CI gebaut.
 - `config/jwt/*.pem` (MCP/OAuth-Schlüssel) und `.env.local` niemals committen.
+- `APP_SECRET` ist in `.env` absichtlich leer, `.env.dev` enthält nur einen
+  Dev-Platzhalter. Auf dem Server **immer** ein eigenes, zufälliges
+  `APP_SECRET` in `.env.local` setzen, sonst bricht Sulu ab (leerer Key) bzw.
+  nutzt einen öffentlich bekannten Wert.
 - Das Tailwind-Theme-Bundle läuft auf dem Dev-Branch `feat/3.0.0`. Vor dem
   Go-live auf ein getaggtes `^3.0` umstellen.
 - `serverVersion` in der Produktions-`DATABASE_URL`: `10.6.23-MariaDB`.

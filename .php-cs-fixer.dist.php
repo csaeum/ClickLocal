@@ -8,7 +8,7 @@ use PhpCsFixer\Finder;
 $finder = (new Finder())
     ->in(__DIR__)
     ->ignoreDotFiles(false)
-    ->exclude('var')
+    ->exclude(['var', '.ddev'])
     ->notPath([
         'config/bundles.php',
         'config/reference.php',
