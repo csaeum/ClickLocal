@@ -10,13 +10,12 @@ Umsetzungsschritt 4 begonnen: Tailwind-Theme-Bundle `dev-feat/3.0.0`
 lokal ausgeführt, Website- und Admin-Assets gebaut. Arbeits-Branch ist
 `feature/sulu-setup`.
 
-**Nächster Schritt:** Schritt 4 ist abgeschlossen (Form-, Automation-, Theme-
-und Redirect-Bundle sind installiert und migriert). Jetzt das Issue zum
-FK-Fehler an `sulu/SuluFormBundle` melden, danach Schritt 5: MCP-Bundle
-(`sulu/mcp-bundle:1.0.0-RC4`, mit JWT-Schlüsseln, `OAUTH_*`-Variablen und Security).
-Das Website-CSS wird erst mit den Bundle-Templates eingebunden (Schritt 6,
-Webspace `wunschschreiner`). Das Skeleton-`base.html.twig` hat keine
-`encore_entry_link_tags`.
+**Nächster Schritt:** Auf `feature/mcp-bundle` ist das MCP-Bundle installiert,
+konfiguriert und migriert (`/admin/mcp` liefert ohne Token 401). Jetzt Schritt 8:
+echte Verbindung mit Claude Code testen (OAuth über den Sulu-Admin, Consent,
+`sulu_ping`, `sulu_page_list`). Danach `feature/mcp-bundle` in
+`feature/sulu-setup` übernehmen und mit Schritt 6 weitermachen (Webspace
+`wunschschreiner`, Theme). Alle Installationsbefehle stehen in `docs/installation.md`.
 
 **Blocker / Offene Fragen:**
 - Ist `pdo_sqlite` auf All-Inkl verfügbar (SEAL Loupe Adapter)? Per SSH mit
@@ -24,6 +23,11 @@ Webspace `wunschschreiner`). Das Skeleton-`base.html.twig` hat keine
 - Läuft der MCP-Server (Streamable HTTP + OAuth) auf dem All-Inkl-Webspace?
 
 **Stolperfallen:**
+- `config/routes.yaml` des Symfony-7.4-Skeletons lud mit `routing.controllers`
+  auch Bundle-Controller ohne Prefix (MCP-Register/Consent landeten unter
+  `/mcp/…`). Jetzt wird nur `src/Controller/` geladen und das Tailwind-Bundle
+  explizit importiert. Nach Routing-Änderungen `debug:router` beider Kernel
+  vergleichen.
 - `doctrine:migrations:diff` immer mit `--namespace=DoctrineMigrations`.
   Ohne die Option schreibt Doctrine die Datei in einen Sulu-Migrationspfad
   unter `vendor/sulu/sulu/…`.
@@ -80,3 +84,12 @@ Webspace `wunschschreiner`). Das Skeleton-`base.html.twig` hat keine
   bin/adminconsole doctrine:schema:validate   # muss "in sync" melden
   ```
 - KAS-Cronjob für die Automation-Tasks: `bin/adminconsole task:run`.
+- **MCP/OAuth auf dem Server:** `OAUTH_PASSPHRASE` und `OAUTH_ENCRYPTION_KEY`
+  sind in `.env` leer, `.env.dev` enthält nur Dev-Platzhalter. Auf dem Server
+  in `.env.local` eigene Zufallswerte setzen, dazu
+  `SULU_MCP_SERVER_URL=https://wunschschreiner.eu`, und eigene Schlüssel in
+  `config/jwt/` mit genau dieser Passphrase erzeugen.
+- Die league-Routen (`/authorize`, `/token`, `/device-code`) sind bewusst nicht
+  eingebunden. MCP nutzt nur `/admin/mcp/…`. Bei einem Recipe-Update von
+  `league/oauth2-server-bundle` darf `config/routes/league_oauth2_server.yaml`
+  nicht wieder auftauchen.
