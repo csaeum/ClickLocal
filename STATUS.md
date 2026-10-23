@@ -10,12 +10,13 @@ Umsetzungsschritt 4 begonnen: Tailwind-Theme-Bundle `dev-feat/3.0.0`
 lokal ausgeführt, Website- und Admin-Assets gebaut. Arbeits-Branch ist
 `feature/sulu-setup`.
 
-**Nächster Schritt:** Auf `feature/mcp-bundle` ist das MCP-Bundle installiert,
-konfiguriert und migriert (`/admin/mcp` liefert ohne Token 401). Jetzt Schritt 8:
-echte Verbindung mit Claude Code testen (OAuth über den Sulu-Admin, Consent,
-`sulu_ping`, `sulu_page_list`). Danach `feature/mcp-bundle` in
-`feature/sulu-setup` übernehmen und mit Schritt 6 weitermachen (Webspace
-`wunschschreiner`, Theme). Alle Installationsbefehle stehen in `docs/installation.md`.
+**Nächster Schritt:** Auf `feature/mcp-bundle` ist das MCP-Bundle installiert
+und lokal getestet: Claude Code verbindet sich per OAuth (Client per
+Client-ID-Metadata-Dokument, Consent im Sulu-Admin), und der Login erzwingt 2FA
+(mit Passwort allein liefert `/admin/mcp/authorize` 401 `2fa_required`).
+Jetzt `feature/mcp-bundle` in `feature/sulu-setup` übernehmen und mit Schritt 6
+weitermachen (Webspace `wunschschreiner`, Theme). Alle Installationsbefehle
+stehen in `docs/installation.md`.
 
 **Blocker / Offene Fragen:**
 - Ist `pdo_sqlite` auf All-Inkl verfügbar (SEAL Loupe Adapter)? Per SSH mit
@@ -93,3 +94,22 @@ echte Verbindung mit Claude Code testen (OAuth über den Sulu-Admin, Consent,
   eingebunden. MCP nutzt nur `/admin/mcp/…`. Bei einem Recipe-Update von
   `league/oauth2-server-bundle` darf `config/routes/league_oauth2_server.yaml`
   nicht wieder auftauchen.
+- **MCP-Zugriff durch Pipelines (BildWerk, Kaiguru):**
+  - Jede Pipeline bekommt einen eigenen technischen Sulu-Benutzer mit
+    eingeschränkter Rolle (nur Webspace `wunschschreiner` und die nötigen
+    Inhaltsarten, kein Löschen, keine Benutzerverwaltung), nie `admin`. Die
+    MCP-Scopes sind grob (`mcp:tools` = alle eingeschalteten Tools), die
+    Sulu-Rolle ist die eigentliche Grenze.
+  - Tools nur deterministisch mit festen Parametern aufrufen, kein freier
+    KI-Agent mit MCP-Zugriff. Kaiguru verarbeitet fremde, gecrawlte Inhalte
+    (Prompt-Injection).
+  - Nur Entwürfe anlegen. `dangerous_tools.publish` bleibt `false`, denn die
+    Schalter gelten für alle MCP-Clients, auch für Claude Code und claude.ai.
+  - Wird `dangerous_tools.media_upload` eingeschaltet, dann
+    `media_upload.allowed_hosts` auf den BildWerk-Host begrenzen.
+  - Das Refresh-Token der Pipeline (gültig 1 Monat) nur als Secret ablegen,
+    nie in Workflow-JSON oder Git. Im Notfall in `oauth2_refresh_token`
+    `revoked=1` setzen.
+- Der lokale `admin` hat 2FA per E-Mail (Code in Mailpit, `ddev launch -m`) und
+  das Standard-Passwort `admin` aus `sulu:build dev`. Auf dem Server immer ein
+  eigenes Passwort und 2FA.
