@@ -32,7 +32,7 @@ Ein einziger Webspace, `config/webspaces/wunschschreiner.xml`, mit den Umgebunge
 | `sulu/automation-bundle` | `^3.0.1` | Zeitgesteuertes Veröffentlichen/Depublizieren |
 | `sulu/theme-bundle` | `^3.2.1` | Theme pro Webspace (`themes/wsc-wunschschreiner`) |
 | `sulu/redirect-bundle` | `^3.0.1` | 301-Weiterleitungen (alte URLs → neue Struktur) |
-| `sulu/mcp-bundle` | `1.0.0-RC4` | MCP-Server (Inhalte per KI-Assistent pflegen, OAuth2) |
+| `sulu/mcp-bundle` | `~1.0.0-RC4` | MCP-Server (Inhalte per KI-Assistent pflegen, OAuth2) |
 | PHP | `8.4` | lokal und auf All-Inkl gleich halten |
 | MariaDB | `10.6` | All-Inkl läuft auf 10.6.23, DDEV nutzt dieselbe Hauptversion |
 | Node | `24` | nur lokal/CI für den Asset-Build, **nicht** auf dem Server |
@@ -61,8 +61,11 @@ Dev-Tools PHPStan, Rector, PHP-CS-Fixer, Twig-CS-Fixer und PHPUnit.
 ### Hinweise zum SuluMcpBundle
 
 - Es gibt noch **kein stabiles Release**, nur `1.0.0-RC4` vom 2026-10-21. Die
-  Version wird fest gepinnt (`"sulu/mcp-bundle": "1.0.0-RC4"`). Sobald `1.0.0`
-  erscheint, wird darauf umgestellt.
+  genaue Version hält die `composer.lock` fest (RC4, Commit `aa7fac3`). In der
+  `composer.json` steht `~1.0.0-RC4`, weil `composer validate --strict` (CI)
+  exakte Constraints ablehnt. Neue RCs oder `1.0.x` kommen nur mit
+  `composer update sulu/mcp-bundle`. Sobald `1.0.0` erscheint, wird darauf
+  umgestellt.
 - Abhängigkeiten: `symfony/mcp-bundle ^0.13`, `mcp/sdk ^0.8.1`,
   `league/oauth2-server-bundle ^1.2`, `nyholm/psr7`, `symfony/lock`.
 - Die Flex-Recipe liegt in `recipes-contrib`. Dafür muss
