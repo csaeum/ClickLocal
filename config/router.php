@@ -31,6 +31,7 @@ $_SERVER['SCRIPT_FILENAME'] = $_SERVER['DOCUMENT_ROOT'] . \DIRECTORY_SEPARATOR .
 $_SERVER['SCRIPT_NAME'] = \DIRECTORY_SEPARATOR . $script;
 $_SERVER['PHP_SELF'] = \DIRECTORY_SEPARATOR . $script;
 
+// nosemgrep: php.lang.security.file-inclusion.file-inclusion - path built from DOCUMENT_ROOT and APP_FRONT_CONTROLLER, dev server only
 require $_SERVER['SCRIPT_FILENAME'];
 
 \error_log(\sprintf('%s:%d [%d]: %s', $_SERVER['REMOTE_ADDR'], $_SERVER['REMOTE_PORT'], \http_response_code(), $_SERVER['REQUEST_URI']), 4); // @phpstan-ignore-line argument.type

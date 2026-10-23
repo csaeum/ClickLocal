@@ -166,5 +166,5 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           semgrep scan --metrics off --error \
-            --config p/php --config p/security-audit .
+            --config p/php --config p/phpcs-security-audit --config p/security-audit .
 # ci.yml - WunschSchreiner - END
