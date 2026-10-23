@@ -151,8 +151,9 @@ Details folgen in `docs/deployment.md`.
 ## Offene Punkte / zu klären
 
 - [ ] All-Inkl: Sind PHP 8.4 und `pdo_sqlite` (für den SEAL Loupe Adapter) verfügbar?
-- [ ] Welcher Befehl muss per KAS-Cronjob laufen, damit die Automation-Tasks
-      ausgeführt werden?
+- [x] Welcher Befehl muss per KAS-Cronjob laufen, damit die Automation-Tasks
+      ausgeführt werden? → `bin/adminconsole task:run` (laut Doku des
+      Automation-Bundles)
 - [ ] MCP-Bundle auf Shared Hosting: Streamable HTTP und OAuth über
       Apache/All-Inkl testen.
 - [ ] Inhalte/Medien der Bestandsseite übernehmen und Redirects für alte URLs

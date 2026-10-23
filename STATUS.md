@@ -10,9 +10,10 @@ Umsetzungsschritt 4 begonnen: Tailwind-Theme-Bundle `dev-feat/3.0.0`
 lokal ausgeführt, Website- und Admin-Assets gebaut. Arbeits-Branch ist
 `feature/sulu-setup`.
 
-**Nächster Schritt:** Optional ein Preset-Theme testen
-(`bin/adminconsole iw-sulu:theme:install …`), sonst weiter mit Schritt 4 und
-den Bundles einzeln: Form-, Automation-, Theme-, Redirect- und MCP-Bundle.
+**Nächster Schritt:** Schritt 4 ist abgeschlossen (Form-, Automation-, Theme-
+und Redirect-Bundle sind installiert und migriert). Jetzt das Issue zum
+FK-Fehler an `sulu/SuluFormBundle` melden, danach Schritt 5: MCP-Bundle
+(`sulu/mcp-bundle:1.0.0-RC4`, mit JWT-Schlüsseln, `OAUTH_*`-Variablen und Security).
 Das Website-CSS wird erst mit den Bundle-Templates eingebunden (Schritt 6,
 Webspace `wunschschreiner`). Das Skeleton-`base.html.twig` hat keine
 `encore_entry_link_tags`.
@@ -20,7 +21,6 @@ Webspace `wunschschreiner`). Das Skeleton-`base.html.twig` hat keine
 **Blocker / Offene Fragen:**
 - Ist `pdo_sqlite` auf All-Inkl verfügbar (SEAL Loupe Adapter)? Per SSH mit
   `php -m` prüfen.
-- Welcher Befehl muss für die Automation-Tasks per KAS-Cronjob laufen?
 - Läuft der MCP-Server (Streamable HTTP + OAuth) auf dem All-Inkl-Webspace?
 
 **Stolperfallen:**
@@ -64,3 +64,16 @@ Webspace `wunschschreiner`). Das Skeleton-`base.html.twig` hat keine
 - Das Tailwind-Theme-Bundle läuft auf dem Dev-Branch `feat/3.0.0`. Vor dem
   Go-live auf ein getaggtes `^3.0` umstellen.
 - `serverVersion` in der Produktions-`DATABASE_URL`: `10.6.23-MariaDB`.
+- **Erstes `migrations:migrate` auf dem Server:** Vorher die drei
+  Upgrade-Migrationen des Form-Bundles als ausgeführt markieren, sonst entfernt
+  `Version20260702120000` (Bug in `sulu/form-bundle` 3.0.1) die Foreign Keys
+  `idUsersCreator`/`idUsersChanger` von `fo_dynamics`. Die drei Migrationen
+  konvertieren nur Daten aus Form-Bundle 2.x, die es bei uns nicht gibt.
+  ```bash
+  for v in Version20260610110836 Version20260610170945 Version20260702120000; do
+    bin/adminconsole doctrine:migrations:version "Sulu\\Bundle\\FormBundle\\Migrations\\$v" --add --no-interaction
+  done
+  bin/adminconsole doctrine:migrations:migrate --no-interaction
+  bin/adminconsole doctrine:schema:validate   # muss "in sync" melden
+  ```
+- KAS-Cronjob für die Automation-Tasks: `bin/adminconsole task:run`.

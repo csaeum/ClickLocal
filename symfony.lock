@@ -142,6 +142,9 @@
             "config/packages/http_discovery.yaml"
         ]
     },
+    "php-task/task-bundle": {
+        "version": "4.1.0"
+    },
     "phpstan/phpstan": {
         "version": "2.1",
         "recipe": {
@@ -194,6 +197,49 @@
             "config/packages/stof_doctrine_extensions.yaml"
         ]
     },
+    "sulu/automation-bundle": {
+        "version": "3.0",
+        "recipe": {
+            "repo": "github.com/symfony/recipes-contrib",
+            "branch": "main",
+            "version": "2.2",
+            "ref": "bd5005ef5dcac91f5559f0e9528ecf4215c024d3"
+        },
+        "files": [
+            "config/routes/sulu_automation_admin.yaml"
+        ]
+    },
+    "sulu/form-bundle": {
+        "version": "3.0",
+        "recipe": {
+            "repo": "github.com/symfony/recipes-contrib",
+            "branch": "main",
+            "version": "3.0",
+            "ref": "81eb45accd3783bde40cb768bf931ec98e6307a8"
+        },
+        "files": [
+            "config/packages/sulu_form.yaml",
+            "config/routes/sulu_form_admin.yaml"
+        ]
+    },
+    "sulu/redirect-bundle": {
+        "version": "3.0",
+        "recipe": {
+            "repo": "github.com/symfony/recipes-contrib",
+            "branch": "main",
+            "version": "3.0",
+            "ref": "3b25a85d90add821b5981fb47f188cffce79e050"
+        },
+        "files": [
+            "config/routes/sulu_redirect_admin.yaml"
+        ]
+    },
+    "sulu/theme-bundle": {
+        "version": "3.2.1"
+    },
+    "sylius/theme-bundle": {
+        "version": "v2.5.0"
+    },
     "symfony-cmf/routing-bundle": {
         "version": "3.1.2"
     },
@@ -232,6 +278,18 @@
         "files": [
             ".env",
             ".env.dev"
+        ]
+    },
+    "symfony/form": {
+        "version": "7.4",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "7.2",
+            "ref": "7d86a6723f4a623f59e2bf966b6aad2fc461d36b"
+        },
+        "files": [
+            "config/packages/csrf.yaml"
         ]
     },
     "symfony/framework-bundle": {

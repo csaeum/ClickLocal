@@ -49,4 +49,10 @@ return [
     Symfony\WebpackEncoreBundle\WebpackEncoreBundle::class => ['all' => true],
     Symfony\UX\StimulusBundle\StimulusBundle::class => ['all' => true],
     ItechWorld\SuluTailwindThemeBundle\ItechWorldSuluTailwindThemeBundle::class => ['all' => true],
+    Sulu\Bundle\FormBundle\SuluFormBundle::class => ['all' => true],
+    Task\TaskBundle\TaskBundle::class => ['all' => true],
+    Sulu\Bundle\AutomationBundle\SuluAutomationBundle::class => ['all' => true],
+    Sylius\Bundle\ThemeBundle\SyliusThemeBundle::class => ['all' => true],
+    Sulu\Bundle\ThemeBundle\SuluThemeBundle::class => ['all' => true],
+    Sulu\Bundle\RedirectBundle\SuluRedirectBundle::class => ['all' => true],
 ];
