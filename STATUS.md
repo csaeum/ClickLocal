@@ -69,6 +69,9 @@ Webspace `wunschschreiner`). Das Skeleton-`base.html.twig` hat keine
   `Version20260702120000` (Bug in `sulu/form-bundle` 3.0.1) die Foreign Keys
   `idUsersCreator`/`idUsersChanger` von `fo_dynamics`. Die drei Migrationen
   konvertieren nur Daten aus Form-Bundle 2.x, die es bei uns nicht gibt.
+  Upstream gemeldet: https://github.com/sulu/SuluFormBundle/issues/441, Fix in
+  https://github.com/sulu/SuluFormBundle/pull/442. Sobald ein Release mit dem
+  Fix erscheint, entfällt dieser Workaround (dann hier entfernen).
   ```bash
   for v in Version20260610110836 Version20260610170945 Version20260702120000; do
     bin/adminconsole doctrine:migrations:version "Sulu\\Bundle\\FormBundle\\Migrations\\$v" --add --no-interaction
