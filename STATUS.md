@@ -103,6 +103,9 @@ stehen in `docs/installation.md`.
   - Tools nur deterministisch mit festen Parametern aufrufen, kein freier
     KI-Agent mit MCP-Zugriff. Kaiguru verarbeitet fremde, gecrawlte Inhalte
     (Prompt-Injection).
+  - Keine Rechte auf Snippets: `wsc_footer.footer_newsletter_html` wird
+    ungefiltert (`|raw`) auf jeder Seite ausgegeben (bewusst, für den
+    Keila-Code).
   - Nur Entwürfe anlegen. `dangerous_tools.publish` bleibt `false`, denn die
     Schalter gelten für alle MCP-Clients, auch für Claude Code und claude.ai.
   - Wird `dangerous_tools.media_upload` eingeschaltet, dann

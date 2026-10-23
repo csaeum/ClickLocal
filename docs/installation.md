@@ -126,7 +126,11 @@ ddev exec bin/websiteconsole cache:clear
 curl -sk -X POST -o /dev/null -w '%{http_code}\n' https://wunschschreiner.ddev.site/admin/mcp
 ```
 
-Den Admin-Benutzer gibt es nach `sulu:build dev`. Sonst Rolle vor Benutzer anlegen:
+Den Admin-Benutzer gibt es nach `sulu:build dev`. Seiner Rolle im Admin unter
+Kontakte → Personen → Berechtigungen die Sprache `de` zuweisen, sonst fehlen im
+Webspace `wunschschreiner` die Rechte (Rollen gelten pro Sprache).
+
+Ohne Admin-Benutzer Rolle vor Benutzer anlegen:
 
 ```bash
 ddev exec bin/adminconsole sulu:security:role:create

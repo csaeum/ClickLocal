@@ -1,0 +1,117 @@
+<?xml version="1.0" ?>
+<!-- Snippet area: fully self-service footer content (logo, description, contact, copyright) -->
+<template xmlns="http://schemas.sulu.io/template/template"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <key>wsc_footer</key>
+
+    <meta>
+        <title lang="en">Footer</title>
+        <title lang="de">Footer</title>
+    </meta>
+
+    <areas>
+        <area key="wsc_footer">
+            <meta>
+                <title lang="en">Footer content</title>
+                <title lang="de">Footer-Inhalte</title>
+            </meta>
+        </area>
+    </areas>
+
+    <properties>
+        <property name="title" type="text_line" mandatory="true">
+            <meta>
+                <title lang="en">Title</title>
+                <title lang="de">Titel</title>
+            </meta>
+            <tag name="sulu.node.name"/>
+        </property>
+
+        <property name="footer_logo" type="single_media_selection" colspan="12">
+            <meta>
+                <title lang="de">Footer-Logo (optional, sonst Seiten-Logo)</title>
+                <title lang="en">Footer Logo (optional, falls back to site logo)</title>
+            </meta>
+            <params>
+                <param name="types" value="image"/>
+            </params>
+        </property>
+
+        <property name="footer_description" type="text_area" colspan="12">
+            <meta>
+                <title lang="de">Footer-Beschreibung</title>
+                <title lang="en">Footer Description</title>
+            </meta>
+        </property>
+
+        <section name="newsletter">
+            <meta>
+                <title lang="de">Newsletter</title>
+                <title lang="en">Newsletter</title>
+            </meta>
+            <properties>
+                <property name="footer_newsletter_enabled" type="checkbox" colspan="12">
+                    <meta>
+                        <title lang="de">Newsletter-Formular anzeigen</title>
+                        <title lang="en">Show Newsletter Form</title>
+                    </meta>
+                </property>
+
+                <property name="footer_newsletter_html" type="text_area" colspan="12">
+                    <meta>
+                        <title lang="de">Newsletter-HTML-Code (z. B. von Mailchimp/Brevo)</title>
+                        <title lang="en">Newsletter HTML Code (e.g. from Mailchimp/Brevo)</title>
+                        <info_text lang="de">
+                            <![CDATA[Leer lassen für ein einfaches Standard-Formular ohne Anbindung.]]>
+                        </info_text>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="contact">
+            <meta>
+                <title lang="de">Kontaktdaten</title>
+                <title lang="en">Contact Information</title>
+            </meta>
+            <properties>
+                <property name="footer_phone" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">Telefonnummer</title>
+                        <title lang="en">Phone Number</title>
+                    </meta>
+                </property>
+
+                <property name="footer_email" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">E-Mail</title>
+                        <title lang="en">Email</title>
+                    </meta>
+                </property>
+
+                <property name="footer_address_street" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">Straße + Hausnummer</title>
+                        <title lang="en">Street + Number</title>
+                    </meta>
+                </property>
+
+                <property name="footer_address_city" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">PLZ + Ort</title>
+                        <title lang="en">ZIP + City</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <property name="footer_company_name" type="text_line" colspan="12">
+            <meta>
+                <title lang="de">Firmenname (für Copyright-Zeile)</title>
+                <title lang="en">Company Name (for copyright line)</title>
+            </meta>
+        </property>
+    </properties>
+</template>
