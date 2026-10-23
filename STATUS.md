@@ -3,18 +3,19 @@
 **Aktives Issue:** noch keins. Issues sind nicht angelegt, der Fahrplan steht in
 `Projekt.md` unter „Umsetzungsschritte“.
 
-**Erledigt diese Sitzung:** Projekt-Setup-Check komplett: GitHub-Push-Mirror
-(privat), Forgejo-CI (`.forgejo/workflows/ci.yml`, Gegenprobe rot bestanden),
-GitHub-Release-Workflow (CodeQL nur bei Tag `v*`), `dependabot.yml` und
-Dependabot alerts. Alles auf `feature/ci-setup` (baut auf `feature/sulu-setup` auf).
+**Erledigt diese Sitzung:** Projekt-Setup-Check komplett (GitHub-Mirror,
+Forgejo-CI mit Gegenprobe, GitHub-Release-Workflow, Dependabot). Danach
+Umsetzungsschritt 4 begonnen: Tailwind-Theme-Bundle `dev-feat/3.0.0`
+(Commit `11d964a`) installiert, Migration für die Bundle-Tabellen angelegt und
+lokal ausgeführt, Website- und Admin-Assets gebaut. Arbeits-Branch ist
+`feature/sulu-setup`.
 
-**Nächster Schritt:** Umsetzungsschritt 4 auf `feature/ci-setup` (oder
-`feature/sulu-setup` per Fast-Forward nachziehen):
-`ddev composer require itech-world/sulu-tailwind-theme-bundle:dev-feat/3.0.0`.
-Danach `package.json` und die Webpack-Encore-Konfiguration aus
-`SuluProjekt_Wurstmanufaktur-Sell` übernehmen und in `.github/dependabot.yml`
-das npm-Verzeichnis `/` ergänzen. Anschließend einzeln: Form-, Automation-,
-Theme-, Redirect- und MCP-Bundle.
+**Nächster Schritt:** Optional ein Preset-Theme testen
+(`bin/adminconsole iw-sulu:theme:install …`), sonst weiter mit Schritt 4 und
+den Bundles einzeln: Form-, Automation-, Theme-, Redirect- und MCP-Bundle.
+Das Website-CSS wird erst mit den Bundle-Templates eingebunden (Schritt 6,
+Webspace `wunschschreiner`). Das Skeleton-`base.html.twig` hat keine
+`encore_entry_link_tags`.
 
 **Blocker / Offene Fragen:**
 - Ist `pdo_sqlite` auf All-Inkl verfügbar (SEAL Loupe Adapter)? Per SSH mit
@@ -23,6 +24,18 @@ Theme-, Redirect- und MCP-Bundle.
 - Läuft der MCP-Server (Streamable HTTP + OAuth) auf dem All-Inkl-Webspace?
 
 **Stolperfallen:**
+- `doctrine:migrations:diff` immer mit `--namespace=DoctrineMigrations`.
+  Ohne die Option schreibt Doctrine die Datei in einen Sulu-Migrationspfad
+  unter `vendor/sulu/sulu/…`.
+- Die 8 Sulu-Core-Migrationen (Article, Page, Snippet, Route, Media) laufen
+  auf einer per `sulu:build` angelegten DB ohne SQL durch. Auf dem Server
+  laufen sie beim ersten `migrations:migrate` mit.
+- `npm audit` in `assets/admin`: 3 moderate (`postcss-selector-parser` über
+  `postcss-calc`/`postcss-nested` aus dem Sulu-Skeleton). Betrifft nur den
+  lokalen Build. Kein `npm audit fix --force`, warten bis Sulu die Versionen
+  anhebt.
+- npm 11 blockiert Install-Scripts. `core-js` und `@fortawesome/fontawesome-free`
+  bewusst nicht freigegeben (nur Hinweistexte).
 - Semgrep `p/php` + `p/security-audit` erkennen `eval($_GET[…])` nicht, daher
   zusätzlich `p/phpcs-security-audit`. Fehlalarme nur mit `nosemgrep` + Grund
   (Twig: `{# nosemgrep: … #}` in der Zeile davor).

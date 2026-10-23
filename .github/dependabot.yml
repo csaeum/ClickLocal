@@ -15,6 +15,17 @@ updates:
     commit-message:
       prefix: chore(deps)
 
+  # Website-Assets: Encore, Tailwind, Theme-Bundle (package.json)
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      website:
+        patterns: ['*']
+    commit-message:
+      prefix: chore(deps)
+
   # Sulu-Admin-Build (assets/admin/package.json)
   - package-ecosystem: npm
     directory: /assets/admin
