@@ -159,7 +159,7 @@ Details folgen in `docs/deployment.md`.
       im Redirect-Bundle pflegen.
 - [ ] Vor dem Go-live das Tailwind-Theme-Bundle von `dev-feat/3.0.0` auf das
       getaggte Release `^3.0` umstellen.
-- [ ] Forgejo-Repo, GitHub-Push-Mirror, CI-Workflow (`.forgejo/workflows/`) und
+- [x] Forgejo-Repo, GitHub-Push-Mirror, CI-Workflow (`.forgejo/workflows/`) und
       Dependabot gemäß Projekt-Setup-Check einrichten.
 
 ## Umsetzungsschritte
