@@ -85,6 +85,10 @@ stehen in `docs/installation.md`.
   bin/adminconsole doctrine:schema:validate   # muss "in sync" melden
   ```
 - KAS-Cronjob für die Automation-Tasks: `bin/adminconsole task:run`.
+- Sitemap: Sulu lässt nur unveröffentlichte Seiten und Seiten mit „In Sitemap
+  ausblenden“ weg, **nicht** Seiten mit `noindex`. Bei `noindex` im Reiter SEO
+  immer auch „In Sitemap ausblenden“ setzen, sonst meldet die Search Console
+  „Eingereichte URL als noindex markiert“.
 - **MCP/OAuth auf dem Server:** `OAUTH_PASSPHRASE` und `OAUTH_ENCRYPTION_KEY`
   sind in `.env` leer, `.env.dev` enthält nur Dev-Platzhalter. Auf dem Server
   in `.env.local` eigene Zufallswerte setzen, dazu

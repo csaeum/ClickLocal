@@ -199,6 +199,7 @@ APP_SECRET=<zufällig, z. B. openssl rand -hex 32>
 DATABASE_URL="mysql://<user>:<passwort>@<host>:3306/<db>?serverVersion=10.6.23-MariaDB&charset=utf8mb4"
 MAILER_DSN=<smtp-dsn>
 SULU_MCP_SERVER_URL=https://wunschschreiner.eu
+DEFAULT_URI=https://wunschschreiner.eu
 OAUTH_PASSPHRASE=<zufällig, z. B. openssl rand -hex 32>
 OAUTH_ENCRYPTION_KEY=<zufällig, z. B. openssl rand -hex 32>
 ```
@@ -206,6 +207,9 @@ OAUTH_ENCRYPTION_KEY=<zufällig, z. B. openssl rand -hex 32>
 - `serverVersion` muss vollständig sein (`10.6.23-MariaDB`), sonst schlägt
   `cache:clear` mit `InvalidPlatformVersion` fehl.
 - Ohne `APP_SECRET` bricht Sulu ab („Key cannot be empty“).
+- `DEFAULT_URI` muss mit `https://` beginnen. Der Sitemap-Dump legt seine
+  Dateien nach diesem Schema ab, mit `http://` findet Sulu sie bei
+  HTTPS-Aufrufen nicht.
 
 ### P4. Einmalig auf dem Server: MCP-Schlüssel
 
@@ -267,3 +271,20 @@ Für zeitgesteuertes Veröffentlichen (Automation-Bundle), z. B. alle 5 Minuten:
 ```bash
 cd <pfad>/wunschschreiner && php bin/adminconsole task:run
 ```
+
+### P8. Einmalig im KAS: Cronjob für die Sitemap
+
+Sulu liefert `/sitemap.xml` (Index) und `/sitemaps/pages-1.xml` usw. auch ohne
+Cron aus, berechnet sie dann aber bei jedem Abruf neu. Der Dump legt sie
+vorab als Dateien ab, z. B. täglich nachts:
+
+```bash
+cd <pfad>/wunschschreiner && php bin/websiteconsole sulu:website:dump-sitemap --clear
+```
+
+- Die Dateien liegen im Cache (`var/cache/website/prod/sulu/sitemaps`).
+  `cache:clear` löscht sie, deshalb nach jedem Deployment (P6) den Befehl
+  einmal von Hand ausführen.
+- Neue Seiten erscheinen in der Sitemap erst nach dem nächsten Dump.
+- In der Google Search Console `https://wunschschreiner.eu/sitemap.xml`
+  einreichen. `public/robots.txt` verweist bereits darauf.
