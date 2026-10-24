@@ -17,14 +17,46 @@ in `Projekt.md`, der aktuelle Arbeitsstand in `STATUS.md`.
 Alle `ddev`-Befehle laufen im Projektverzeichnis:
 
 ```bash
-cd ~/Entwicklungsumgebung/Forgejo/Komplett-Projekte/SuluProjekt_WunschSchreiner
+cd ~/Entwicklungsumgebung/Forgejo/Komplett-Projekte/SuluProjekt_<Name>
+```
+
+## 0. Neues Projekt aus der Vorlage
+
+Die Vorlage läuft mit neutralen Standardwerten. Für ein neues Projekt zuerst
+ein leeres Repo `SuluProjekt_<Name>` in Forgejo anlegen, dann:
+
+```bash
+git clone https://git.web-seo-consulting.eu/Komplett-Projekte/SuluProjekt_Vorlage.git SuluProjekt_<Name>
+cd SuluProjekt_<Name>
+git remote set-url origin https://git.web-seo-consulting.eu/Komplett-Projekte/SuluProjekt_<Name>.git
+```
+
+Vor dem ersten `ddev start` diese Stellen auf das Projekt umstellen:
+
+| Datei | Wert in der Vorlage |
+|---|---|
+| `.ddev/config.yaml` | `name: sulu-vorlage` (ergibt die Dev-Domain `<name>.ddev.site`) |
+| `.env.dev` | `SULU_MCP_SERVER_URL` und `DEFAULT_URI` auf die Dev-Domain |
+| `config/webspaces/website.xml` | Name `Website`, Key `website`, Theme `wsc/website`, Domains `example.com` und `sulu-vorlage.ddev.site`. Die Datei nach dem Key benennen. |
+| `themes/wsc-website/theme.json` | `wsc/website`, den Ordner passend umbenennen |
+| `public/robots.txt` | Sitemap-URL `https://example.com/sitemap.xml` |
+| `.forgejo/workflows/ci.yml`, `.github/dependabot.yml`, `.github/workflows/release.yml` | Kopf- und Fußzeile `Sulu-Vorlage` |
+| `.idea/modules.xml` | `SuluProjekt_Vorlage.iml` |
+| `.env.docker.dist` (nur Docker) | `COMPOSE_PROJECT_NAME`, `TRAEFIK_ROUTER`, Domains `example.com` |
+| `docker-compose.yml` (nur Docker) | Image-Name-Fallback `sulu-vorlage` |
+| `Projekt.md`, `STATUS.md` | Projektbeschreibung, Hosting-Ziel und Arbeitsstand |
+
+Kontrolle, dass nichts vergessen wurde (darf danach nur noch Treffer in `docs/installation.md` zeigen):
+
+```bash
+git grep -n -i "sulu-vorlage\|example\.com\|wsc/website\|Sulu-Vorlage"
 ```
 
 ## 1. Lokal: Projekt holen und DDEV starten
 
 ```bash
-git clone https://git.web-seo-consulting.eu/Komplett-Projekte/SuluProjekt_WunschSchreiner.git
-cd SuluProjekt_WunschSchreiner
+git clone https://git.web-seo-consulting.eu/Komplett-Projekte/SuluProjekt_<Name>.git
+cd SuluProjekt_<Name>
 ddev start
 ```
 
@@ -71,6 +103,7 @@ Migrationen nur als ausgeführt markiert, weil ihre Tabellen schon existieren.
 
 ```bash
 ddev exec bin/adminconsole sulu:build dev
+ddev exec bin/adminconsole doctrine:migrations:sync-metadata-storage   # legt die Migrations-Tabelle an
 ddev exec bin/adminconsole doctrine:migrations:version --add --all --no-interaction
 ddev exec bin/adminconsole doctrine:schema:validate   # muss "in sync" melden
 ```
@@ -117,18 +150,18 @@ ddev exec bin/websiteconsole cache:clear
 
 | Aufruf | erwartet |
 |---|---|
-| https://wunschschreiner.ddev.site/ | 200 |
-| https://wunschschreiner.ddev.site/admin/ | 200 (Login) |
+| https://sulu-vorlage.ddev.site/ | 200 |
+| https://sulu-vorlage.ddev.site/admin/ | 200 (Login) |
 | `/.well-known/oauth-protected-resource/admin/mcp` | 200 |
 | `POST /admin/mcp` ohne Token | 401 mit `WWW-Authenticate: Bearer …` |
 
 ```bash
-curl -sk -X POST -o /dev/null -w '%{http_code}\n' https://wunschschreiner.ddev.site/admin/mcp
+curl -sk -X POST -o /dev/null -w '%{http_code}\n' https://sulu-vorlage.ddev.site/admin/mcp
 ```
 
 Den Admin-Benutzer gibt es nach `sulu:build dev`. Seiner Rolle im Admin unter
 Kontakte → Personen → Berechtigungen die Sprache `de` zuweisen, sonst fehlen im
-Webspace `wunschschreiner` die Rechte (Rollen gelten pro Sprache).
+Webspace `website` die Rechte (Rollen gelten pro Sprache).
 
 Die Artikeltypen des Tailwind-Bundles (Blogbeitrag, Nachrichten, Veranstaltung)
 bringen eigene Berechtigungen mit (`sulu.article.articles_publications`,
@@ -173,8 +206,10 @@ ddev exec bin/websiteconsole debug:router
 
 ## Produktion: All-Inkl-Webspace
 
+Für den Betrieb als Docker-Stack statt auf Shared Hosting gilt `docs/docker.md`.
+
 Ziel laut `Projekt.md`: kein Docker, kein Node auf dem Server, PHP 8.4,
-Document-Root zeigt auf `…/wunschschreiner/public`.
+Document-Root zeigt auf `…/<projekt>/public`.
 
 ### P1. Build lokal oder in der CI erzeugen
 
@@ -190,7 +225,7 @@ npm ci && npm run build
 rsync -az --delete \
   --exclude var/ --exclude public/uploads/ --exclude .env.local \
   --exclude config/jwt/ --exclude node_modules/ --exclude assets/admin/node_modules/ \
-  ./ <ssh-user>@<host>:<pfad>/wunschschreiner/
+  ./ <ssh-user>@<host>:<pfad>/<projekt>/
 ```
 
 ### P3. Einmalig auf dem Server: `.env.local`
@@ -203,8 +238,8 @@ APP_ENV=prod
 APP_SECRET=<zufällig, z. B. openssl rand -hex 32>
 DATABASE_URL="mysql://<user>:<passwort>@<host>:3306/<db>?serverVersion=10.6.23-MariaDB&charset=utf8mb4"
 MAILER_DSN=<smtp-dsn>
-SULU_MCP_SERVER_URL=https://wunschschreiner.eu
-DEFAULT_URI=https://wunschschreiner.eu
+SULU_MCP_SERVER_URL=https://example.com
+DEFAULT_URI=https://example.com
 OAUTH_PASSPHRASE=<zufällig, z. B. openssl rand -hex 32>
 OAUTH_ENCRYPTION_KEY=<zufällig, z. B. openssl rand -hex 32>
 ```
@@ -235,6 +270,7 @@ anlegen, Migrationen nur markieren.
 
 ```bash
 bin/adminconsole sulu:build prod
+bin/adminconsole doctrine:migrations:sync-metadata-storage
 bin/adminconsole doctrine:migrations:version --add --all --no-interaction
 bin/adminconsole doctrine:schema:validate
 ```
@@ -274,7 +310,7 @@ zusätzlich `var/cache/<admin|website>/prod/sulu` löschen.
 Für zeitgesteuertes Veröffentlichen (Automation-Bundle), z. B. alle 5 Minuten:
 
 ```bash
-cd <pfad>/wunschschreiner && php bin/adminconsole task:run
+cd <pfad>/<projekt> && php bin/adminconsole task:run
 ```
 
 ### P8. Einmalig im KAS: Cronjob für die Sitemap
@@ -284,12 +320,12 @@ Cron aus, berechnet sie dann aber bei jedem Abruf neu. Der Dump legt sie
 vorab als Dateien ab, z. B. täglich nachts:
 
 ```bash
-cd <pfad>/wunschschreiner && php bin/websiteconsole sulu:website:dump-sitemap --clear
+cd <pfad>/<projekt> && php bin/websiteconsole sulu:website:dump-sitemap --clear
 ```
 
 - Die Dateien liegen im Cache (`var/cache/website/prod/sulu/sitemaps`).
   `cache:clear` löscht sie, deshalb nach jedem Deployment (P6) den Befehl
   einmal von Hand ausführen.
 - Neue Seiten erscheinen in der Sitemap erst nach dem nächsten Dump.
-- In der Google Search Console `https://wunschschreiner.eu/sitemap.xml`
+- In der Google Search Console `https://example.com/sitemap.xml`
   einreichen. `public/robots.txt` verweist bereits darauf.

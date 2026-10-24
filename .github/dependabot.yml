@@ -1,4 +1,4 @@
-# dependabot.yml - WunschSchreiner - START
+# dependabot.yml - Sulu-Vorlage - START
 # Wöchentliche Prüfung auf neue Versionen (läuft nur auf dem GitHub-Mirror).
 # Umgesetzt werden Updates immer auf Forgejo – die Pull Requests hier sind nur Hinweise.
 version: 2
@@ -44,4 +44,4 @@ updates:
       interval: weekly
     commit-message:
       prefix: chore(ci)
-# dependabot.yml - WunschSchreiner - END
+# dependabot.yml - Sulu-Vorlage - END

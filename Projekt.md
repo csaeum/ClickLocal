@@ -1,24 +1,28 @@
-# Projekt: WunschSchreiner
+# Projekt: Sulu-Vorlage (WSC)
 
-Neuaufbau der Website **https://wunschschreiner.eu/** (Schreinerei: Bauelemente,
-Schlafzimmer, Zirbenholz, individuelle Unikate) als Sulu-CMS-Projekt.
+Vorlage für neue WSC-Sulu-Projekte: Sulu 3 mit Tailwind-Theme-Bundle,
+blockbasierten Seitenvorlagen, Blog/News/Events, Formularen und MCP-Server.
+Entstanden aus `SuluProjekt_WunschSchreiner` (Stand `v0.1.0`), die
+projektspezifischen Namen sind durch neutrale Standardwerte ersetzt.
 
-Technische Basis ist eine Kopie der bestehenden WSC-Sulu-Projekte
-(`SuluProjekt_Wurstmanufaktur-Sell`, `SuluProjekt_MeineWebseiten`). Sie wird auf
-die **aktuellen Paketversionen** gebracht und um das **SuluMcpBundle** ergänzt.
+Ein neues Projekt startet mit `docs/installation.md`, Abschnitt 0 „Neues
+Projekt aus der Vorlage“. Dort steht, welche Stellen umzubenennen sind.
 
-**Wichtigster Unterschied zu den Vorlagen:** Die Produktivseite läuft **nicht in
-Docker**, sondern auf einem **All-Inkl-Webspace** (Shared Hosting). Dockerfile,
-`docker/`, `docker-compose.yml` und `.env.docker.dist` werden daher **nicht**
-übernommen.
+**Hosting-Ziele (pro Projekt eines wählen):**
 
-## Domain / Webspace
+- **Shared Hosting** (z. B. All-Inkl): kein Docker, kein Node auf dem Server.
+  Ablauf in `docs/installation.md`, Abschnitt „Produktion“.
+- **Docker** hinter Traefik: `Dockerfile`, `docker-compose.yml` plus Override
+  (`docker-compose.traefik.yml` oder `docker-compose.local.yml`),
+  `.env.docker.dist`. Ablauf in `docs/docker.md`.
+
+## Domain / Webspace (Standardwerte der Vorlage)
 
 | Domain | Webspace-Key | Theme | Locale | Dev-URL (DDEV) |
 |---|---|---|---|---|
-| wunschschreiner.eu | `wunschschreiner` | `wsc/wunschschreiner` | `de` | https://wunschschreiner.ddev.site |
+| example.com | `website` | `wsc/website` | `de` | https://sulu-vorlage.ddev.site |
 
-Ein einziger Webspace, `config/webspaces/wunschschreiner.xml`, mit den Umgebungen
+Ein einziger Webspace, `config/webspaces/website.xml`, mit den Umgebungen
 `dev`/`test`/`stage`/`prod`.
 
 ## Stack (Stand Paketprüfung 2026-10-22)
@@ -30,7 +34,7 @@ Ein einziger Webspace, `config/webspaces/wunschschreiner.xml`, mit den Umgebunge
 | `itech-world/sulu-tailwind-theme-bundle` ([steeven-th/SuluTailwindThemeBundle](https://github.com/steeven-th/SuluTailwindThemeBundle)) | `dev-feat/3.0.0` | Theme-Engine, Tailwind 4, Basis-Templates/Blöcke, SEO/JSON-LD. Entwicklungs-Branch von 3.0, wird hier bewusst getestet. |
 | `sulu/form-bundle` | `^3.0.1` | Kontakt- und Newsletter-Formulare |
 | `sulu/automation-bundle` | `^3.0.1` | Zeitgesteuertes Veröffentlichen/Depublizieren |
-| `sulu/theme-bundle` | `^3.2.1` | Theme pro Webspace (`themes/wsc-wunschschreiner`) |
+| `sulu/theme-bundle` | `^3.2.1` | Theme pro Webspace (`themes/wsc-website`) |
 | `sulu/redirect-bundle` | `^3.0.1` | 301-Weiterleitungen (alte URLs → neue Struktur) |
 | `sulu/mcp-bundle` | `~1.0.0-RC4` | MCP-Server (Inhalte per KI-Assistent pflegen, OAuth2) |
 | PHP | `8.4` | lokal und auf All-Inkl gleich halten |
@@ -79,22 +83,34 @@ Dev-Tools PHPStan, Rector, PHP-CS-Fixer, Twig-CS-Fixer und PHPUnit.
 
 ## Templates & Snippets
 
-Übernahme der generischen Bausteine aus der Vorlage:
+Seitenvorlagen (`config/templates/pages/`), alle aus Blöcken aufgebaut:
 
-- `config/templates/pages/default.xml`, `homepage.xml`
-- `config/templates/articles/article.xml` (Blog/News, optional)
-- Snippets `wsc_company` (Firmendaten → SEO/JSON-LD, Footer, Impressum),
-  `wsc_footer`, `wsc_topbar`, `site_settings`
+- **Standardseite** (`iw_theme_default`): Titel, URL, Blöcke. Breadcrumbs über
+  den Blöcken, die Überschrift des ersten Blocks wird zur H1.
+- **Banner-Seite** (`banner`): wie die Standardseite des Tailwind-Bundles,
+  mit Banner (Bild, Titel, Untertitel) als H1.
+- **Artikel-Übersicht** (`iw_article_listing`): Liste von Blogbeiträgen, News
+  oder Veranstaltungen.
 
-Projektspezifische Seitenstruktur (laut Bestandsseite): Startseite, Bauelemente,
-Schlafzimmer, Zirbenholz, Kontakt, Datenschutz, Impressum. Dazu kommt ein
-Newsletter-Formular, umgesetzt über das Form-Bundle.
+Die Seitenvorlagen des Bundles sind in `config/packages/sulu_admin.yaml`
+ausgeblendet. Die Projektvorlagen binden die Felder des Bundles per XInclude
+ein, damit Bundle-Updates automatisch ankommen.
+
+Artikeltypen des Bundles (`config/packages/itech_world_sulu_tailwind_theme.yaml`):
+Blogbeitrag, News, Veranstaltung. Jeder Typ hat eigene Rechte
+(`sulu.article.articles_publications`, `…_news`, `…_events`).
+
+Snippets: `wsc_company` (Firmendaten → JSON-LD, Footer-Kontaktspalte),
+`site_settings`, `wsc_topbar`, `wsc_footer` (Newsletter-HTML, z. B. von Keila,
+über dem Footer). Der Footer selbst kommt aus dem Theme (Einstellungen →
+Themes → Footer), mit Projekt-Override für die Kontaktspalte unter
+`templates/bundles/ItechWorldSuluTailwindThemeBundle/footer/_columns.html.twig`.
 
 ## Lokale Entwicklung (DDEV)
 
 Die `.ddev/`-Konfiguration liegt im Repo, wie bei den anderen Projekten.
 
-- DDEV-Projektname: `wunschschreiner`
+- DDEV-Projektname: `sulu-vorlage`
 - `type: symfony`, `docroot: public`, PHP 8.4, `nginx-fpm`, Node 24, Composer 2
 - Datenbank: MariaDB 10.6 (wie All-Inkl)
 
@@ -109,14 +125,16 @@ ddev exec bin/adminconsole sulu:build dev                     # DB + Initialdate
 Die DB-Zugangsdaten im Container sind `db/db` (Host `db`). Sie werden über
 `.env.local` gesetzt, die nicht in Git kommt.
 
-## Produktion: All-Inkl-Webspace
+## Produktion: Shared Hosting (All-Inkl)
+
+Für den Docker-Betrieb gilt stattdessen `docs/docker.md`.
 
 ### Rahmenbedingungen von Shared Hosting
 
 - **Keine** Docker-Container, **keine** dauerhaft laufenden Prozesse (kein
   `messenger:consume`-Worker, kein Varnish).
 - PHP-Version wird im KAS pro Domain bzw. Verzeichnis gewählt → **8.4**.
-- Das Document-Root der Domain zeigt im KAS auf `…/wunschschreiner/public`.
+- Das Document-Root der Domain zeigt im KAS auf `…/<projekt>/public`.
 - **Kein Node auf dem Server:** Assets (`public/build`, Admin-Build) werden
   lokal oder in CI gebaut und mit hochgeladen.
 - SSH ist im Tarif enthalten und wird für Deployment, `bin/adminconsole` und
@@ -151,28 +169,12 @@ Details folgen in `docs/deployment.md`.
 - Rollen vor dem ersten User anlegen: `sulu:security:role:create` vor
   `sulu:security:user:create`.
 
-## Offene Punkte / zu klären
+## Offene Punkte (gelten für jedes Projekt aus der Vorlage)
 
-- [ ] All-Inkl: Sind PHP 8.4 und `pdo_sqlite` (für den SEAL Loupe Adapter) verfügbar?
-- [x] Welcher Befehl muss per KAS-Cronjob laufen, damit die Automation-Tasks
-      ausgeführt werden? → `bin/adminconsole task:run` (laut Doku des
-      Automation-Bundles)
-- [ ] MCP-Bundle auf Shared Hosting: Streamable HTTP und OAuth über
-      Apache/All-Inkl testen.
-- [ ] Inhalte/Medien der Bestandsseite übernehmen und Redirects für alte URLs
-      im Redirect-Bundle pflegen.
+- [ ] Hosting: Sind PHP 8.4 und `pdo_sqlite` (für den SEAL Loupe Adapter) verfügbar?
+- [ ] MCP-Bundle auf Shared Hosting: Streamable HTTP und OAuth testen.
 - [ ] Vor dem Go-live das Tailwind-Theme-Bundle von `dev-feat/3.0.0` auf das
       getaggte Release `^3.0` umstellen.
-- [x] Forgejo-Repo, GitHub-Push-Mirror, CI-Workflow (`.forgejo/workflows/`) und
-      Dependabot gemäß Projekt-Setup-Check einrichten.
-
-## Umsetzungsschritte
-
-1. `Projekt.md` (dieses Dokument)
-2. DDEV-Umgebung (`.ddev/config.yaml`)
-3. Sulu-Skeleton 3.0.10 aufsetzen und Vorlagen-Dateien übernehmen (ohne Docker)
-4. Bundles installieren: Tailwind-Theme, Form, Automation, Theme, Redirect
-5. SuluMcpBundle installieren und konfigurieren
-6. Webspace `wunschschreiner` und Theme `wsc-wunschschreiner` anlegen
-7. Lokal verifizieren (Admin, Website, Formulare, MCP)
-8. `docs/deployment.md` für All-Inkl schreiben und ersten Deploy testen
+- [ ] Forgejo-Repo, GitHub-Push-Mirror und Dependabot alerts für das neue
+      Projekt einrichten (Projekt-Setup-Check).
+- [ ] `docs/deployment.md` für das Hosting schreiben und den ersten Deploy testen.

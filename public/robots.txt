@@ -4,4 +4,4 @@
 User-agent: *
 
 # Production sitemap index (Sulu); the host is fixed because robots.txt is static
-Sitemap: https://wunschschreiner.eu/sitemap.xml
+Sitemap: https://example.com/sitemap.xml

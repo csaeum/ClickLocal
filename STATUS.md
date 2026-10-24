@@ -1,27 +1,16 @@
-## Aktueller Stand — 2026-10-23
+## Aktueller Stand — 2026-10-24
 
-**Aktives Issue:** noch keins. Issues sind nicht angelegt, der Fahrplan steht in
-`Projekt.md` unter „Umsetzungsschritte“.
-
-**Erledigt diese Sitzung:** Projekt-Setup-Check komplett (GitHub-Mirror,
-Forgejo-CI mit Gegenprobe, GitHub-Release-Workflow, Dependabot). Danach
-Umsetzungsschritt 4 begonnen: Tailwind-Theme-Bundle `dev-feat/3.0.0`
-(Commit `11d964a`) installiert, Migration für die Bundle-Tabellen angelegt und
-lokal ausgeführt, Website- und Admin-Assets gebaut. Arbeits-Branch ist
-`feature/sulu-setup`.
-
-**Nächster Schritt:** Auf `feature/mcp-bundle` ist das MCP-Bundle installiert
-und lokal getestet: Claude Code verbindet sich per OAuth (Client per
-Client-ID-Metadata-Dokument, Consent im Sulu-Admin), und der Login erzwingt 2FA
-(mit Passwort allein liefert `/admin/mcp/authorize` 401 `2fa_required`).
-Jetzt `feature/mcp-bundle` in `feature/sulu-setup` übernehmen und mit Schritt 6
-weitermachen (Webspace `wunschschreiner`, Theme). Alle Installationsbefehle
-stehen in `docs/installation.md`.
-
+**Aktives Issue:** keins.
+**Erledigt:** Vorlage auf den Stand von `SuluProjekt_WunschSchreiner` `v0.1.0`
+gebracht und die Projektnamen durch neutrale Standardwerte ersetzt (Webspace
+`website`, Theme `wsc/website`, DDEV `sulu-vorlage`, Domain `example.com`).
+**Nächster Schritt:** Beim Start eines neuen Projekts `docs/installation.md`
+Abschnitt 0 durchgehen. In der Vorlage selbst: `docs/deployment.md` für Shared
+Hosting schreiben.
 **Blocker / Offene Fragen:**
-- Ist `pdo_sqlite` auf All-Inkl verfügbar (SEAL Loupe Adapter)? Per SSH mit
+- Ist `pdo_sqlite` auf dem Hosting verfügbar (SEAL Loupe Adapter)? Per SSH mit
   `php -m` prüfen.
-- Läuft der MCP-Server (Streamable HTTP + OAuth) auf dem All-Inkl-Webspace?
+- Läuft der MCP-Server (Streamable HTTP + OAuth) auf Shared Hosting?
 
 **Stolperfallen:**
 - `config/routes.yaml` des Symfony-7.4-Skeletons lud mit `routing.controllers`
@@ -51,16 +40,20 @@ stehen in `docs/installation.md`.
   `.ddev/config.yaml` unter `web_environment`. Die `.env` des Skeletons hat
   `APP_ENV=prod`.
 - Die Skeleton-Dateien `compose.yaml`, `compose.override.yaml` und `README.md`
-  wurden bewusst nicht übernommen, weil wir kein Docker nutzen.
-- Lokal gibt es noch den Skeleton-Webspace `website` (`config/webspaces/website.xml`).
-  Er wird später durch `wunschschreiner` ersetzt. Danach den Sulu-Webspace-Cache
-  löschen und `sulu:page:initialize` erneut ausführen.
+  wurden bewusst nicht übernommen. Der eigene Docker-Stack steht in
+  `docker-compose*.yml` (siehe `docs/docker.md`).
+- Docker: Der Container läuft als `www-data` (uid 82). Die MCP-Schlüssel in
+  `JWT_DIR` müssen uid 82 gehören, sonst kann er den privaten Schlüssel nicht
+  lesen.
 
 ## Streng beachten (prüft kein Test)
 
-- Die Produktion läuft auf dem **All-Inkl-Webspace, nicht in Docker**. Keine
-  Docker-Dateien aus den Vorlagen übernehmen.
-- Kein Node auf dem Server. Assets werden immer lokal oder in CI gebaut.
+- Zwei Hosting-Ziele: **Shared Hosting** (z. B. All-Inkl, `docs/installation.md`)
+  oder **Docker** hinter Traefik (`docs/docker.md`). Pro Projekt in `Projekt.md`
+  festhalten, welches gilt.
+- Kein Node auf dem Shared Hosting. Assets werden lokal, in CI oder im
+  Docker-Build gebaut.
+- `.env.docker` niemals committen (steht in `.gitignore` und `.dockerignore`).
 - `config/jwt/*.pem` (MCP/OAuth-Schlüssel) und `.env.local` niemals committen.
 - `APP_SECRET` ist in `.env` absichtlich leer, `.env.dev` enthält nur einen
   Dev-Platzhalter. Auf dem Server **immer** ein eigenes, zufälliges
@@ -92,7 +85,7 @@ stehen in `docs/installation.md`.
 - **MCP/OAuth auf dem Server:** `OAUTH_PASSPHRASE` und `OAUTH_ENCRYPTION_KEY`
   sind in `.env` leer, `.env.dev` enthält nur Dev-Platzhalter. Auf dem Server
   in `.env.local` eigene Zufallswerte setzen, dazu
-  `SULU_MCP_SERVER_URL=https://wunschschreiner.eu`, und eigene Schlüssel in
+  `SULU_MCP_SERVER_URL=https://<domain>`, und eigene Schlüssel in
   `config/jwt/` mit genau dieser Passphrase erzeugen.
 - Die league-Routen (`/authorize`, `/token`, `/device-code`) sind bewusst nicht
   eingebunden. MCP nutzt nur `/admin/mcp/…`. Bei einem Recipe-Update von
@@ -100,7 +93,7 @@ stehen in `docs/installation.md`.
   nicht wieder auftauchen.
 - **MCP-Zugriff durch Pipelines (BildWerk, Kaiguru):**
   - Jede Pipeline bekommt einen eigenen technischen Sulu-Benutzer mit
-    eingeschränkter Rolle (nur Webspace `wunschschreiner` und die nötigen
+    eingeschränkter Rolle (nur der Webspace des Projekts und die nötigen
     Inhaltsarten, kein Löschen, keine Benutzerverwaltung), nie `admin`. Die
     MCP-Scopes sind grob (`mcp:tools` = alle eingeschalteten Tools), die
     Sulu-Rolle ist die eigentliche Grenze.

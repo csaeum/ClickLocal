@@ -1,4 +1,4 @@
-# ci.yml - WunschSchreiner - START
+# ci.yml - Sulu-Vorlage - START
 name: CI
 
 on:
@@ -167,4 +167,4 @@ jobs:
         run: |
           semgrep scan --metrics off --error \
             --config p/php --config p/phpcs-security-audit --config p/security-audit .
-# ci.yml - WunschSchreiner - END
+# ci.yml - Sulu-Vorlage - END
