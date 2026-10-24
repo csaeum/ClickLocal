@@ -1,4 +1,4 @@
-name: wunschschreiner
+name: sulu-vorlage
 type: symfony
 docroot: public
 php_version: "8.4"

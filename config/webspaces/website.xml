@@ -4,15 +4,15 @@
           xsi:schemaLocation="http://schemas.sulu.io/webspace/webspace http://schemas.sulu.io/webspace/webspace-1.1.xsd">
     <!-- See: http://docs.sulu.io/en/latest/book/webspaces.html how to configure your webspace-->
 
-    <name>WunschSchreiner</name>
-    <key>wunschschreiner</key>
+    <name>Website</name>
+    <key>website</key>
 
     <localizations>
         <!-- See: http://docs.sulu.io/en/latest/book/localization.html how to add new localizations -->
         <localization language="de" default="true"/>
     </localizations>
 
-    <theme>wsc/wunschschreiner</theme>
+    <theme>wsc/website</theme>
 
     <default-templates>
         <default-template type="page">iw_theme_default</default-template>
@@ -44,13 +44,13 @@
 
     <portals>
         <portal>
-            <name>WunschSchreiner</name>
-            <key>wunschschreiner</key>
+            <name>Website</name>
+            <key>website</key>
 
             <environments>
                 <environment type="prod">
                     <urls>
-                        <url language="de">wunschschreiner.eu</url>
+                        <url language="de">example.com</url>
                     </urls>
                 </environment>
                 <environment type="stage">
@@ -65,7 +65,7 @@
                 </environment>
                 <environment type="dev">
                     <urls>
-                        <url language="de">wunschschreiner.ddev.site</url>
+                        <url language="de">sulu-vorlage.ddev.site</url>
                     </urls>
                 </environment>
             </environments>
