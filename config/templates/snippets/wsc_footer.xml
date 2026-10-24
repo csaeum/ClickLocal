@@ -1,5 +1,10 @@
 <?xml version="1.0" ?>
-<!-- Snippet area: fully self-service footer content (logo, description, contact, copyright) -->
+<!--
+    Snippet area: newsletter band above the theme footer (raw HTML, e.g. from Keila).
+    Logo, columns, social links and copyright come from the theme footer settings,
+    contact data from the company snippet (wsc_company). Key and field names stay
+    "wsc_footer"/"footer_*" so existing snippets and area assignments keep working.
+-->
 <template xmlns="http://schemas.sulu.io/template/template"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
           xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
@@ -7,15 +12,15 @@
     <key>wsc_footer</key>
 
     <meta>
-        <title lang="en">Footer</title>
-        <title lang="de">Footer</title>
+        <title lang="en">Newsletter</title>
+        <title lang="de">Newsletter</title>
     </meta>
 
     <areas>
         <area key="wsc_footer">
             <meta>
-                <title lang="en">Footer content</title>
-                <title lang="de">Footer-Inhalte</title>
+                <title lang="en">Newsletter (above the footer)</title>
+                <title lang="de">Newsletter (über der Fußzeile)</title>
             </meta>
         </area>
     </areas>
@@ -29,88 +34,23 @@
             <tag name="sulu.node.name"/>
         </property>
 
-        <property name="footer_logo" type="single_media_selection" colspan="12">
+        <property name="footer_newsletter_enabled" type="checkbox" colspan="12">
             <meta>
-                <title lang="de">Footer-Logo (optional, sonst Seiten-Logo)</title>
-                <title lang="en">Footer Logo (optional, falls back to site logo)</title>
-            </meta>
-            <params>
-                <param name="types" value="image"/>
-            </params>
-        </property>
-
-        <property name="footer_description" type="text_area" colspan="12">
-            <meta>
-                <title lang="de">Footer-Beschreibung</title>
-                <title lang="en">Footer Description</title>
+                <title lang="de">Newsletter anzeigen</title>
+                <title lang="en">Show newsletter</title>
             </meta>
         </property>
 
-        <section name="newsletter">
+        <property name="footer_newsletter_html" type="text_area" colspan="12">
             <meta>
-                <title lang="de">Newsletter</title>
-                <title lang="en">Newsletter</title>
-            </meta>
-            <properties>
-                <property name="footer_newsletter_enabled" type="checkbox" colspan="12">
-                    <meta>
-                        <title lang="de">Newsletter-Formular anzeigen</title>
-                        <title lang="en">Show Newsletter Form</title>
-                    </meta>
-                </property>
-
-                <property name="footer_newsletter_html" type="text_area" colspan="12">
-                    <meta>
-                        <title lang="de">Newsletter-HTML-Code (z. B. von Mailchimp/Brevo)</title>
-                        <title lang="en">Newsletter HTML Code (e.g. from Mailchimp/Brevo)</title>
-                        <info_text lang="de">
-                            <![CDATA[Leer lassen für ein einfaches Standard-Formular ohne Anbindung.]]>
-                        </info_text>
-                    </meta>
-                </property>
-            </properties>
-        </section>
-
-        <section name="contact">
-            <meta>
-                <title lang="de">Kontaktdaten</title>
-                <title lang="en">Contact Information</title>
-            </meta>
-            <properties>
-                <property name="footer_phone" type="text_line" colspan="6">
-                    <meta>
-                        <title lang="de">Telefonnummer</title>
-                        <title lang="en">Phone Number</title>
-                    </meta>
-                </property>
-
-                <property name="footer_email" type="text_line" colspan="6">
-                    <meta>
-                        <title lang="de">E-Mail</title>
-                        <title lang="en">Email</title>
-                    </meta>
-                </property>
-
-                <property name="footer_address_street" type="text_line" colspan="6">
-                    <meta>
-                        <title lang="de">Straße + Hausnummer</title>
-                        <title lang="en">Street + Number</title>
-                    </meta>
-                </property>
-
-                <property name="footer_address_city" type="text_line" colspan="6">
-                    <meta>
-                        <title lang="de">PLZ + Ort</title>
-                        <title lang="en">ZIP + City</title>
-                    </meta>
-                </property>
-            </properties>
-        </section>
-
-        <property name="footer_company_name" type="text_line" colspan="12">
-            <meta>
-                <title lang="de">Firmenname (für Copyright-Zeile)</title>
-                <title lang="en">Company Name (for copyright line)</title>
+                <title lang="de">Newsletter-HTML-Code (z. B. von Keila)</title>
+                <title lang="en">Newsletter HTML code (e.g. from Keila)</title>
+                <info_text lang="de">
+                    <![CDATA[Wird ungefiltert auf jeder Seite ausgegeben. Nur Code aus vertrauenswürdiger Quelle einfügen. Ohne Code erscheint kein Newsletter-Bereich.]]>
+                </info_text>
+                <info_text lang="en">
+                    <![CDATA[Rendered unfiltered on every page. Only paste code from a trusted source. Without code no newsletter section is shown.]]>
+                </info_text>
             </meta>
         </property>
     </properties>
