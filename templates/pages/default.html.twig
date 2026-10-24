@@ -1,7 +1,16 @@
+{# Standard page: breadcrumbs + content blocks. No hero, no automatic H1 - headings come from the blocks #}
 {% extends 'base.html.twig' %}
 
 {% block content %}
-    <h1>{{ content.title }}</h1>
+    {# Bar above the blocks; the component itself honours the theme setting breadcrumbs_enabled #}
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        {{ include('@ItechWorldSuluTailwindTheme/components/_breadcrumb_auto.html.twig', {
+            context: 'page',
+            pageUuid: resource.uuid|default(null),
+        }, with_context: false) }}
+    </div>
 
-    {{ content.article|raw }}
+    {{ include('@ItechWorldSuluTailwindTheme/components/_blocks.html.twig', {
+        blocks: content.blocks|default([]),
+    }) }}
 {% endblock %}

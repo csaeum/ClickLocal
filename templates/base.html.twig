@@ -147,10 +147,11 @@
                             background-position: {{ site_settings.content.background_position|default('center center') }};
                             background-attachment: {{ site_settings.content.background_attachment|default('scroll') }};
                             background-repeat: {{ site_settings.content.background_repeat|default('no-repeat') }};"></div>
+                {# Darken only the background image, so text on it stays readable #}
+                <div class="absolute inset-0 bg-[var(--color-text)]/30"></div>
             {% else %}
                 <div class="absolute inset-0 bg-[var(--color-background)]"></div>
             {% endif %}
-            <div class="absolute inset-0 bg-[var(--color-text)]/30"></div>
         </div>
     {% endblock %}
 
