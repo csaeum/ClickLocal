@@ -8,8 +8,13 @@ projektspezifischen Namen sind durch neutrale Standardwerte ersetzt.
 Ein neues Projekt startet mit `docs/installation.md`, Abschnitt 0 „Neues
 Projekt aus der Vorlage“. Dort steht, welche Stellen umzubenennen sind.
 
-**Hosting-Ziel:** Shared Hosting (z. B. All-Inkl), **kein Docker**. Dockerfile,
-`docker/`, `docker-compose.yml` und `.env.docker.dist` gibt es deshalb nicht.
+**Hosting-Ziele (pro Projekt eines wählen):**
+
+- **Shared Hosting** (z. B. All-Inkl): kein Docker, kein Node auf dem Server.
+  Ablauf in `docs/installation.md`, Abschnitt „Produktion“.
+- **Docker** hinter Traefik: `Dockerfile`, `docker-compose.yml` plus Override
+  (`docker-compose.traefik.yml` oder `docker-compose.local.yml`),
+  `.env.docker.dist`. Ablauf in `docs/docker.md`.
 
 ## Domain / Webspace (Standardwerte der Vorlage)
 
@@ -120,7 +125,9 @@ ddev exec bin/adminconsole sulu:build dev                     # DB + Initialdate
 Die DB-Zugangsdaten im Container sind `db/db` (Host `db`). Sie werden über
 `.env.local` gesetzt, die nicht in Git kommt.
 
-## Produktion: All-Inkl-Webspace
+## Produktion: Shared Hosting (All-Inkl)
+
+Für den Docker-Betrieb gilt stattdessen `docs/docker.md`.
 
 ### Rahmenbedingungen von Shared Hosting
 

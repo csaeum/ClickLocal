@@ -40,13 +40,20 @@ Hosting schreiben.
   `.ddev/config.yaml` unter `web_environment`. Die `.env` des Skeletons hat
   `APP_ENV=prod`.
 - Die Skeleton-Dateien `compose.yaml`, `compose.override.yaml` und `README.md`
-  wurden bewusst nicht übernommen, weil wir kein Docker nutzen.
+  wurden bewusst nicht übernommen. Der eigene Docker-Stack steht in
+  `docker-compose*.yml` (siehe `docs/docker.md`).
+- Docker: Der Container läuft als `www-data` (uid 82). Die MCP-Schlüssel in
+  `JWT_DIR` müssen uid 82 gehören, sonst kann er den privaten Schlüssel nicht
+  lesen.
 
 ## Streng beachten (prüft kein Test)
 
-- Die Produktion läuft auf **Shared Hosting (z. B. All-Inkl), nicht in Docker**. Keine
-  Docker-Dateien aus den Vorlagen übernehmen.
-- Kein Node auf dem Server. Assets werden immer lokal oder in CI gebaut.
+- Zwei Hosting-Ziele: **Shared Hosting** (z. B. All-Inkl, `docs/installation.md`)
+  oder **Docker** hinter Traefik (`docs/docker.md`). Pro Projekt in `Projekt.md`
+  festhalten, welches gilt.
+- Kein Node auf dem Shared Hosting. Assets werden lokal, in CI oder im
+  Docker-Build gebaut.
+- `.env.docker` niemals committen (steht in `.gitignore` und `.dockerignore`).
 - `config/jwt/*.pem` (MCP/OAuth-Schlüssel) und `.env.local` niemals committen.
 - `APP_SECRET` ist in `.env` absichtlich leer, `.env.dev` enthält nur einen
   Dev-Platzhalter. Auf dem Server **immer** ein eigenes, zufälliges

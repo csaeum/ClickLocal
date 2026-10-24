@@ -42,7 +42,9 @@ Vor dem ersten `ddev start` diese Stellen auf das Projekt umstellen:
 | `public/robots.txt` | Sitemap-URL `https://example.com/sitemap.xml` |
 | `.forgejo/workflows/ci.yml`, `.github/dependabot.yml`, `.github/workflows/release.yml` | Kopf- und Fußzeile `Sulu-Vorlage` |
 | `.idea/modules.xml` | `SuluProjekt_Vorlage.iml` |
-| `Projekt.md`, `STATUS.md` | Projektbeschreibung und Arbeitsstand |
+| `.env.docker.dist` (nur Docker) | `COMPOSE_PROJECT_NAME`, `TRAEFIK_ROUTER`, Domains `example.com` |
+| `docker-compose.yml` (nur Docker) | Image-Name-Fallback `sulu-vorlage` |
+| `Projekt.md`, `STATUS.md` | Projektbeschreibung, Hosting-Ziel und Arbeitsstand |
 
 Kontrolle, dass nichts vergessen wurde (darf danach nur noch Treffer in `docs/installation.md` zeigen):
 
@@ -203,6 +205,8 @@ ddev exec bin/websiteconsole debug:router
 ---
 
 ## Produktion: All-Inkl-Webspace
+
+Für den Betrieb als Docker-Stack statt auf Shared Hosting gilt `docs/docker.md`.
 
 Ziel laut `Projekt.md`: kein Docker, kein Node auf dem Server, PHP 8.4,
 Document-Root zeigt auf `…/<projekt>/public`.
