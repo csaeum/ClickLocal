@@ -130,6 +130,11 @@ Den Admin-Benutzer gibt es nach `sulu:build dev`. Seiner Rolle im Admin unter
 Kontakte → Personen → Berechtigungen die Sprache `de` zuweisen, sonst fehlen im
 Webspace `wunschschreiner` die Rechte (Rollen gelten pro Sprache).
 
+Die Artikeltypen des Tailwind-Bundles (Blogbeitrag, Nachrichten, Veranstaltung)
+bringen eigene Berechtigungen mit (`sulu.article.articles_publications`,
+`…_news`, `…_events`). Sie stehen in derselben Rollen-Ansicht unter „Artikel“
+und müssen der Rolle einmal gegeben werden.
+
 Ohne Admin-Benutzer Rolle vor Benutzer anlegen:
 
 ```bash
