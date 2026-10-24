@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<!--
+    Single page template of the project: title, URL and content blocks only.
+    Replaces the bundle template of the same key (no hero section), so existing
+    pages and the webspace default-templates keep working without data changes.
+    Title/URL and the block list are included from the bundle fragments, so new
+    block types arrive with bundle updates. The view renders the blocks only
+    (no hero, no automatic H1).
+-->
+<template xmlns="http://schemas.sulu.io/template/template"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xmlns:xi="http://www.w3.org/2001/XInclude"
+          xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <key>iw_theme_default</key>
+    <view>pages/default</view>
+    <controller>Sulu\Content\UserInterface\Controller\Website\ContentController::indexAction</controller>
+    <cacheLifetime>604800</cacheLifetime>
+
+    <meta>
+        <title lang="de">Standardseite</title>
+        <title lang="en">Standard page</title>
+    </meta>
+
+    <properties>
+        <xi:include href="../../../vendor/itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/page-header.xml"
+                    xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+
+        <xi:include href="../../../vendor/itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/page-blocks.xml"
+                    xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:block)"/>
+    </properties>
+</template>

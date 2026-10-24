@@ -1,0 +1,295 @@
+# Installation
+
+Alle Befehle, um das Projekt lokal (DDEV) aufzusetzen und auf dem
+All-Inkl-Webspace zu installieren. Projektüberblick und Entscheidungen stehen
+in `Projekt.md`, der aktuelle Arbeitsstand in `STATUS.md`.
+
+> **Stand 2026-10-23:** Die lokale Einrichtung ist Schritt für Schritt geprüft.
+> Der Abschnitt „Frisch geklont“ und der Abschnitt „Produktion“ sind das
+> Zielbild und noch nicht von Anfang bis Ende durchgespielt.
+
+## Voraussetzungen
+
+- DDEV mit Docker
+- `openssl` auf dem Rechner (für die MCP-Schlüssel)
+- Zugriff auf das Forgejo-Repo
+
+Alle `ddev`-Befehle laufen im Projektverzeichnis:
+
+```bash
+cd ~/Entwicklungsumgebung/Forgejo/Komplett-Projekte/SuluProjekt_WunschSchreiner
+```
+
+## 1. Lokal: Projekt holen und DDEV starten
+
+```bash
+git clone https://git.web-seo-consulting.eu/Komplett-Projekte/SuluProjekt_WunschSchreiner.git
+cd SuluProjekt_WunschSchreiner
+ddev start
+```
+
+DDEV schreibt beim Start eine eigene `.env.local` mit DB- und Mailer-Daten.
+`APP_ENV=dev` kommt aus `.ddev/config.yaml`. Die Dev-Werte für `APP_SECRET`,
+`OAUTH_*` und `SULU_MCP_SERVER_URL` stehen in `.env.dev` (keine Geheimnisse).
+
+## 2. Lokal: PHP-Abhängigkeiten
+
+```bash
+ddev composer install
+```
+
+## 3. Lokal: MCP-Schlüssel erzeugen
+
+Der MCP-Server (OAuth) signiert seine Tokens mit einem RSA-Schlüsselpaar. Ohne
+Schlüssel antwortet `/admin/mcp` mit „Invalid key supplied“.
+
+Im eigenen Terminal (nicht im DDEV, `openssl` fragt die Passphrase ab):
+
+```bash
+mkdir -p config/jwt
+openssl genrsa -aes128 -out config/jwt/private.pem 4096
+openssl rsa -in config/jwt/private.pem -pubout -out config/jwt/public.pem
+```
+
+- Passphrase lokal: **`ddev-local-oauth-passphrase-not-a-secret`**. Sie muss
+  exakt dem Wert `OAUTH_PASSPHRASE` in `.env.dev` entsprechen. Der erste Befehl
+  fragt zweimal, der zweite einmal.
+- `config/jwt/*.pem` steht in `.gitignore` und kommt nie ins Repo.
+
+Prüfen, ob Passphrase und Schlüsselpaar zusammenpassen:
+
+```bash
+openssl pkey -in config/jwt/private.pem -passin pass:ddev-local-oauth-passphrase-not-a-secret -pubout \
+  | cmp - config/jwt/public.pem && echo "Schlüssel OK"
+```
+
+## 4. Lokal: Datenbank anlegen
+
+**Neue, leere Datenbank (frisch geklont):** `sulu:build` legt das komplette
+Schema aus dem Mapping an, inklusive aller Bundle-Tabellen. Danach werden alle
+Migrationen nur als ausgeführt markiert, weil ihre Tabellen schon existieren.
+
+```bash
+ddev exec bin/adminconsole sulu:build dev
+ddev exec bin/adminconsole doctrine:migrations:version --add --all --no-interaction
+ddev exec bin/adminconsole doctrine:schema:validate   # muss "in sync" melden
+```
+
+**Bestehende Datenbank (nach `git pull`):** nur neue Migrationen ausführen.
+
+```bash
+ddev exec bin/adminconsole doctrine:migrations:migrate --no-interaction
+ddev exec bin/adminconsole doctrine:schema:validate
+```
+
+Vor größeren Migrationen einen Snapshot anlegen:
+
+```bash
+ddev snapshot --name=vor-migration
+# zurück: ddev snapshot restore vor-migration
+```
+
+## 5. Lokal: Assets bauen
+
+Website (Webpack Encore, Tailwind 4, Theme-Bundle):
+
+```bash
+ddev npm install
+ddev npm run build
+```
+
+Sulu-Admin (enthält die Theme-Verwaltung des Tailwind-Bundles):
+
+```bash
+ddev exec "cd assets/admin && npm install && npm run build"
+ddev exec bin/adminconsole sulu:admin:validate-build   # "JS Build is up to date"
+```
+
+npm 11 meldet blockierte Install-Scripts für `core-js` und
+`@fortawesome/fontawesome-free`. Die nicht freigeben, sie zeigen nur Hinweistexte.
+
+## 6. Lokal: Cache leeren und prüfen
+
+```bash
+ddev exec bin/adminconsole cache:clear
+ddev exec bin/websiteconsole cache:clear
+```
+
+| Aufruf | erwartet |
+|---|---|
+| https://wunschschreiner.ddev.site/ | 200 |
+| https://wunschschreiner.ddev.site/admin/ | 200 (Login) |
+| `/.well-known/oauth-protected-resource/admin/mcp` | 200 |
+| `POST /admin/mcp` ohne Token | 401 mit `WWW-Authenticate: Bearer …` |
+
+```bash
+curl -sk -X POST -o /dev/null -w '%{http_code}\n' https://wunschschreiner.ddev.site/admin/mcp
+```
+
+Den Admin-Benutzer gibt es nach `sulu:build dev`. Seiner Rolle im Admin unter
+Kontakte → Personen → Berechtigungen die Sprache `de` zuweisen, sonst fehlen im
+Webspace `wunschschreiner` die Rechte (Rollen gelten pro Sprache).
+
+Die Artikeltypen des Tailwind-Bundles (Blogbeitrag, Nachrichten, Veranstaltung)
+bringen eigene Berechtigungen mit (`sulu.article.articles_publications`,
+`…_news`, `…_events`). Sie stehen in derselben Rollen-Ansicht unter „Artikel“
+und müssen der Rolle einmal gegeben werden.
+
+Ohne Admin-Benutzer Rolle vor Benutzer anlegen:
+
+```bash
+ddev exec bin/adminconsole sulu:security:role:create
+ddev exec bin/adminconsole sulu:security:user:create
+```
+
+## 7. Lokal: Qualitätsprüfungen (wie in der CI)
+
+```bash
+ddev composer lint-php-cs
+ddev composer phpstan
+ddev exec vendor/bin/rector process --dry-run
+ddev composer lint-twig-cs
+ddev composer audit
+```
+
+## 8. Neue Bundles oder Entity-Änderungen: Migration erzeugen
+
+Immer mit Namespace, sonst landet die Datei in `vendor/sulu/sulu/…`:
+
+```bash
+ddev exec bin/adminconsole doctrine:migrations:diff --namespace=DoctrineMigrations
+# Datei in migrations/ prüfen, dann:
+ddev exec bin/adminconsole doctrine:migrations:migrate --no-interaction
+```
+
+Nach Änderungen am Routing beide Kernel prüfen:
+
+```bash
+ddev exec bin/adminconsole debug:router
+ddev exec bin/websiteconsole debug:router
+```
+
+---
+
+## Produktion: All-Inkl-Webspace
+
+Ziel laut `Projekt.md`: kein Docker, kein Node auf dem Server, PHP 8.4,
+Document-Root zeigt auf `…/wunschschreiner/public`.
+
+### P1. Build lokal oder in der CI erzeugen
+
+```bash
+composer install --no-dev --optimize-autoloader
+npm ci && npm run build
+(cd assets/admin && npm ci && npm run build)
+```
+
+### P2. Auf den Webspace übertragen
+
+```bash
+rsync -az --delete \
+  --exclude var/ --exclude public/uploads/ --exclude .env.local \
+  --exclude config/jwt/ --exclude node_modules/ --exclude assets/admin/node_modules/ \
+  ./ <ssh-user>@<host>:<pfad>/wunschschreiner/
+```
+
+### P3. Einmalig auf dem Server: `.env.local`
+
+Per SSH im Projektverzeichnis `.env.local` anlegen. Alle Geheimnisse sind
+eigene Zufallswerte, nie die Dev-Werte aus `.env.dev`:
+
+```dotenv
+APP_ENV=prod
+APP_SECRET=<zufällig, z. B. openssl rand -hex 32>
+DATABASE_URL="mysql://<user>:<passwort>@<host>:3306/<db>?serverVersion=10.6.23-MariaDB&charset=utf8mb4"
+MAILER_DSN=<smtp-dsn>
+SULU_MCP_SERVER_URL=https://wunschschreiner.eu
+DEFAULT_URI=https://wunschschreiner.eu
+OAUTH_PASSPHRASE=<zufällig, z. B. openssl rand -hex 32>
+OAUTH_ENCRYPTION_KEY=<zufällig, z. B. openssl rand -hex 32>
+```
+
+- `serverVersion` muss vollständig sein (`10.6.23-MariaDB`), sonst schlägt
+  `cache:clear` mit `InvalidPlatformVersion` fehl.
+- Ohne `APP_SECRET` bricht Sulu ab („Key cannot be empty“).
+- `DEFAULT_URI` muss mit `https://` beginnen. Der Sitemap-Dump legt seine
+  Dateien nach diesem Schema ab, mit `http://` findet Sulu sie bei
+  HTTPS-Aufrufen nicht.
+
+### P4. Einmalig auf dem Server: MCP-Schlüssel
+
+Wie lokal (Schritt 3), aber mit der Passphrase aus `OAUTH_PASSPHRASE` der
+Server-`.env.local`:
+
+```bash
+mkdir -p config/jwt
+openssl genrsa -aes128 -out config/jwt/private.pem 4096
+openssl rsa -in config/jwt/private.pem -pubout -out config/jwt/public.pem
+chmod 600 config/jwt/private.pem
+```
+
+### P5. Einmalig auf dem Server: Datenbank
+
+**Erstinstallation**, gleiches Vorgehen wie lokal: Schema aus dem Mapping
+anlegen, Migrationen nur markieren.
+
+```bash
+bin/adminconsole sulu:build prod
+bin/adminconsole doctrine:migrations:version --add --all --no-interaction
+bin/adminconsole doctrine:schema:validate
+```
+
+Falls die Datenbank stattdessen über `doctrine:migrations:migrate` aufgebaut
+wird, vorher die drei Upgrade-Migrationen des Form-Bundles markieren. Sonst
+entfernt `Version20260702120000` (Bug in `sulu/form-bundle` 3.0.1,
+[Issue #441](https://github.com/sulu/SuluFormBundle/issues/441)) zwei Foreign
+Keys von `fo_dynamics`:
+
+```bash
+for v in Version20260610110836 Version20260610170945 Version20260702120000; do
+  bin/adminconsole doctrine:migrations:version "Sulu\\Bundle\\FormBundle\\Migrations\\$v" --add --no-interaction
+done
+```
+
+Nach einer frischen Installation liefert der Webspace 404, bis die Seiten
+initialisiert sind:
+
+```bash
+bin/adminconsole sulu:page:initialize
+```
+
+### P6. Bei jedem Deployment
+
+```bash
+bin/adminconsole doctrine:migrations:migrate --no-interaction
+bin/adminconsole cache:clear
+bin/websiteconsole cache:clear
+```
+
+Eine neue oder geänderte Webspace-XML übernimmt `cache:clear` nicht. Dann
+zusätzlich `var/cache/<admin|website>/prod/sulu` löschen.
+
+### P7. Einmalig im KAS: Cronjob
+
+Für zeitgesteuertes Veröffentlichen (Automation-Bundle), z. B. alle 5 Minuten:
+
+```bash
+cd <pfad>/wunschschreiner && php bin/adminconsole task:run
+```
+
+### P8. Einmalig im KAS: Cronjob für die Sitemap
+
+Sulu liefert `/sitemap.xml` (Index) und `/sitemaps/pages-1.xml` usw. auch ohne
+Cron aus, berechnet sie dann aber bei jedem Abruf neu. Der Dump legt sie
+vorab als Dateien ab, z. B. täglich nachts:
+
+```bash
+cd <pfad>/wunschschreiner && php bin/websiteconsole sulu:website:dump-sitemap --clear
+```
+
+- Die Dateien liegen im Cache (`var/cache/website/prod/sulu/sitemaps`).
+  `cache:clear` löscht sie, deshalb nach jedem Deployment (P6) den Befehl
+  einmal von Hand ausführen.
+- Neue Seiten erscheinen in der Sitemap erst nach dem nächsten Dump.
+- In der Google Search Console `https://wunschschreiner.eu/sitemap.xml`
+  einreichen. `public/robots.txt` verweist bereits darauf.
