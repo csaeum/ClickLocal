@@ -158,14 +158,21 @@
     {# Top bar (Sulu snippet, area "wsc_topbar") - stays above the theme bundle's own header, which keeps rendering logo + menu untouched #}
     {% set topbar_settings = sulu_snippet_load_by_area('wsc_topbar') %}
     {% if topbar_settings is not null and topbar_settings.content.topbar_enabled|default(false) %}
-        <div class="bg-[var(--color-text)] text-[var(--color-background)] text-sm relative z-50">
+        {# Colors follow the footer colors of the theme (--iw-footer-*); until they are set, the inverted page colors #}
+        <div class="bg-[var(--iw-footer-bg,var(--color-text))] bg-[image:var(--iw-footer-bg-image,none)] text-[var(--iw-footer-text,var(--color-background))] text-sm relative z-50">
             <div class="max-w-6xl mx-auto px-6 py-2 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-4">
                     {% if topbar_settings.content.topbar_phone|default('') is not empty %}
-                        <a href="tel:{{ topbar_settings.content.topbar_phone|replace({' ': '', '(': '', ')': '', '/': ''}) }}" class="hover:opacity-75 transition-opacity">{{ topbar_settings.content.topbar_phone_text|default('') is not empty ? topbar_settings.content.topbar_phone_text : topbar_settings.content.topbar_phone }}</a>
+                        <a href="tel:{{ topbar_settings.content.topbar_phone|tel_href }}" class="inline-flex items-center gap-1.5 text-[var(--iw-footer-link,inherit)] hover:text-[var(--iw-footer-link-hover,var(--iw-footer-link,inherit))] hover:opacity-75 transition">
+                            {{- include('@ItechWorldSuluTailwindTheme/blocks/common/_icon.html.twig', {icon: topbar_settings.content.topbar_phone_icon|default(null), class: 'size-4'}, with_context: false) -}}
+                            {{ topbar_settings.content.topbar_phone_text|default('') is not empty ? topbar_settings.content.topbar_phone_text : topbar_settings.content.topbar_phone }}
+                        </a>
                     {% endif %}
                     {% if topbar_settings.content.topbar_email|default('') is not empty %}
-                        <a href="mailto:{{ topbar_settings.content.topbar_email }}" class="hover:opacity-75 transition-opacity">{{ topbar_settings.content.topbar_email }}</a>
+                        <a href="mailto:{{ topbar_settings.content.topbar_email }}" class="inline-flex items-center gap-1.5 text-[var(--iw-footer-link,inherit)] hover:text-[var(--iw-footer-link-hover,var(--iw-footer-link,inherit))] hover:opacity-75 transition">
+                            {{- include('@ItechWorldSuluTailwindTheme/blocks/common/_icon.html.twig', {icon: topbar_settings.content.topbar_email_icon|default(null), class: 'size-4'}, with_context: false) -}}
+                            {{ topbar_settings.content.topbar_email }}
+                        </a>
                     {% endif %}
                 </div>
                 {# Free-text field: only allow safe link schemes (no javascript: etc.) #}
@@ -173,7 +180,7 @@
                 {% if topbar_settings.content.topbar_button_text|default('') is not empty and topbar_button_link matches '{^(https?://|/|#|mailto:|tel:)}i' %}
                     {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href - scheme checked in the if above #}
                     <a href="{{ topbar_button_link }}"
-                       class="px-3 py-1 rounded bg-[var(--color-background)] text-[var(--color-text)] font-medium hover:opacity-90 transition-opacity">
+                       class="px-3 py-1 rounded bg-[var(--iw-footer-text,var(--color-background))] text-[var(--iw-footer-bg,var(--color-text))] font-medium hover:opacity-90 transition-opacity">
                         {{ topbar_settings.content.topbar_button_text }}
                     </a>
                 {% endif %}
