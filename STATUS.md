@@ -61,6 +61,13 @@ Hosting schreiben.
   nutzt einen öffentlich bekannten Wert.
 - Das Tailwind-Theme-Bundle läuft auf dem Dev-Branch `feat/3.0.0`. Vor dem
   Go-live auf ein getaggtes `^3.0` umstellen.
+- `templates/bundles/ItechWorldSuluTailwindThemeBundle/footer/_columns.html.twig`
+  und `…/footer/_footer_copyright.html.twig` sind Kopien aus Bundle-Commit
+  `11d964a`. Nach jedem Bundle-Update gegen die gleichnamigen Dateien unter
+  `vendor/…/templates/footer/` vergleichen.
+- Icons kommen aus dem Theme-Bundle (Feldtyp `iw_theme_icon_picker`,
+  Heroicons oder Bild aus der Medienbibliothek). Kein FontAwesome einbinden.
+  So geht es in eigenen Snippets: `docs/snippets.md`.
 - `serverVersion` in der Produktions-`DATABASE_URL`: `10.6.23-MariaDB`.
 - **Erstes `migrations:migrate` auf dem Server:** Vorher die drei
   Upgrade-Migrationen des Form-Bundles als ausgeführt markieren, sonst entfernt

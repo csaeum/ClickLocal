@@ -1,0 +1,17 @@
+{# Footer copyright line. Expects `config` (footerConfig) in scope.
+   The `{year}` placeholder is replaced with the current year; when no copyright
+   text is set, a sensible default is generated from the site name.
+
+   PROJECT OVERRIDE (copy of bundle commit 11d964a): the text may contain links
+   written as [Text](https://…), turned into anchors by the `copyright_links`
+   filter (src/Twig/LinkFormatExtension.php). Everything else stays escaped.
+   After a bundle update, diff against
+   vendor/itech-world/sulu-tailwind-theme-bundle/templates/footer/_footer_copyright.html.twig #}
+
+{% set copyright_text = config.copyright|default('') %}
+{% if copyright_text is empty %}
+    {% set copyright_text = '© {year} ' ~ (config.siteName|default('')) %}
+{% endif %}
+{% set copyright_text = copyright_text|replace({'{year}': 'now'|date('Y')}) %}
+
+<p class="iw-footer__copyright">{{ copyright_text|copyright_links }}</p>

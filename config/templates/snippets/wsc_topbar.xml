@@ -44,7 +44,7 @@
                 <title lang="de">Telefonnummer</title>
                 <title lang="en">Phone Number</title>
                 <info_text lang="de">
-                    <![CDATA[Wird für den Anruf-Link (tel:) genutzt. Der angezeigte Text kann daneben separat gesetzt werden.]]>
+                    <![CDATA[Darf lesbar geschrieben sein, z. B. +49 (0) 171 / 67 21 888. Für den Anruf-Link (tel:) wird daraus +491716721888.]]>
                 </info_text>
             </meta>
         </property>
@@ -59,10 +59,25 @@
             </meta>
         </property>
 
+        <!-- Pictograms from the theme bundle (Heroicons or an image from the media library), no extra icon font -->
+        <property name="topbar_phone_icon" type="iw_theme_icon_picker" colspan="12">
+            <meta>
+                <title lang="de">Icon vor der Telefonnummer</title>
+                <title lang="en">Icon before the phone number</title>
+            </meta>
+        </property>
+
         <property name="topbar_email" type="text_line" colspan="6">
             <meta>
                 <title lang="de">E-Mail</title>
                 <title lang="en">Email</title>
+            </meta>
+        </property>
+
+        <property name="topbar_email_icon" type="iw_theme_icon_picker" colspan="12">
+            <meta>
+                <title lang="de">Icon vor der E-Mail</title>
+                <title lang="en">Icon before the email</title>
             </meta>
         </property>
 

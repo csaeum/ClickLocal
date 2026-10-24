@@ -46,7 +46,7 @@
                                     <li class="text-sm">{{ company.company_name|default('') }}<br>{{ company.street }}<br>{{ company.postal_code|default('') }} {{ company.city|default('') }}</li>
                                 {% endif %}
                                 {% if company.phone|default('') is not empty %}
-                                    <li><a href="tel:{{ company.phone|replace({' ': '', '-': '', '(': '', ')': '', '/': ''}) }}">{{ company.phone }}</a></li>
+                                    <li><a href="tel:{{ company.phone|tel_href }}">{{ company.phone }}</a></li>
                                 {% endif %}
                                 {% if company.email|default('') is not empty %}
                                     <li><a href="mailto:{{ company.email }}">{{ company.email }}</a></li>
