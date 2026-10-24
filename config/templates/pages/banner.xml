@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<!--
+    Banner page: title, URL, banner (image, title, subtitle) and content blocks.
+    Same structure as the bundle's original standard page; rendered by the
+    bundle view, which outputs the banner title (or the page title) as H1.
+    The banner appearance is configured in the theme admin (Components > Page hero).
+-->
+<template xmlns="http://schemas.sulu.io/template/template"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xmlns:xi="http://www.w3.org/2001/XInclude"
+          xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <key>banner</key>
+    <view>@ItechWorldSuluTailwindTheme/pages/default</view>
+    <controller>Sulu\Content\UserInterface\Controller\Website\ContentController::indexAction</controller>
+    <cacheLifetime>604800</cacheLifetime>
+
+    <meta>
+        <title lang="de">Banner-Seite</title>
+        <title lang="en">Banner page</title>
+    </meta>
+
+    <properties>
+        <xi:include href="../../../vendor/itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/page-header.xml"
+                    xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+
+        <section name="hero">
+            <meta>
+                <title lang="de">Banner</title>
+                <title lang="en">Banner</title>
+            </meta>
+            <properties>
+                <xi:include href="../../../vendor/itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/page-hero.xml"
+                            xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+            </properties>
+        </section>
+
+        <xi:include href="../../../vendor/itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/page-blocks.xml"
+                    xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:block)"/>
+    </properties>
+</template>

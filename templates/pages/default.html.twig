@@ -1,4 +1,4 @@
-{# Standard page: breadcrumbs + content blocks. No hero, no automatic H1 - headings come from the blocks #}
+{# Standard page: breadcrumbs + content blocks. No hero - the first block's heading becomes the page H1 #}
 {% extends 'base.html.twig' %}
 
 {% block content %}
@@ -10,7 +10,13 @@
         }, with_context: false) }}
     </div>
 
+    {# Block headings only offer h2-h4, so the first block is promoted to h1 (exactly one H1 per page) #}
+    {% set page_blocks = content.blocks|default([]) %}
+    {% if page_blocks is not empty %}
+        {% set page_blocks = [page_blocks|first|merge({titleTag: 'h1'})]|merge(page_blocks|slice(1)) %}
+    {% endif %}
+
     {{ include('@ItechWorldSuluTailwindTheme/components/_blocks.html.twig', {
-        blocks: content.blocks|default([]),
+        blocks: page_blocks,
     }) }}
 {% endblock %}
