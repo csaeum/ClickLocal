@@ -44,7 +44,8 @@ jobs:
           echo "${COMPOSER_SHA256}  /usr/local/bin/composer" | sha256sum -c --quiet
           chmod +x /usr/local/bin/composer
           # Default 128M is too small for Sulu's cache:clear in auto-scripts
-          echo "memory_limit=1G" > /usr/local/etc/php/conf.d/ci.ini
+          # Composer download timeout = max(default_socket_timeout, 300): large dists on slow links
+          printf 'memory_limit=1G\ndefault_socket_timeout=1200\n' > /usr/local/etc/php/conf.d/ci.ini
           php --version | head -1
           composer --version
 
