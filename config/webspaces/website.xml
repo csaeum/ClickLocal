@@ -50,7 +50,9 @@
             <environments>
                 <environment type="prod">
                     <urls>
-                        <url language="de">example.com</url>
+                        <url language="de" main="true">example.com</url>
+                        <!-- 301 to the main domain (path is kept); add a former test subdomain the same way -->
+                        <url language="de" redirect="example.com">www.example.com</url>
                     </urls>
                 </environment>
                 <environment type="stage">

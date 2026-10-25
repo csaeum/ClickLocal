@@ -172,9 +172,12 @@ Details folgen in `docs/deployment.md`.
 ## Offene Punkte (gelten für jedes Projekt aus der Vorlage)
 
 - [ ] Hosting: Sind PHP 8.4 und `pdo_sqlite` (für den SEAL Loupe Adapter) verfügbar?
+      Auf All-Inkl ja (geprüft 2026-10-24), bei anderen Hostern prüfen.
 - [ ] MCP-Bundle auf Shared Hosting: Streamable HTTP und OAuth testen.
+      Auf All-Inkl läuft es (2026-10-24).
 - [ ] Vor dem Go-live das Tailwind-Theme-Bundle von `dev-feat/3.0.0` auf das
       getaggte Release `^3.0` umstellen.
 - [ ] Forgejo-Repo, GitHub-Push-Mirror und Dependabot alerts für das neue
       Projekt einrichten (Projekt-Setup-Check).
-- [ ] `docs/deployment.md` für das Hosting schreiben und den ersten Deploy testen.
+- [ ] `docs/deployment.md` mit den Daten des Projekts füllen (Platzhalter
+      `<account>`, `<projekt>`, `<domain>` …) und den ersten Deploy testen.

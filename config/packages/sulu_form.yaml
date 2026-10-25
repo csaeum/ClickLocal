@@ -6,3 +6,8 @@ sulu_form:
         sender: "%env(SULU_ADMIN_EMAIL)%"
     media:
         protected: true
+    # Spam protection without third-party service: hidden field (theme bundle renders it with !hidden),
+    # bots fill it in. no_email keeps the entry in the admin, so a false positive is not lost.
+    honeypot:
+        field: "Website"
+        strategy: no_email
