@@ -1,16 +1,14 @@
-## Aktueller Stand — 2026-10-24
+## Aktueller Stand — 2026-10-25
 
 **Aktives Issue:** keins.
-**Erledigt:** Vorlage auf den Stand von `SuluProjekt_WunschSchreiner` `v0.1.0`
-gebracht und die Projektnamen durch neutrale Standardwerte ersetzt (Webspace
-`website`, Theme `wsc/website`, DDEV `sulu-vorlage`, Domain `example.com`).
+**Erledigt:** Änderungen aus `SuluProjekt_WunschSchreiner` bis `v0.3.0`
+übernommen: Cron-URL für KAS-Cronjobs, Honeypot-Spamschutz für Formulare,
+301 von `www.` im `prod`-Webspace, `docs/deployment.md` (getesteter Ablauf auf
+All-Inkl inkl. Go-live).
 **Nächster Schritt:** Beim Start eines neuen Projekts `docs/installation.md`
-Abschnitt 0 durchgehen. In der Vorlage selbst: `docs/deployment.md` für Shared
-Hosting schreiben.
-**Blocker / Offene Fragen:**
-- Ist `pdo_sqlite` auf dem Hosting verfügbar (SEAL Loupe Adapter)? Per SSH mit
-  `php -m` prüfen.
-- Läuft der MCP-Server (Streamable HTTP + OAuth) auf Shared Hosting?
+Abschnitt 0 durchgehen, für Shared Hosting danach `docs/deployment.md`.
+**Blocker / Offene Fragen:** keine. Auf All-Inkl geprüft (2026-10-24):
+`pdo_sqlite` ist vorhanden, MCP (Streamable HTTP + OAuth) läuft.
 
 **Stolperfallen:**
 - `config/routes.yaml` des Symfony-7.4-Skeletons lud mit `routing.controllers`
@@ -48,7 +46,8 @@ Hosting schreiben.
 
 ## Streng beachten (prüft kein Test)
 
-- Zwei Hosting-Ziele: **Shared Hosting** (z. B. All-Inkl, `docs/installation.md`)
+- Zwei Hosting-Ziele: **Shared Hosting** (z. B. All-Inkl, `docs/installation.md`,
+  `docs/deployment.md`)
   oder **Docker** hinter Traefik (`docs/docker.md`). Pro Projekt in `Projekt.md`
   festhalten, welches gilt.
 - Kein Node auf dem Shared Hosting. Assets werden lokal, in CI oder im
@@ -84,7 +83,9 @@ Hosting schreiben.
   bin/adminconsole doctrine:migrations:migrate --no-interaction
   bin/adminconsole doctrine:schema:validate   # muss "in sync" melden
   ```
-- KAS-Cronjob für die Automation-Tasks: `bin/adminconsole task:run`.
+- KAS-Cronjob für die Automation-Tasks: Cron-URL `/cron/task-run/<CRON_TOKEN>`
+  (KAS kann keine Konsolenbefehle). `CRON_TOKEN` nur in `.env.local` und im KAS.
+  Ablauf auf All-Inkl inkl. Go-live: `docs/deployment.md`.
 - Sitemap: Sulu lässt nur unveröffentlichte Seiten und Seiten mit „In Sitemap
   ausblenden“ weg, **nicht** Seiten mit `noindex`. Bei `noindex` im Reiter SEO
   immer auch „In Sitemap ausblenden“ setzen, sonst meldet die Search Console

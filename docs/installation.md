@@ -44,6 +44,7 @@ Vor dem ersten `ddev start` diese Stellen auf das Projekt umstellen:
 | `.idea/modules.xml` | `SuluProjekt_Vorlage.iml` |
 | `.env.docker.dist` (nur Docker) | `COMPOSE_PROJECT_NAME`, `TRAEFIK_ROUTER`, Domains `example.com` |
 | `docker-compose.yml` (nur Docker) | Image-Name-Fallback `sulu-vorlage` |
+| `docs/deployment.md` (nur Shared Hosting) | Platzhalter `<account>`, `<projekt>`, `<ssh-alias>`, `<domain>` |
 | `Projekt.md`, `STATUS.md` | Projektbeschreibung, Hosting-Ziel und Arbeitsstand |
 
 Kontrolle, dass nichts vergessen wurde (darf danach nur noch Treffer in `docs/installation.md` zeigen):
@@ -206,7 +207,9 @@ ddev exec bin/websiteconsole debug:router
 
 ## Produktion: All-Inkl-Webspace
 
-Für den Betrieb als Docker-Stack statt auf Shared Hosting gilt `docs/docker.md`.
+Der konkrete, auf All-Inkl getestete Ablauf (KAS, SSH, Build, Übertragung,
+Prüfung, Go-live) steht in `docs/deployment.md`. Für den Betrieb als
+Docker-Stack statt auf Shared Hosting gilt `docs/docker.md`.
 
 Ziel laut `Projekt.md`: kein Docker, kein Node auf dem Server, PHP 8.4,
 Document-Root zeigt auf `…/<projekt>/public`.
@@ -242,11 +245,13 @@ SULU_MCP_SERVER_URL=https://example.com
 DEFAULT_URI=https://example.com
 OAUTH_PASSPHRASE=<zufällig, z. B. openssl rand -hex 32>
 OAUTH_ENCRYPTION_KEY=<zufällig, z. B. openssl rand -hex 32>
+CRON_TOKEN=<zufällig, z. B. openssl rand -hex 32>
 ```
 
 - `serverVersion` muss vollständig sein (`10.6.23-MariaDB`), sonst schlägt
   `cache:clear` mit `InvalidPlatformVersion` fehl.
 - Ohne `APP_SECRET` bricht Sulu ab („Key cannot be empty“).
+- `CRON_TOKEN` schaltet die Cron-URL frei (P7). Ohne den Wert liefert sie 404.
 - `DEFAULT_URI` muss mit `https://` beginnen. Der Sitemap-Dump legt seine
   Dateien nach diesem Schema ab, mit `http://` findet Sulu sie bei
   HTTPS-Aufrufen nicht.
@@ -300,32 +305,50 @@ bin/adminconsole sulu:page:initialize
 bin/adminconsole doctrine:migrations:migrate --no-interaction
 bin/adminconsole cache:clear
 bin/websiteconsole cache:clear
+bin/websiteconsole fos:httpcache:clear
 ```
+
+`fos:httpcache:clear` leert den HTTP-Cache von Sulu (`var/share/<env>/http_cache`).
+`cache:clear` lässt ihn stehen, ohne den Schritt liefert die Website bis zu
+dessen Ablauf noch die alten Seiten aus.
 
 Eine neue oder geänderte Webspace-XML übernimmt `cache:clear` nicht. Dann
 zusätzlich `var/cache/<admin|website>/prod/sulu` löschen.
 
 ### P7. Einmalig im KAS: Cronjob
 
-Für zeitgesteuertes Veröffentlichen (Automation-Bundle), z. B. alle 5 Minuten:
+Für zeitgesteuertes Veröffentlichen (Automation-Bundle). Cronjobs im KAS
+können nur eine URL aufrufen, keinen Konsolenbefehl. Deshalb führt die URL
+`/cron/task-run/<CRON_TOKEN>` (`src/Controller/CronController.php`) dasselbe
+aus wie `bin/adminconsole task:run`.
+
+Cronjob anlegen:
+
+| Feld | Wert |
+|---|---|
+| Protokoll / Pfad | `https://` + `<domain>/cron/task-run/<CRON_TOKEN aus .env.local>` |
+| Ausführungsintervall | minütlich, alle `1` Minuten |
+| HTTP Benutzer / Passwort | leer lassen (der Token schützt die URL) |
+| E-Mail-Adresse | leer lassen, sonst kommt jede Minute eine Mail |
+
+- Die Antwort ist `OK` (200). Ein falscher oder fehlender Token liefert 404,
+  ein Fehler beim Ausführen 500 (Details im Fehlerlog, in `prod`/`stage` über `php://stderr`).
+- Die Antwort wird nie gecacht (`no-store`), jeder Aufruf erreicht PHP.
+- Der Token steht in der Cron-URL und damit in den Zugriffs-Logs des Servers.
+  Bei Verdacht einfach in `.env.local` und im KAS durch einen neuen ersetzen.
+
+Von Hand prüfen:
 
 ```bash
-cd <pfad>/<projekt> && php bin/adminconsole task:run
+curl -s https://<domain>/cron/task-run/<CRON_TOKEN>    # OK
 ```
 
-### P8. Einmalig im KAS: Cronjob für die Sitemap
+### P8. Sitemap
 
-Sulu liefert `/sitemap.xml` (Index) und `/sitemaps/pages-1.xml` usw. auch ohne
-Cron aus, berechnet sie dann aber bei jedem Abruf neu. Der Dump legt sie
-vorab als Dateien ab, z. B. täglich nachts:
+Sulu liefert `/sitemap.xml` (Index) und `/sitemaps/pages-1.xml` usw. ohne
+weiteres Zutun aus und erzeugt sie beim Abruf. Ein Dump per Cron
+(`sulu:website:dump-sitemap`) ist auf All-Inkl nicht möglich, weil KAS-Cronjobs
+keine Konsolenbefehle ausführen, und auch nicht nötig.
 
-```bash
-cd <pfad>/<projekt> && php bin/websiteconsole sulu:website:dump-sitemap --clear
-```
-
-- Die Dateien liegen im Cache (`var/cache/website/prod/sulu/sitemaps`).
-  `cache:clear` löscht sie, deshalb nach jedem Deployment (P6) den Befehl
-  einmal von Hand ausführen.
-- Neue Seiten erscheinen in der Sitemap erst nach dem nächsten Dump.
 - In der Google Search Console `https://example.com/sitemap.xml`
   einreichen. `public/robots.txt` verweist bereits darauf.
