@@ -28,8 +28,12 @@ ein leeres Repo `SuluProjekt_<Name>` in Forgejo anlegen, dann:
 ```bash
 git clone https://git.web-seo-consulting.eu/Komplett-Projekte/SuluProjekt_Vorlage.git SuluProjekt_<Name>
 cd SuluProjekt_<Name>
-git remote set-url origin https://git.web-seo-consulting.eu/Komplett-Projekte/SuluProjekt_<Name>.git
+git remote rename origin vorlage
+git remote add origin https://git.web-seo-consulting.eu/Komplett-Projekte/SuluProjekt_<Name>.git
 ```
+
+Die Vorlage bleibt als Gegenstelle `vorlage` erhalten. Darüber kommen später
+Sulu-, Symfony- und Bundle-Updates ins Projekt, siehe `docs/vorlage-updates.md`.
 
 Vor dem ersten `ddev start` diese Stellen auf das Projekt umstellen:
 
