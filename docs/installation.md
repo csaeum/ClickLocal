@@ -257,6 +257,12 @@ CRON_TOKEN=<zufällig, z. B. openssl rand -hex 32>
 - `serverVersion` muss vollständig sein (`10.6.23-MariaDB`), sonst schlägt
   `cache:clear` mit `InvalidPlatformVersion` fehl.
 - Ohne `APP_SECRET` bricht Sulu ab („Key cannot be empty“).
+- Passwörter in `DATABASE_URL` und `MAILER_DSN` stehen in einer URL.
+  Sonderzeichen außer `_`, `-`, `.` und `~` dort URL-kodieren, z. B. `/` als
+  `%2F`, `@` als `%40`, `:` als `%3A`, `#` als `%23`. Sonst bricht jede Seite
+  mit 500 ab, beim Mailer mit „The mailer DSN is invalid“. Am einfachsten
+  Passwörter mit `_` als einzigem Sonderzeichen erzeugen
+  (`docs/deployment.md`, Abschnitt 1).
 - `CRON_TOKEN` schaltet die Cron-URL frei (P7). Ohne den Wert liefert sie 404.
 - `DEFAULT_URI` muss mit `https://` beginnen. Der Sitemap-Dump legt seine
   Dateien nach diesem Schema ab, mit `http://` findet Sulu sie bei
