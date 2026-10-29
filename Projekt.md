@@ -8,6 +8,10 @@ projektspezifischen Namen sind durch neutrale Standardwerte ersetzt.
 Ein neues Projekt startet mit `docs/installation.md`, Abschnitt 0 „Neues
 Projekt aus der Vorlage“. Dort steht, welche Stellen umzubenennen sind.
 
+Die Vorlage ist die Quelle für alle gemeinsamen Änderungen (Sulu, Symfony,
+Bundles, CI, Doku). Projekte holen sie per `git merge vorlage/main`, siehe
+`docs/vorlage-updates.md`. Angeschlossene Projekte tragen den Tag `v1.0.0`.
+
 **Hosting-Ziele (pro Projekt eines wählen):**
 
 - **Shared Hosting** (z. B. All-Inkl): kein Docker, kein Node auf dem Server.
