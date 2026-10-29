@@ -42,7 +42,7 @@
         "sulu/form-bundle": "^3.0.1",
         "sulu/mcp-bundle": "~1.0.0-RC4",
         "sulu/redirect-bundle": "^3.0.1",
-        "sulu/sulu": "~3.0.10",
+        "sulu/sulu": "~3.0.11",
         "sulu/theme-bundle": "^3.2.1",
         "symfony/config": "^7.4",
         "symfony/dotenv": "^7.4",

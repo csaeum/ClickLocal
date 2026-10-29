@@ -25,11 +25,11 @@ Projekt aus der Vorlage“. Dort steht, welche Stellen umzubenennen sind.
 Ein einziger Webspace, `config/webspaces/website.xml`, mit den Umgebungen
 `dev`/`test`/`stage`/`prod`.
 
-## Stack (Stand Paketprüfung 2026-10-22)
+## Stack (Stand Paketprüfung 2026-10-29)
 
 | Paket | Version | Zweck |
 |---|---|---|
-| `sulu/sulu` (Basis: `sulu/skeleton` 3.0.10) | `~3.0.10` | CMS-Kern (Page, Article, Snippet, Route, Search/SEAL) |
+| `sulu/sulu` (Basis: `sulu/skeleton` 3.0.10) | `~3.0.11` | CMS-Kern (Page, Article, Snippet, Route, Search/SEAL) |
 | Symfony | `7.4.*` | Framework. Symfony 8 ist **nicht** möglich, weil das Tailwind-Bundle `symfony/framework-bundle ^7.0` verlangt. |
 | `itech-world/sulu-tailwind-theme-bundle` ([steeven-th/SuluTailwindThemeBundle](https://github.com/steeven-th/SuluTailwindThemeBundle)) | `dev-feat/3.0.0` | Theme-Engine, Tailwind 4, Basis-Templates/Blöcke, SEO/JSON-LD. Entwicklungs-Branch von 3.0, wird hier bewusst getestet. |
 | `sulu/form-bundle` | `^3.0.1` | Kontakt- und Newsletter-Formulare |
