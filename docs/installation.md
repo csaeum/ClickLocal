@@ -30,6 +30,8 @@ git clone https://git.web-seo-consulting.eu/Komplett-Projekte/SuluProjekt_Vorlag
 cd SuluProjekt_<Name>
 git remote rename origin vorlage
 git remote add origin https://git.web-seo-consulting.eu/Komplett-Projekte/SuluProjekt_<Name>.git
+git config remote.vorlage.tagOpt --no-tags
+git tag -d $(git tag)
 ```
 
 Die Vorlage bleibt als Gegenstelle `vorlage` erhalten. Darüber kommen später

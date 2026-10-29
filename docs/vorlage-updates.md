@@ -45,7 +45,13 @@ git clone https://git.web-seo-consulting.eu/Komplett-Projekte/SuluProjekt_Vorlag
 cd SuluProjekt_<Name>
 git remote rename origin vorlage
 git remote add origin https://git.web-seo-consulting.eu/Komplett-Projekte/SuluProjekt_<Name>.git
+git config remote.vorlage.tagOpt --no-tags
+git tag -d $(git tag)
 ```
+
+Die letzten beiden Zeilen verhindern, dass die Tags der Vorlage (z. B. ihr
+`v1.0.0`) im Projekt landen. Sonst kollidieren sie mit den Tags des Projekts
+und würden mit `git push --tags` ins Projekt-Repo übertragen.
 
 Danach die Werte aus Abschnitt 0 umstellen, committen und `main` nach `origin`
 pushen.
@@ -58,6 +64,7 @@ einen Commit aus):
 
 ```bash
 git remote add vorlage https://git.web-seo-consulting.eu/Komplett-Projekte/SuluProjekt_Vorlage.git
+git config remote.vorlage.tagOpt --no-tags    # Tags der Vorlage nicht ins Projekt holen
 git fetch vorlage
 git switch -c feature/vorlage-anschluss
 git merge vorlage/main
