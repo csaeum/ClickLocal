@@ -42,7 +42,7 @@ Ein einziger Webspace, `config/webspaces/website.xml`, mit den Umgebungen
 | `sulu/redirect-bundle` | `^3.0.1` | 301-Weiterleitungen (alte URLs → neue Struktur) |
 | `sulu/mcp-bundle` | `~1.0.0-RC4` | MCP-Server (Inhalte per KI-Assistent pflegen, OAuth2) |
 | PHP | `8.4` | lokal und auf All-Inkl gleich halten |
-| MariaDB | `10.6` | All-Inkl läuft auf 10.6.23, DDEV nutzt dieselbe Hauptversion |
+| MariaDB | `10.6` / `11.8` | All-Inkl läuft auf 10.6.23, DDEV nutzt dieselbe Hauptversion. Docker-Stacks laufen immer auf 11.8 (`docs/docker.md`). |
 | Node | `24` | nur lokal/CI für den Asset-Build, **nicht** auf dem Server |
 
 Weitere Pakete werden 1:1 aus der Vorlage übernommen: FOS HttpCache, Scheb 2FA,
