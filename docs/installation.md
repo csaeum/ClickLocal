@@ -41,6 +41,7 @@ Vor dem ersten `ddev start` diese Stellen auf das Projekt umstellen:
 
 | Datei | Wert in der Vorlage |
 |---|---|
+| `composer.json` | `name: wsc/sulu-vorlage` und `description`, danach `composer update --lock` (nur der Hash in der `composer.lock` ändert sich) |
 | `.ddev/config.yaml` | `name: sulu-vorlage` (ergibt die Dev-Domain `<name>.ddev.site`) |
 | `.env.dev` | `SULU_MCP_SERVER_URL` und `DEFAULT_URI` auf die Dev-Domain |
 | `config/webspaces/website.xml` | Name `Website`, Key `website`, Theme `wsc/website`, Domains `example.com` und `sulu-vorlage.ddev.site`. Die Datei nach dem Key benennen. |
