@@ -14,7 +14,7 @@ die Website läuft als eigener Docker-Stack, auf dem Server hinter Traefik.
 | `app` | eigenes Image (Ziel `runtime`) | PHP-FPM 8.4 mit Sulu, Code und gebauten Assets |
 | `cron` | gleiches Image wie `app` | `bin/adminconsole task:run` jede Minute (zeitgesteuertes Veröffentlichen) |
 | `nginx` | eigenes Image (Ziel `nginx`) | liefert `public/` aus, alles andere geht an `app:9000` |
-| `db` | `mariadb:10.6` | Datenbank, gleiche Hauptversion wie DDEV und All-Inkl |
+| `db` | `mariadb:11.8` | Datenbank. Docker-Stacks laufen immer auf 11.8, nur All-Inkl-Projekte bleiben auf 10.6 |
 
 Der Code steckt immer im Image. Ein Neubau (`up -d --build`) spielt also neuen
 Code ein. Dauerhaft gespeichert werden nur die Daten:
@@ -133,7 +133,11 @@ Migrationen laufen bewusst nicht automatisch.
 - **`.env.docker` und `config/jwt/*.pem`** stehen in `.gitignore` und
   `.dockerignore`. Sie dürfen weder ins Repo noch ins Image.
 - **Die Image-Versionen** (`php:8.4-fpm-alpine`, `node:24-alpine`,
-  `nginx:1.28-alpine`, `mariadb:10.6`) und der Installer
+  `nginx:1.28-alpine`, `mariadb:11.8`) und der Installer
   `mlocati/php-extension-installer:2.12.0` stehen im `Dockerfile` bzw. in
   `docker-compose.yml`. PHP- und Node-Version gemeinsam mit
   `.ddev/config.yaml` ändern.
+- **MariaDB 11.8 im Docker-Stack:** Ein Projekt, das in Docker läuft, stellt
+  auch DDEV auf 11.8 (`database.version` in `.ddev/config.yaml`). Die
+  `serverVersion` in `docker-compose.yml` (`11.8.9-MariaDB`) muss vollständig
+  sein, sonst bricht `cache:clear` mit `InvalidPlatformVersion` ab.
