@@ -12,6 +12,11 @@ Die Vorlage ist die Quelle für alle gemeinsamen Änderungen (Sulu, Symfony,
 Bundles, CI, Doku). Projekte holen sie per `git merge vorlage/main`, siehe
 `docs/vorlage-updates.md`. Angeschlossene Projekte tragen den Tag `v1.0.0`.
 
+**Lizenz:** AGPL v3 (`LICENSE`, `"license": "AGPL-3.0-or-later"` in
+`composer.json` und `package.json`). Neue Quelldateien bekommen den
+AGPL-Header aus den globalen Regeln. Ausnahme: `assets/admin/package.json`
+stammt aus dem Sulu-Skeleton und behält dessen `MIT`.
+
 **Hosting-Ziele (pro Projekt eines wählen):**
 
 - **Shared Hosting** (z. B. All-Inkl): kein Docker, kein Node auf dem Server.

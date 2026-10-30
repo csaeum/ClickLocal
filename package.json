@@ -15,7 +15,7 @@
         "webpack": "^5.82",
         "webpack-cli": "^7.0.0"
     },
-    "license": "UNLICENSED",
+    "license": "AGPL-3.0-or-later",
     "private": true,
     "scripts": {
         "dev-server": "encore dev-server",

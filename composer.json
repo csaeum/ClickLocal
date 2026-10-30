@@ -1,5 +1,7 @@
 {
-    "license": "proprietary",
+    "name": "wsc/sulu-vorlage",
+    "description": "WSC Sulu-Vorlage: Sulu 3 mit Tailwind-Theme-Bundle, Formularen und MCP-Server",
+    "license": "AGPL-3.0-or-later",
     "type": "project",
     "homepage": "https://sulu.io/",
     "keywords": [
