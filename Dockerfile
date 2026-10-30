@@ -77,5 +77,6 @@ CMD ["php-fpm"]
 #######################################
 FROM nginx:1.28-alpine AS nginx
 
-COPY docker/nginx/default.conf /etc/nginx/conf.d/default.conf
+# Rendered to /etc/nginx/conf.d/default.conf by the image's entrypoint (FPM_HOST from docker-compose.yml)
+COPY docker/nginx/default.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=runtime /app/public /app/public

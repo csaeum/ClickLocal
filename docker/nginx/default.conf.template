@@ -1,3 +1,6 @@
+# Template: the nginx image fills in ${FPM_HOST} at container start (envsubst on
+# /etc/nginx/templates), only for variables set in the environment - nginx's own
+# variables like $uri stay untouched.
 server {
     listen 80;
     server_name _;
@@ -10,7 +13,9 @@ server {
     }
 
     location ~ ^/index\.php(/|$) {
-        fastcgi_pass app:9000;
+        # Unique per stack: nginx also sits on the shared Traefik network, where other
+        # stacks' containers may be called "app" - a plain "app" can resolve to them
+        fastcgi_pass ${FPM_HOST}:9000;
         fastcgi_split_path_info ^(.+\.php)(/.*)$;
         include fastcgi_params;
         fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
