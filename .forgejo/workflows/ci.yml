@@ -158,6 +158,9 @@ jobs:
 
       - name: Schwachstellen und Fehlkonfiguration (Trivy)
         if: ${{ !cancelled() }}
+        env:
+          # ghcr.io sometimes denies the anonymous DB download, mirror.gcr.io is Aqua's official fallback
+          TRIVY_DB_REPOSITORY: ghcr.io/aquasecurity/trivy-db:2,mirror.gcr.io/aquasec/trivy-db:2
         run: |
           # Secrets are covered by Gitleaks – only packages and configuration here
           trivy fs --quiet --scanners vuln,misconfig --severity HIGH,CRITICAL \
