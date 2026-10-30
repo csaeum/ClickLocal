@@ -13,7 +13,7 @@ die Website läuft als eigener Docker-Stack, auf dem Server hinter Traefik.
 |---|---|---|
 | `app` | eigenes Image (Ziel `runtime`) | PHP-FPM 8.4 mit Sulu, Code und gebauten Assets |
 | `cron` | gleiches Image wie `app` | `bin/adminconsole task:run` jede Minute (zeitgesteuertes Veröffentlichen) |
-| `nginx` | eigenes Image (Ziel `nginx`) | liefert `public/` aus, alles andere geht an `app:9000` |
+| `nginx` | eigenes Image (Ziel `nginx`) | liefert `public/` aus, alles andere geht an `sulu-fpm-<COMPOSE_PROJECT_NAME>:9000` |
 | `db` | `mariadb:11.8` | Datenbank. Docker-Stacks laufen immer auf 11.8, nur All-Inkl-Projekte bleiben auf 10.6 |
 
 Der Code steckt immer im Image. Ein Neubau (`up -d --build`) spielt also neuen
@@ -123,6 +123,13 @@ Migrationen laufen bewusst nicht automatisch.
 
 ## Stolperfallen
 
+- **nginx findet PHP über einen eigenen Namen pro Stack:** `app` bekommt im
+  internen Netz den Alias `sulu-fpm-${COMPOSE_PROJECT_NAME}`, und nginx nutzt ihn
+  über `FPM_HOST` (`docker/nginx/default.conf.template`). Der Dienstname `app`
+  allein reicht nicht: nginx hängt auch am gemeinsamen Traefik-Netz, und dort
+  heißen Container anderer Stacks oft ebenfalls `app`. nginx fragt dann deren
+  PHP und liefert 502 („no live upstreams“). So passiert beim ersten Umzug von
+  Wurstmanufaktur-Sell auf Server Erde (2026-10-30).
 - **Unbekannter Host im Modus `prod`:** Sulu antwortet mit 500
   („There exists no portal for the URL …“), nicht mit 404. Hinter Traefik kommen
   nur die eingetragenen Domains an.
