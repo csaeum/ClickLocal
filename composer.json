@@ -42,7 +42,7 @@
         "stof/doctrine-extensions-bundle": "^1.11",
         "sulu/automation-bundle": "^3.0.1",
         "sulu/form-bundle": "^3.0.1",
-        "sulu/mcp-bundle": "~1.0.0-RC4",
+        "sulu/mcp-bundle": "^1.0.1",
         "sulu/redirect-bundle": "^3.0.1",
         "sulu/sulu": "~3.0.11",
         "sulu/theme-bundle": "^3.2.1",

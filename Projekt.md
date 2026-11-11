@@ -34,7 +34,7 @@ stammt aus dem Sulu-Skeleton und behält dessen `MIT`.
 Ein einziger Webspace, `config/webspaces/website.xml`, mit den Umgebungen
 `dev`/`test`/`stage`/`prod`.
 
-## Stack (Stand Paketprüfung 2026-10-29)
+## Stack (Stand Paketprüfung 2026-11-11)
 
 | Paket | Version | Zweck |
 |---|---|---|
@@ -45,7 +45,7 @@ Ein einziger Webspace, `config/webspaces/website.xml`, mit den Umgebungen
 | `sulu/automation-bundle` | `^3.0.1` | Zeitgesteuertes Veröffentlichen/Depublizieren |
 | `sulu/theme-bundle` | `^3.2.1` | Theme pro Webspace (`themes/wsc-website`) |
 | `sulu/redirect-bundle` | `^3.0.1` | 301-Weiterleitungen (alte URLs → neue Struktur) |
-| `sulu/mcp-bundle` | `~1.0.0-RC4` | MCP-Server (Inhalte per KI-Assistent pflegen, OAuth2) |
+| `sulu/mcp-bundle` | `^1.0.1` | MCP-Server (Inhalte per KI-Assistent pflegen, OAuth2) |
 | PHP | `8.4` | lokal und auf All-Inkl gleich halten |
 | MariaDB | `10.6` / `11.8` | All-Inkl läuft auf 10.6.23, DDEV nutzt dieselbe Hauptversion. Docker-Stacks laufen immer auf 11.8 (`docs/docker.md`). |
 | Node | `24` | nur lokal/CI für den Asset-Build, **nicht** auf dem Server |
@@ -74,14 +74,15 @@ Dev-Tools PHPStan, Rector, PHP-CS-Fixer, Twig-CS-Fixer und PHPUnit.
 
 ### Hinweise zum SuluMcpBundle
 
-- Es gibt noch **kein stabiles Release**, nur `1.0.0-RC4` vom 2026-10-21. Die
-  genaue Version hält die `composer.lock` fest (RC4, Commit `aa7fac3`). In der
-  `composer.json` steht `~1.0.0-RC4`, weil `composer validate --strict` (CI)
-  exakte Constraints ablehnt. Neue RCs oder `1.0.x` kommen nur mit
-  `composer update sulu/mcp-bundle`. Sobald `1.0.0` erscheint, wird darauf
-  umgestellt.
-- Abhängigkeiten: `symfony/mcp-bundle ^0.13`, `mcp/sdk ^0.8.1`,
+- Stabiles Release `1.0.1` (Constraint `^1.0.1`), vorher `1.0.0-RC4`.
+- Abhängigkeiten: `symfony/mcp-bundle` (installiert 0.15), `mcp/sdk` (0.9),
   `league/oauth2-server-bundle ^1.2`, `nyholm/psr7`, `symfony/lock`.
+  `league/oauth2-server-bundle` 2.x ist erst möglich, wenn das MCP-Bundle es
+  zulässt.
+- Seit `mcp/sdk` 0.9 prüft der DNS-Rebinding-Schutz neben `Host` auch `Origin`.
+  Same-Origin ist erlaubt, fremde Origins bekommen 403. Browser-Clients auf
+  einer anderen Domain brauchen
+  `mcp.servers.sulu.http.allowed_origins` in `config/packages/sulu_mcp.yaml`.
 - Die Flex-Recipe liegt in `recipes-contrib`. Dafür muss
   `extra.symfony.allow-contrib: true` gesetzt sein (ist in der Vorlage schon so).
 - Manuell bleiben: RSA-Schlüsselpaar in `config/jwt/` (**nicht** in Git), die
