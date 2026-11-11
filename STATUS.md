@@ -1,14 +1,16 @@
-## Aktueller Stand — 2026-10-25
+## Aktueller Stand — 2026-11-11
 
-**Aktives Issue:** keins.
-**Erledigt:** Änderungen aus `SuluProjekt_WunschSchreiner` bis `v0.3.0`
-übernommen: Cron-URL für KAS-Cronjobs, Honeypot-Spamschutz für Formulare,
-301 von `www.` im `prod`-Webspace, `docs/deployment.md` (getesteter Ablauf auf
-All-Inkl inkl. Go-live).
-**Nächster Schritt:** Beim Start eines neuen Projekts `docs/installation.md`
-Abschnitt 0 durchgehen, für Shared Hosting danach `docs/deployment.md`.
-**Blocker / Offene Fragen:** keine. Auf All-Inkl geprüft (2026-10-24):
-`pdo_sqlite` ist vorhanden, MCP (Streamable HTTP + OAuth) läuft.
+**Aktives Issue:** keins. Branch `chore/deps-update` (noch nicht gepusht).
+**Erledigt:** Tailwind-Bundle auf `feat/3.0.0@b06d581`, `sulu/mcp-bundle`
+`1.0.1`, alle Composer- und npm-Updates innerhalb der Constraints. Lokal und im
+Browser getestet (Website, Admin-Login mit 2FA, MCP/OAuth komplett).
+**Nächster Schritt:** Push, PR, CI, Merge. Danach auf eigenem Branch das Bundle
+`Sulu-Bundles/wsc_sulubundle_orestbidacookieconsent` einbauen, anschließend
+`Sulu-Bundles/wsc_sulubundle_walkeros`.
+**Nach dem Merge in die Projekte (einmalig):** `iw-sulu:theme:compile` (altes
+Theme-CSS lädt sonst weiter Google Fonts), bei Projekten mit Veranstaltungen
+`iw-sulu:theme:migrate-event-location --dry-run`, dann ohne `--dry-run`.
+**Blocker / Offene Fragen:** keine.
 
 **Stolperfallen:**
 - `config/routes.yaml` des Symfony-7.4-Skeletons lud mit `routing.controllers`
@@ -22,8 +24,8 @@ Abschnitt 0 durchgehen, für Shared Hosting danach `docs/deployment.md`.
 - Die 8 Sulu-Core-Migrationen (Article, Page, Snippet, Route, Media) laufen
   auf einer per `sulu:build` angelegten DB ohne SQL durch. Auf dem Server
   laufen sie beim ersten `migrations:migrate` mit.
-- `npm audit` in `assets/admin`: 3 moderate (`postcss-selector-parser` über
-  `postcss-calc`/`postcss-nested` aus dem Sulu-Skeleton). Betrifft nur den
+- `npm audit` in `assets/admin`: 2 moderate (`glob` 10 / `minimatch` 9,
+  `glob` ist direkte Abhängigkeit aus dem Sulu-Skeleton). Betrifft nur den
   lokalen Build. Kein `npm audit fix --force`, warten bis Sulu die Versionen
   anhebt.
 - npm 11 blockiert Install-Scripts. `core-js` und `@fortawesome/fontawesome-free`
