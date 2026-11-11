@@ -57,9 +57,10 @@ Dev-Tools PHPStan, Rector, PHP-CS-Fixer, Twig-CS-Fixer und PHPUnit.
 ### Hinweise zum Tailwind-Theme-Bundle (Branch `feat/3.0.0`)
 
 - Das Projekt nutzt bewusst den Entwicklungs-Branch der kommenden Version 3.0,
-  um ihn zu testen. Stand 2026-10-13, Commit `11d964a`, 539 Commits weiter als
+  um ihn zu testen. Stand 2026-11-06, Commit `b06d581`, 562 Commits weiter als
   v2.4.1. Neu sind u. a. Farbverläufe, themenbasierte Fehlerseiten
-  (404/403/410/500), Video-Consent und viele Fixes.
+  (404/403/410/500), Consent mit Cookie-Manager-Anbindung, selbst gehostete
+  Google-Fonts, srcset für Bilder und viele Fixes.
 - Einbindung: `"itech-world/sulu-tailwind-theme-bundle": "dev-feat/3.0.0"`.
   `minimum-stability` bleibt `stable`, weil die Dev-Version direkt in der
   Projekt-`composer.json` angegeben ist.

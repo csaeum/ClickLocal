@@ -116,6 +116,19 @@ ddev exec bin/adminconsole doctrine:migrations:version --add --all --no-interact
 ddev exec bin/adminconsole doctrine:schema:validate   # muss "in sync" melden
 ```
 
+Danach ein Theme anlegen, dem Webspace zuweisen und kompilieren:
+
+```bash
+ddev exec bin/adminconsole iw-sulu:theme:install corporate --webspace=website
+ddev exec bin/adminconsole iw-sulu:theme:compile
+```
+
+`theme:install` kompiliert zwar selbst, das Ergebnis lädt die Schriften aber
+noch von `fonts.googleapis.com`. Erst das zweite `theme:compile` stellt den
+`@import` auf die selbst gehostete Kopie unter `/iw-theme/fonts/` um. Prüfen:
+`ddev exec bin/adminconsole iw:tailwind-theme:check` muss „All critical checks
+passed“ melden.
+
 **Bestehende Datenbank (nach `git pull`):** nur neue Migrationen ausführen.
 
 ```bash
@@ -312,14 +325,30 @@ initialisiert sind:
 bin/adminconsole sulu:page:initialize
 ```
 
+Theme anlegen wie lokal (Abschnitt 4), auch hier mit dem zweiten
+`theme:compile`:
+
+```bash
+bin/adminconsole iw-sulu:theme:install corporate --webspace=website
+bin/adminconsole iw-sulu:theme:compile
+```
+
 ### P6. Bei jedem Deployment
 
 ```bash
 bin/adminconsole doctrine:migrations:migrate --no-interaction
 bin/adminconsole cache:clear
 bin/websiteconsole cache:clear
+bin/adminconsole iw-sulu:theme:fonts-download
+bin/adminconsole iw-sulu:theme:compile
 bin/websiteconsole fos:httpcache:clear
 ```
+
+`iw-sulu:theme:fonts-download` meldet, wenn der Server Google nicht erreicht.
+Dann lädt das Theme die Schriften weiter von `fonts.googleapis.com`.
+`iw-sulu:theme:compile` baut das Theme-CSS mit dem aktuellen Stand des Bundles
+neu. Es liegt in `var/cache/iw_sulu_tailwind_theme/`, das `cache:clear` nicht
+anfasst.
 
 `fos:httpcache:clear` leert den HTTP-Cache von Sulu (`var/share/<env>/http_cache`).
 `cache:clear` lässt ihn stehen, ohne den Schritt liefert die Website bis zu

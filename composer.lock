@@ -2621,12 +2621,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/steeven-th/SuluTailwindThemeBundle.git",
-                "reference": "11d964ad7c20a9cf4d1c7ed251475e66178a45cd"
+                "reference": "b06d581dc3c39b3adf77554f338ca4d3163f2556"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/steeven-th/SuluTailwindThemeBundle/zipball/11d964ad7c20a9cf4d1c7ed251475e66178a45cd",
-                "reference": "11d964ad7c20a9cf4d1c7ed251475e66178a45cd",
+                "url": "https://api.github.com/repos/steeven-th/SuluTailwindThemeBundle/zipball/b06d581dc3c39b3adf77554f338ca4d3163f2556",
+                "reference": "b06d581dc3c39b3adf77554f338ca4d3163f2556",
                 "shasum": ""
             },
             "require": {
@@ -2688,7 +2688,8 @@
                 "issues": "https://github.com/steeven-th/SuluTailwindThemeBundle/issues",
                 "source": "https://github.com/steeven-th/SuluTailwindThemeBundle/tree/feat/3.0.0"
             },
-            "time": "2026-10-13T07:04:38+00:00"
+            "time": "2026-11-06T15:12:04+00:00",
+            "published-time": "2026-11-06T15:12:10+00:00"
         },
         {
             "name": "jms/metadata",
@@ -16877,5 +16878,5 @@
         "ext-iconv": "*"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
