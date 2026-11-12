@@ -1,15 +1,16 @@
-## Aktueller Stand — 2026-11-11
+## Aktueller Stand — 2026-11-12
 
-**Aktives Issue:** keins. Branch `chore/deps-update` (noch nicht gepusht).
-**Erledigt:** Tailwind-Bundle auf `feat/3.0.0@b06d581`, `sulu/mcp-bundle`
-`1.0.1`, alle Composer- und npm-Updates innerhalb der Constraints. Lokal und im
-Browser getestet (Website, Admin-Login mit 2FA, MCP/OAuth komplett).
-**Nächster Schritt:** Push, PR, CI, Merge. Danach auf eigenem Branch das Bundle
-`Sulu-Bundles/wsc_sulubundle_orestbidacookieconsent` einbauen, anschließend
-`Sulu-Bundles/wsc_sulubundle_walkeros`.
-**Nach dem Merge in die Projekte (einmalig):** `iw-sulu:theme:compile` (altes
-Theme-CSS lädt sonst weiter Google Fonts), bei Projekten mit Veranstaltungen
-`iw-sulu:theme:migrate-event-location --dry-run`, dann ohne `--dry-run`.
+**Aktives Issue:** keins.
+**Erledigt:** Deps-Update (PR #16) in `main`: Tailwind-Bundle auf
+`feat/3.0.0@b06d581`, `sulu/mcp-bundle` `1.0.1`, Composer- und npm-Updates
+innerhalb der Constraints. Neues Tag-Schema `vJJJJ-MM-X` (siehe `Projekt.md`).
+**Nächster Schritt:** Auf eigenem Branch das Bundle
+`Sulu-Bundles/wsc_sulubundle_orestbidacookieconsent` einbauen.
+`Sulu-Bundles/wsc_sulubundle_walkeros` erst, wenn es einen Tag oder ein Release hat.
+**Nach dem Merge in die Projekte (einmalig, noch zurückgestellt):**
+`iw-sulu:theme:compile` (altes Theme-CSS lädt sonst weiter Google Fonts), bei
+Projekten mit Veranstaltungen `iw-sulu:theme:migrate-event-location --dry-run`,
+dann ohne `--dry-run`.
 **Blocker / Offene Fragen:** keine.
 
 **Stolperfallen:**

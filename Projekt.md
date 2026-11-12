@@ -10,7 +10,13 @@ Projekt aus der Vorlage“. Dort steht, welche Stellen umzubenennen sind.
 
 Die Vorlage ist die Quelle für alle gemeinsamen Änderungen (Sulu, Symfony,
 Bundles, CI, Doku). Projekte holen sie per `git merge vorlage/main`, siehe
-`docs/vorlage-updates.md`. Angeschlossene Projekte tragen den Tag `v1.0.0`.
+`docs/vorlage-updates.md`.
+
+**Tags:** Schema `vJJJJ-MM-X` (Jahr, Monat, laufende Nummer im Monat ab 1),
+z. B. `v2026-11-1`, `v2026-11-2`, `v2026-12-1`. Gilt für die Vorlage und für
+die Projekte. Nicht jeder Merge bekommt einen Tag, nur ein Stand, der
+festgehalten werden soll (z. B. ein Release oder ein Go-live). Die alten Tags
+`v0.1.0` und `v1.0.0` bleiben bestehen.
 
 **Lizenz:** AGPL v3 (`LICENSE`, `"license": "AGPL-3.0-or-later"` in
 `composer.json` und `package.json`). Neue Quelldateien bekommen den
