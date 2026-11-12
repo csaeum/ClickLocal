@@ -1,6 +1,16 @@
 {# Standard page: breadcrumbs + content blocks. No hero - the first block's heading becomes the page H1 #}
 {% extends 'base.html.twig' %}
 
+{# Breadcrumb structured data in the <head>, also when the trail is not displayed (same as the bundle's pages/default) #}
+{% block seo_structured_data %}
+    {{ parent() }}
+    {{ include('@ItechWorldSuluTailwindTheme/components/_breadcrumb_auto.html.twig', {
+        output: 'jsonld',
+        context: 'page',
+        pageUuid: resource.uuid|default(null),
+    }, with_context: false) }}
+{% endblock %}
+
 {% block content %}
     {# Bar above the blocks; the component itself honours the theme setting breadcrumbs_enabled #}
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 pt-6">

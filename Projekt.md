@@ -10,7 +10,13 @@ Projekt aus der Vorlage“. Dort steht, welche Stellen umzubenennen sind.
 
 Die Vorlage ist die Quelle für alle gemeinsamen Änderungen (Sulu, Symfony,
 Bundles, CI, Doku). Projekte holen sie per `git merge vorlage/main`, siehe
-`docs/vorlage-updates.md`. Angeschlossene Projekte tragen den Tag `v1.0.0`.
+`docs/vorlage-updates.md`.
+
+**Tags:** Schema `vJJJJ-MM-X` (Jahr, Monat, laufende Nummer im Monat ab 1),
+z. B. `v2026-11-1`, `v2026-11-2`, `v2026-12-1`. Gilt für die Vorlage und für
+die Projekte. Nicht jeder Merge bekommt einen Tag, nur ein Stand, der
+festgehalten werden soll (z. B. ein Release oder ein Go-live). Die alten Tags
+`v0.1.0` und `v1.0.0` bleiben bestehen.
 
 **Lizenz:** AGPL v3 (`LICENSE`, `"license": "AGPL-3.0-or-later"` in
 `composer.json` und `package.json`). Neue Quelldateien bekommen den
@@ -34,7 +40,7 @@ stammt aus dem Sulu-Skeleton und behält dessen `MIT`.
 Ein einziger Webspace, `config/webspaces/website.xml`, mit den Umgebungen
 `dev`/`test`/`stage`/`prod`.
 
-## Stack (Stand Paketprüfung 2026-10-29)
+## Stack (Stand Paketprüfung 2026-11-11)
 
 | Paket | Version | Zweck |
 |---|---|---|
@@ -45,7 +51,7 @@ Ein einziger Webspace, `config/webspaces/website.xml`, mit den Umgebungen
 | `sulu/automation-bundle` | `^3.0.1` | Zeitgesteuertes Veröffentlichen/Depublizieren |
 | `sulu/theme-bundle` | `^3.2.1` | Theme pro Webspace (`themes/wsc-website`) |
 | `sulu/redirect-bundle` | `^3.0.1` | 301-Weiterleitungen (alte URLs → neue Struktur) |
-| `sulu/mcp-bundle` | `~1.0.0-RC4` | MCP-Server (Inhalte per KI-Assistent pflegen, OAuth2) |
+| `sulu/mcp-bundle` | `^1.0.1` | MCP-Server (Inhalte per KI-Assistent pflegen, OAuth2) |
 | PHP | `8.4` | lokal und auf All-Inkl gleich halten |
 | MariaDB | `10.6` / `11.8` | All-Inkl läuft auf 10.6.23, DDEV nutzt dieselbe Hauptversion. Docker-Stacks laufen immer auf 11.8 (`docs/docker.md`). |
 | Node | `24` | nur lokal/CI für den Asset-Build, **nicht** auf dem Server |
@@ -57,9 +63,10 @@ Dev-Tools PHPStan, Rector, PHP-CS-Fixer, Twig-CS-Fixer und PHPUnit.
 ### Hinweise zum Tailwind-Theme-Bundle (Branch `feat/3.0.0`)
 
 - Das Projekt nutzt bewusst den Entwicklungs-Branch der kommenden Version 3.0,
-  um ihn zu testen. Stand 2026-10-13, Commit `11d964a`, 539 Commits weiter als
+  um ihn zu testen. Stand 2026-11-06, Commit `b06d581`, 562 Commits weiter als
   v2.4.1. Neu sind u. a. Farbverläufe, themenbasierte Fehlerseiten
-  (404/403/410/500), Video-Consent und viele Fixes.
+  (404/403/410/500), Consent mit Cookie-Manager-Anbindung, selbst gehostete
+  Google-Fonts, srcset für Bilder und viele Fixes.
 - Einbindung: `"itech-world/sulu-tailwind-theme-bundle": "dev-feat/3.0.0"`.
   `minimum-stability` bleibt `stable`, weil die Dev-Version direkt in der
   Projekt-`composer.json` angegeben ist.
@@ -73,14 +80,15 @@ Dev-Tools PHPStan, Rector, PHP-CS-Fixer, Twig-CS-Fixer und PHPUnit.
 
 ### Hinweise zum SuluMcpBundle
 
-- Es gibt noch **kein stabiles Release**, nur `1.0.0-RC4` vom 2026-10-21. Die
-  genaue Version hält die `composer.lock` fest (RC4, Commit `aa7fac3`). In der
-  `composer.json` steht `~1.0.0-RC4`, weil `composer validate --strict` (CI)
-  exakte Constraints ablehnt. Neue RCs oder `1.0.x` kommen nur mit
-  `composer update sulu/mcp-bundle`. Sobald `1.0.0` erscheint, wird darauf
-  umgestellt.
-- Abhängigkeiten: `symfony/mcp-bundle ^0.13`, `mcp/sdk ^0.8.1`,
+- Stabiles Release `1.0.1` (Constraint `^1.0.1`), vorher `1.0.0-RC4`.
+- Abhängigkeiten: `symfony/mcp-bundle` (installiert 0.15), `mcp/sdk` (0.9),
   `league/oauth2-server-bundle ^1.2`, `nyholm/psr7`, `symfony/lock`.
+  `league/oauth2-server-bundle` 2.x ist erst möglich, wenn das MCP-Bundle es
+  zulässt.
+- Seit `mcp/sdk` 0.9 prüft der DNS-Rebinding-Schutz neben `Host` auch `Origin`.
+  Same-Origin ist erlaubt, fremde Origins bekommen 403. Browser-Clients auf
+  einer anderen Domain brauchen
+  `mcp.servers.sulu.http.allowed_origins` in `config/packages/sulu_mcp.yaml`.
 - Die Flex-Recipe liegt in `recipes-contrib`. Dafür muss
   `extra.symfony.allow-contrib: true` gesetzt sein (ist in der Vorlage schon so).
 - Manuell bleiben: RSA-Schlüsselpaar in `config/jwt/` (**nicht** in Git), die

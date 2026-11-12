@@ -8,9 +8,10 @@ eigenen Anpassungen und holt Updates per `git merge` aus der Vorlage.
 So wird jedes Update nur einmal gemacht und geprüft, in der Vorlage. Pro Projekt
 bleiben nur Merge, CI, Pull Request und Deployment.
 
-**Versionen:** Ein Projekt, das auf diese Weise an die Vorlage angeschlossen ist,
-bekommt den Tag `v1.0.0`. Daran ist zu erkennen, welche Projekte auf der Vorlage
-aufbauen.
+**Versionen:** Tags folgen dem Schema `vJJJJ-MM-X` (siehe `Projekt.md`). Ob ein
+Projekt an die Vorlage angeschlossen ist, zeigt der Remote `vorlage` bzw. ein
+Merge von `vorlage/main` in der Historie. Ältere Projekte tragen dafür noch den
+Tag `v1.0.0` aus dem früheren Schema.
 
 ## Regel: Wer ändert welche Dateien
 
@@ -72,7 +73,7 @@ git merge vorlage/main
 
 Konflikte bei Projektwerten (Webspace, Domains, Theme-Name, Kopfzeilen) zugunsten
 des Projekts lösen. Danach wie bei einem Update testen (siehe unten), PR anlegen
-und nach dem Merge `v1.0.0` taggen.
+und mergen. Ein Tag (`vJJJJ-MM-X`) ist dafür nicht nötig.
 
 Ein Projekt ohne gemeinsame Historie (ohne Ergebnis bei `git merge-base`) wird
 einmalig mit `git merge --allow-unrelated-histories vorlage/main` angeschlossen.

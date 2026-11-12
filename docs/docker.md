@@ -106,6 +106,8 @@ dc exec app bin/adminconsole doctrine:migrations:version --add --all --no-intera
 dc exec app bin/adminconsole doctrine:schema:validate
 dc exec app bin/adminconsole sulu:security:role:create
 dc exec app bin/adminconsole sulu:security:user:create
+dc exec app bin/adminconsole iw-sulu:theme:install corporate --webspace=website
+dc exec app bin/adminconsole iw-sulu:theme:compile
 ```
 
 Der Benutzer bekommt die Sprache `de`, sonst fehlen im Webspace die Rechte.
@@ -116,6 +118,8 @@ Der Benutzer bekommt die Sprache `de`, sonst fehlen im Webspace die Rechte.
 git pull
 dc up -d --build
 dc exec app bin/adminconsole doctrine:migrations:migrate --no-interaction
+dc exec app bin/adminconsole iw-sulu:theme:fonts-download
+dc exec app bin/adminconsole iw-sulu:theme:compile
 ```
 
 Der Einstiegspunkt leert und wärmt beim Start den Cache beider Kernel.
