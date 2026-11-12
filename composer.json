@@ -55,7 +55,8 @@
         "symfony/monolog-bundle": "^4.0",
         "symfony/runtime": "^7.4",
         "symfony/security-bundle": "^7.4",
-        "symfony/twig-bundle": "^7.4"
+        "symfony/twig-bundle": "^7.4",
+        "wsc/sulu-orestbida-cookie-consent-bundle": "^2026.11"
     },
     "require-dev": {
         "cmsig/seal-memory-adapter": "^0.12.2",
@@ -207,5 +208,10 @@
             "allow-contrib": true,
             "require": "7.4.*"
         }
-    }
+    },
+    "repositories": [{
+        "name": "wsc-orestbida-cookie-consent",
+        "type": "vcs",
+        "url": "https://git.web-seo-consulting.eu/Sulu-Bundles/wsc_sulubundle_orestbidacookieconsent.git"
+    }]
 }

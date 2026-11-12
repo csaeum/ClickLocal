@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3b372959d3e08fba8a227b312de7a197",
+    "content-hash": "75b6f3e30d6ac2d68f55454c1936822e",
     "packages": [
         {
             "name": "clue/stream-filter",
@@ -14081,6 +14081,69 @@
             },
             "time": "2022-01-30T20:08:53+00:00",
             "published-time": "2022-01-30T20:14:18+00:00"
+        },
+        {
+            "name": "wsc/sulu-orestbida-cookie-consent-bundle",
+            "version": "v2026-11-2",
+            "source": {
+                "type": "git",
+                "url": "https://git.web-seo-consulting.eu/Sulu-Bundles/wsc_sulubundle_orestbidacookieconsent.git",
+                "reference": "3f8e87d459613e7fad2fbc7ba49c02948b315b1f"
+            },
+            "require": {
+                "php": ">=8.4",
+                "sulu/sulu": "^3.0"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.75",
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpunit/phpunit": "^12.0"
+            },
+            "type": "symfony-bundle",
+            "autoload": {
+                "psr-4": {
+                    "WSC\\SuluOrestbidaCookieConsentBundle\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "WSC\\SuluOrestbidaCookieConsentBundle\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "cs-check": [
+                    "php-cs-fixer fix --dry-run --diff --config=.php-cs-fixer.dist.php"
+                ],
+                "cs-fix": [
+                    "php-cs-fixer fix --config=.php-cs-fixer.dist.php"
+                ],
+                "phpstan": [
+                    "phpstan analyse --configuration=phpstan.neon --memory-limit=1G"
+                ],
+                "test": [
+                    "phpunit"
+                ]
+            },
+            "license": [
+                "AGPL-3.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Christian Säum",
+                    "email": "Christian.Saeum@Web-SEO-Consulting.eu",
+                    "homepage": "https://web-seo-consulting.eu"
+                }
+            ],
+            "description": "GDPR-compliant cookie consent for Sulu 3 based on Orestbida CookieConsent v3, with Sulu category management, consent-aware Sulu analytics and Google Consent Mode v2",
+            "keywords": [
+                "consent-mode",
+                "cookie-consent",
+                "gdpr",
+                "sulu",
+                "sulu-bundle"
+            ],
+            "time": "2026-11-10T18:29:44+00:00"
         }
     ],
     "packages-dev": [
