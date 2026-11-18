@@ -129,6 +129,7 @@
         {% endif %}
     {% endblock %}
 </head>
+{# nosemgrep: generic.html-templates.security.unquoted-attribute-var.unquoted-attribute-var - wsc_elb_globals() returns a finished, escaped data-elbglobals="…" attribute (or nothing), not a raw value #}
 <body class="relative text-[var(--color-text)]" {{ wsc_elb_globals({template: template|default(null), page: uuid|default(null)}) }}>
     {# Site-wide background image (Sulu snippet, area "site_settings") - shows behind every page, fixed while scrolling #}
     {# site_logo/site_background_image are set outside the block: {% set %} inside a Twig block is not visible to sibling blocks (e.g. homepage's content block reads site_logo) #}
