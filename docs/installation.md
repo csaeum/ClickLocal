@@ -159,6 +159,13 @@ ddev exec "cd assets/admin && npm install && npm run build"
 ddev exec bin/adminconsole sulu:admin:validate-build   # "JS Build is up to date"
 ```
 
+**Reihenfolge:** Erst die Website, dann den Admin bauen. `npm run build` der
+Website leert `public/build` und damit auch `public/build/admin`. Fehlt der
+Admin-Build, bleibt `/admin/` leer (`/build/admin/main.….js` liefert 404).
+Nach Änderungen an den `file:`-Paketen im Admin (z. B. den Admin-JS-Paketen
+der WSC-Bundles) `rm -rf assets/admin/node_modules/<paket>` und neu
+installieren, npm legt `file:`-Abhängigkeiten als Kopie ab.
+
 npm 11 meldet blockierte Install-Scripts für `core-js` und
 `@fortawesome/fontawesome-free`. Die nicht freigeben, sie zeigen nur Hinweistexte.
 
@@ -188,6 +195,17 @@ Die Artikeltypen des Tailwind-Bundles (Blogbeitrag, Nachrichten, Veranstaltung)
 bringen eigene Berechtigungen mit (`sulu.article.articles_publications`,
 `…_news`, `…_events`). Sie stehen in derselben Rollen-Ansicht unter „Artikel“
 und müssen der Rolle einmal gegeben werden.
+
+Die WSC-Bundles bringen Webspace-Berechtigungen mit: Consent
+(`wsc.cookie_consent.webspaces.website`, dazu `wsc.cookie_consent.cookies` für
+die Cookie-Liste) und walkerOS (`wsc.walkeros.webspaces.website`).
+Sie erscheinen im Admin unter Einstellungen → Benutzerrollen → Rolle → Webspaces
+als zwei Zeilen „webspaces.website“ und müssen der Rolle einmal gegeben werden
+(Ansehen und Bearbeiten), sonst fehlen im Webspace die Tabs „Cookie Consent“
+und „WalkerOS“. Danach den Admin neu laden. Die Bundle-Migrationen (Tabellen
+für Cookies, Consent- und walkerOS-Einstellungen) laufen mit
+`bin/adminconsole doctrine:migrations:migrate` mit, in der Entwicklung nur nach
+Bestätigung.
 
 Ohne Admin-Benutzer Rolle vor Benutzer anlegen:
 

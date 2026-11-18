@@ -56,7 +56,9 @@
         "symfony/runtime": "^7.4",
         "symfony/security-bundle": "^7.4",
         "symfony/twig-bundle": "^7.4",
-        "wsc/sulu-orestbida-cookie-consent-bundle": "^2026.11"
+        "wsc/sulu-orestbida-cookie-consent-bundle": "^2026.11",
+        "wsc/sulu-walkeros-bundle": "^2026.11",
+        "wsc/sulubundle-tailwindthemeextrablocks": "^2026.11"
     },
     "require-dev": {
         "cmsig/seal-memory-adapter": "^0.12.2",
@@ -210,6 +212,14 @@
         }
     },
     "repositories": [{
+        "name": "wsc-walkeros",
+        "type": "vcs",
+        "url": "https://git.web-seo-consulting.eu/Sulu-Bundles/wsc_sulubundle_walkeros.git"
+    },{
+        "name": "wsc-tailwindtheme-extrablocks",
+        "type": "vcs",
+        "url": "https://git.web-seo-consulting.eu/Sulu-Bundles/wsc_sulubundle_tailwindthemeextrablocks.git"
+    },{
         "name": "wsc-orestbida-cookie-consent",
         "type": "vcs",
         "url": "https://git.web-seo-consulting.eu/Sulu-Bundles/wsc_sulubundle_orestbidacookieconsent.git"

@@ -1,12 +1,19 @@
-## Aktueller Stand — 2026-11-12
+## Aktueller Stand — 2026-11-18
 
 **Aktives Issue:** keins.
-**Erledigt:** Deps-Update (PR #16) in `main`: Tailwind-Bundle auf
-`feat/3.0.0@b06d581`, `sulu/mcp-bundle` `1.0.1`, Composer- und npm-Updates
-innerhalb der Constraints. Neues Tag-Schema `vJJJJ-MM-X` (siehe `Projekt.md`).
-**Nächster Schritt:** Auf eigenem Branch das Bundle
-`Sulu-Bundles/wsc_sulubundle_orestbidacookieconsent` einbauen.
-`Sulu-Bundles/wsc_sulubundle_walkeros` erst, wenn es einen Tag oder ein Release hat.
+**Erledigt:** Auf `feature/cookie-consent`: Consent-Bundle eingebunden (Banner,
+Footer-Link), Composer- und npm-Updates innerhalb der Constraints, dazu die
+Bundles `wsc/sulu-walkeros-bundle` und `wsc/sulubundle-tailwindthemeextrablocks`
+(siehe `Projekt.md`, „Hinweise zu den WSC-Bundles“). Im DDEV geprüft: Platzhalter
+für OSM, YouTube und die Mehrfach-Karte, Freigabe pro Dienst, Admin-Tabs
+„Cookie Consent“ und „WalkerOS“, die fünf walkerOS-Migrationen laufen.
+Die Testseite `/testseite` enthält YouTube, OSM und eine Karte mit zwei Pins.
+**Nächster Schritt:** PR `feature/cookie-consent` prüfen und mergen. Offen im
+DDEV: Block `columns` befüllen und rendern, walkerOS-Tagging im Webspace
+einschalten und mit `walker.js` testen, Banner beim Erstbesuch in einem
+sauberen Browser, Zustimmung zu YouTube.
+Adapter für `iw:consent-request`/`iw:consent-preferences` fehlt noch
+(`wsc_sulubundle_orestbidacookieconsent#65`), bis dahin der Footer-Override.
 **Nach dem Merge in die Projekte (einmalig, noch zurückgestellt):**
 `iw-sulu:theme:compile` (altes Theme-CSS lädt sonst weiter Google Fonts), bei
 Projekten mit Veranstaltungen `iw-sulu:theme:migrate-event-location --dry-run`,
@@ -14,6 +21,13 @@ dann ohne `--dry-run`.
 **Blocker / Offene Fragen:** keine.
 
 **Stolperfallen:**
+- `npm run build` der Website leert `public/build/admin`. Danach den Admin neu
+  bauen (`cd assets/admin && npm run build`), sonst ist `/admin/` leer.
+- Neue Webspace-Berechtigungen der WSC-Bundles müssen der Rolle im Admin einmal
+  gegeben werden, sonst fehlen die Tabs „Cookie Consent“ und „WalkerOS“
+  (`docs/installation.md`, Abschnitt 6).
+- `composer update` bricht am Ende mit „Could not authenticate against
+  github.com“ ab (Flex-Rezepte). Pakete und Lock-Datei sind trotzdem in Ordnung.
 - `config/routes.yaml` des Symfony-7.4-Skeletons lud mit `routing.controllers`
   auch Bundle-Controller ohne Prefix (MCP-Register/Consent landeten unter
   `/mcp/…`). Jetzt wird nur `src/Controller/` geladen und das Tailwind-Bundle

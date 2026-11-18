@@ -73,6 +73,12 @@
                 "enabled": true,
                 "fetch": "lazy"
             }
+        },
+        "@wsc/sulubundle-tailwindthemeextrablocks": {
+            "locations_map": {
+                "enabled": true,
+                "fetch": "lazy"
+            }
         }
     },
     "entrypoints": []

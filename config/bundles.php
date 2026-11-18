@@ -59,4 +59,6 @@ return [
     League\Bundle\OAuth2ServerBundle\LeagueOAuth2ServerBundle::class => ['all' => true],
     Sulu\Mcp\Infrastructure\Symfony\HttpKernel\SuluMcpBundle::class => ['all' => true],
     WSC\SuluOrestbidaCookieConsentBundle\WSCSuluOrestbidaCookieConsentBundle::class => ['all' => true],
+    WSC\SuluWalkerOSBundle\WSCSuluWalkerOSBundle::class => ['all' => true],
+    Wsc\SuluBundleTailwindThemeExtraBlocks\WscSuluBundleTailwindThemeExtraBlocksBundle::class => ['all' => true],
 ];

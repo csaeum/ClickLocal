@@ -129,7 +129,7 @@
         {% endif %}
     {% endblock %}
 </head>
-<body class="relative text-[var(--color-text)]">
+<body class="relative text-[var(--color-text)]" {{ wsc_elb_globals({template: template|default(null), page: uuid|default(null)}) }}>
     {# Site-wide background image (Sulu snippet, area "site_settings") - shows behind every page, fixed while scrolling #}
     {# site_logo/site_background_image are set outside the block: {% set %} inside a Twig block is not visible to sibling blocks (e.g. homepage's content block reads site_logo) #}
     {% set site_settings = sulu_snippet_load_by_area('site_settings') %}
@@ -234,5 +234,8 @@
 
     {# Cookie consent banner (wsc/sulu-orestbida-cookie-consent-bundle), configured per webspace in the admin (Webspaces > Cookie Consent) #}
     {{ wsc_cookie_consent() }}
+
+    {# walkerOS loader (wsc/sulu-walkeros-bundle): must come right after the consent banner, loads walker.js only after consent #}
+    {{ wsc_elb_loader() }}
 </body>
 </html>

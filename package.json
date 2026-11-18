@@ -4,6 +4,7 @@
         "@babel/preset-env": "^8.0.0",
         "@hotwired/stimulus": "^3.0.0",
         "@itech-world/sulu-tailwind-theme-bundle": "file:vendor/itech-world/sulu-tailwind-theme-bundle/assets",
+        "@wsc/sulubundle-tailwindthemeextrablocks": "file:vendor/wsc/sulubundle-tailwindthemeextrablocks/assets",
         "@symfony/stimulus-bridge": "^3.2.0 || ^4.0.0",
         "@symfony/webpack-encore": "^7.0.0",
         "@tailwindcss/postcss": "^4.3.2",
