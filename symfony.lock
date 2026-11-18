@@ -538,5 +538,14 @@
             "version": "3.0",
             "ref": "d42582ae1bce86fd43491d6264c738b0867f8ffe"
         }
+    },
+    "wsc/sulu-orestbida-cookie-consent-bundle": {
+        "version": "v2026-11-2"
+    },
+    "wsc/sulu-walkeros-bundle": {
+        "version": "v2026-11-7"
+    },
+    "wsc/sulubundle-tailwindthemeextrablocks": {
+        "version": "v2026-11-1"
     }
 }

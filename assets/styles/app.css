@@ -2,4 +2,5 @@
 @import "@itech-world/sulu-tailwind-theme-bundle";
 @import "@itech-world/sulu-tailwind-theme-bundle/styles/tailwind-theme-bridge.css";
 @source "../../vendor/itech-world/sulu-tailwind-theme-bundle/templates";
+@source "../../vendor/wsc/sulubundle-tailwindthemeextrablocks/templates";
 @source "../../templates";
