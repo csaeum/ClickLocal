@@ -14,7 +14,10 @@ auch nicht bei „Nur notwendige“), walkerOS mit lokalem Stack: nach „Alle
 akzeptieren“ lädt `walker.js`, `page view`, `scroll_*`, `engaged_*` und
 `link outbound` kommen im Collector und in Matomo (Site 12) an. YouTube lädt
 nach „Inhalt anzeigen“.
-**Nächster Schritt:** PR `feature/cookie-consent` prüfen und mergen.
+PR #17 (`feature/cookie-consent`) ist in `main`, Stand getaggt als `v2026-11-1`
+(Paketstand in `README.md`).
+**Nächster Schritt:** Die offenen Punkte unten klären. Die Vorlage in die Projekte
+mergen bleibt zurückgestellt.
 Offen: Video-Events von `walkeros-video.js` (Abspielen im YouTube-Frame),
 Erstbesuch auch auf einem echten sauberen Profil, doppeltes `session start` im
 Collector-Log klären (zwei Einträge im Abstand von 6 ms), Matomo-Timeout beim
