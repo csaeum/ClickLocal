@@ -28,7 +28,7 @@ Stand der Pakete: 2026-11-18.
 
 | Paket | Version | Zweck |
 |---|---|---|
-| `itech-world/sulu-tailwind-theme-bundle` | `dev-feat/3.0.0` (`b06d581`) | Theme-Engine, Tailwind 4, Basis-Blöcke |
+| `itech-world/sulu-tailwind-theme-bundle` | `dev-feat/3.0.0` (`6b4078d`) | Theme-Engine, Tailwind 4, Basis-Blöcke |
 | `sulu/form-bundle` | 3.0.1 | Formulare |
 | `sulu/automation-bundle` | 3.0.1 | Zeitgesteuertes Veröffentlichen |
 | `sulu/theme-bundle` | 3.2.1 | Theme pro Webspace |
@@ -45,15 +45,15 @@ Stand der Pakete: 2026-11-18.
 | Tailwind CSS | 4.3.5 |
 | Webpack Encore | 7.2.1 |
 | FOS HttpCache | 3.4.1 |
-| Scheb 2FA | 8.7.0 |
+| Scheb 2FA | 8.8.0 |
 | SEAL Loupe Adapter | 0.12.19 |
 
 ### Entwicklungswerkzeuge
 
 | Paket | Version |
 |---|---|
-| PHPStan | 2.3.6 |
-| PHPUnit | 12.5.44 |
+| PHPStan | 2.3.7 |
+| PHPUnit | 12.5.45 |
 | PHP-CS-Fixer | 3.95.32 |
 | Rector | 2.8.5 |
 

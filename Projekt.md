@@ -40,7 +40,7 @@ stammt aus dem Sulu-Skeleton und behält dessen `MIT`.
 Ein einziger Webspace, `config/webspaces/website.xml`, mit den Umgebungen
 `dev`/`test`/`stage`/`prod`.
 
-## Stack (Stand Paketprüfung 2026-11-11)
+## Stack (Stand Paketprüfung 2026-11-21)
 
 | Paket | Version | Zweck |
 |---|---|---|
@@ -91,7 +91,7 @@ Dev-Tools PHPStan, Rector, PHP-CS-Fixer, Twig-CS-Fixer und PHPUnit.
 ### Hinweise zum Tailwind-Theme-Bundle (Branch `feat/3.0.0`)
 
 - Das Projekt nutzt bewusst den Entwicklungs-Branch der kommenden Version 3.0,
-  um ihn zu testen. Stand 2026-11-06, Commit `b06d581`, 562 Commits weiter als
+  um ihn zu testen. Stand 2026-11-21, Commit `6b4078d` (17 Commits nach `b06d581`), über 560 Commits weiter als
   v2.4.1. Neu sind u. a. Farbverläufe, themenbasierte Fehlerseiten
   (404/403/410/500), Consent mit Cookie-Manager-Anbindung, selbst gehostete
   Google-Fonts, srcset für Bilder und viele Fixes.
