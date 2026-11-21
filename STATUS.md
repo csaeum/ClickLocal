@@ -1,7 +1,13 @@
-## Aktueller Stand — 2026-11-18
+## Aktueller Stand — 2026-11-21
 
 **Aktives Issue:** keins.
-**Erledigt:** Auf `feature/cookie-consent`: Consent-Bundle eingebunden (Banner,
+**Letzte Sitzung (2026-11-21):** Auf `feature/deps-update-2026-11`: alle Pakete
+innerhalb der Constraints aktualisiert, Tailwind-Bundle von `b06d581` auf
+`6b4078d` (Details in `README.md`). Bewusst ausgelassen: `doctrine-bundle` 3,
+`doctrine-migrations-bundle` 4, `phpunit` 13, Symfony 8 und die Major-Sprünge im
+Admin-Stack (React, MobX u. a.). Lokal im DDEV geprüft, PHPStan und die
+CS-Fixer sind sauber. Release als `v2026-11-2` folgt nach dem Merge.
+**Davor:** Auf `feature/cookie-consent`: Consent-Bundle eingebunden (Banner,
 Footer-Link), Composer- und npm-Updates innerhalb der Constraints, dazu die
 Bundles `wsc/sulu-walkeros-bundle` und `wsc/sulubundle-tailwindthemeextrablocks`
 (siehe `Projekt.md`, „Hinweise zu den WSC-Bundles“). Im DDEV geprüft: Platzhalter
@@ -28,9 +34,23 @@ Adapter für `iw:consent-request`/`iw:consent-preferences` fehlt noch
 `iw-sulu:theme:compile` (altes Theme-CSS lädt sonst weiter Google Fonts), bei
 Projekten mit Veranstaltungen `iw-sulu:theme:migrate-event-location --dry-run`,
 dann ohne `--dry-run`.
+Mit dem Bundle-Stand `6b4078d` kommen zwei Breaking Changes dazu (Ablauf in
+`vendor/itech-world/sulu-tailwind-theme-bundle/doc/upgrade-3.0.0.md`):
+`iw-sulu:theme:migrate-block-cards` (Blockkarten lesen nicht mehr den Tab
+„Cards“, Aussehen sonst verändert) und bei Projekten mit Artikeln
+`iw-sulu:theme:migrate-article-hero` (Untertitel von `subtitle` nach
+`heroSubtitle`, sonst fehlt er). Danach das Theme neu kompilieren. Beide
+Commands wurden in der Vorlage noch nicht ausgeführt.
 **Blocker / Offene Fragen:** keine.
 
 **Stolperfallen:**
+- `composer update` entfernt aus `assets/controllers.json` den Eintrag
+  `@wsc/sulubundle-tailwindthemeextrablocks` (`locations_map`, `lazy`). Das
+  Symfony-UX-Sync räumt ihn weg, sodass die Karte (Block `locations`) ohne
+  Stimulus-Controller bliebe. Nach jedem `composer update` `git diff
+  assets/controllers.json` prüfen und den Eintrag per `git checkout
+  assets/controllers.json` wiederherstellen. Der Webpack-Build ändert die
+  Datei nicht.
 - `npm run build` der Website leert `public/build/admin`. Danach den Admin neu
   bauen (`cd assets/admin && npm run build`), sonst ist `/admin/` leer.
 - Neue Webspace-Berechtigungen der WSC-Bundles müssen der Rolle im Admin einmal
@@ -103,7 +123,7 @@ dann ohne `--dry-run`.
   Go-live auf ein getaggtes `^3.0` umstellen.
 - `templates/bundles/ItechWorldSuluTailwindThemeBundle/footer/_columns.html.twig`
   und `…/footer/_footer_copyright.html.twig` sind Kopien aus Bundle-Commit
-  `b06d581`. Nach jedem Bundle-Update gegen die gleichnamigen Dateien unter
+  `b06d581` (bis `6b4078d` unverändert, geprüft 2026-11-21). Nach jedem Bundle-Update gegen die gleichnamigen Dateien unter
   `vendor/…/templates/footer/` vergleichen.
 - Icons kommen aus dem Theme-Bundle (Feldtyp `iw_theme_icon_picker`,
   Heroicons oder Bild aus der Medienbibliothek). Kein FontAwesome einbinden.
