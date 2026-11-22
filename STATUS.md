@@ -1,12 +1,14 @@
 ## Aktueller Stand — 2026-11-21
 
 **Aktives Issue:** keins.
-**Letzte Sitzung (2026-11-21):** Auf `feature/deps-update-2026-11`: alle Pakete
+**Letzte Sitzung (2026-11-21/22):** PR #18 gemergt, Tag `v2026-11-2`. Danach fehlende
+Tabellen-Migration fürs Tailwind-Bundle nachgezogen (siehe Stolperfallen). Der
+Stand davor: alle Pakete
 innerhalb der Constraints aktualisiert, Tailwind-Bundle von `b06d581` auf
 `6b4078d` (Details in `README.md`). Bewusst ausgelassen: `doctrine-bundle` 3,
 `doctrine-migrations-bundle` 4, `phpunit` 13, Symfony 8 und die Major-Sprünge im
 Admin-Stack (React, MobX u. a.). Lokal im DDEV geprüft, PHPStan und die
-CS-Fixer sind sauber. Release als `v2026-11-2` folgt nach dem Merge.
+CS-Fixer sind sauber.
 **Davor:** Auf `feature/cookie-consent`: Consent-Bundle eingebunden (Banner,
 Footer-Link), Composer- und npm-Updates innerhalb der Constraints, dazu die
 Bundles `wsc/sulu-walkeros-bundle` und `wsc/sulubundle-tailwindthemeextrablocks`
@@ -39,11 +41,26 @@ Mit dem Bundle-Stand `6b4078d` kommen zwei Breaking Changes dazu (Ablauf in
 `iw-sulu:theme:migrate-block-cards` (Blockkarten lesen nicht mehr den Tab
 „Cards“, Aussehen sonst verändert) und bei Projekten mit Artikeln
 `iw-sulu:theme:migrate-article-hero` (Untertitel von `subtitle` nach
-`heroSubtitle`, sonst fehlt er). Danach das Theme neu kompilieren. Beide
-Commands wurden in der Vorlage noch nicht ausgeführt.
+`heroSubtitle`, sonst fehlt er und ein Speichern im Admin löscht den alten
+Untertitel endgültig, also vor jeder Bearbeitung von Artikeln). Immer erst mit
+`--dry-run`. Eigene Artikel-Templates mit `article-hero.xml` brauchen
+`--template=<name>`. Danach das Theme neu kompilieren. Beide Commands wurden in
+der Vorlage noch nicht ausgeführt.
+Reihenfolge pro Projekt: `doctrine:migrations:migrate` (mit Bestätigung, enthält
+die Tabelle `iw_sulu_tailwind_theme_media_origin`), dann
+`migrate-article-hero`, `migrate-block-cards`, `iw-sulu:theme:compile`, zuletzt
+Admin und Website prüfen (Blockkarten, Artikel-Köpfe, Bilder mit Credits).
 **Blocker / Offene Fragen:** keine.
 
 **Stolperfallen:**
+- Das Tailwind-Bundle bringt ab `6b4078d` eine eigene Tabelle mit
+  (`iw_sulu_tailwind_theme_media_origin`, Bildherkunft für Credits und KI-Label),
+  aber keine Migration. Sie liegt als `migrations/Version20261122105728.php` in
+  der Vorlage. Ohne sie rendern Bilder ohne Label, es gibt keinen Fehler, aber
+  `doctrine:schema:validate` meldet das Schema als nicht in sync. Bei künftigen
+  Bundle-Updates `doctrine:schema:update --dump-sql` prüfen (nur lesen) und bei
+  Bedarf mit `doctrine:migrations:diff --namespace=DoctrineMigrations` eine
+  Migration erzeugen.
 - `composer update` entfernt aus `assets/controllers.json` den Eintrag
   `@wsc/sulubundle-tailwindthemeextrablocks` (`locations_map`, `lazy`). Das
   Symfony-UX-Sync räumt ihn weg, sodass die Karte (Block `locations`) ohne
