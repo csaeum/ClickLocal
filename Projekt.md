@@ -1,228 +1,165 @@
-# Projekt: Sulu-Vorlage (WSC)
+# Schaufenster
 
-Vorlage für neue WSC-Sulu-Projekte: Sulu 3 mit Tailwind-Theme-Bundle,
-blockbasierten Seitenvorlagen, Blog/News/Events, Formularen und MCP-Server.
-Entstanden aus `SuluProjekt_WunschSchreiner` (Stand `v0.1.0`), die
-projektspezifischen Namen sind durch neutrale Standardwerte ersetzt.
+> Sulu-CMS-Projekt für Vereine, Werbegemeinschaften und Institutionen: Mitglieder-Seiten, Kontaktformulare und Monitor-Slideshow für Werbung.
 
-Ein neues Projekt startet mit `docs/installation.md`, Abschnitt 0 „Neues
-Projekt aus der Vorlage“. Dort steht, welche Stellen umzubenennen sind.
+Erster Einsatz: Werbegemeinschaft Küps (https://einkaufen-kueps.de/)
+Repo: `Komplett-Projekte/SuluProjekt_Schaufenster`
+Basis: `Komplett-Projekte/SuluProjekt_Vorlage` (siehe Abschnitt 4)
 
-Die Vorlage ist die Quelle für alle gemeinsamen Änderungen (Sulu, Symfony,
-Bundles, CI, Doku). Projekte holen sie per `git merge vorlage/main`, siehe
-`docs/vorlage-updates.md`.
+---
 
-**Tags:** Schema `vJJJJ-MM-X` (Jahr, Monat, laufende Nummer im Monat ab 1),
-z. B. `v2026-11-1`, `v2026-11-2`, `v2026-12-1`. Gilt für die Vorlage und für
-die Projekte. Nicht jeder Merge bekommt einen Tag, nur ein Stand, der
-festgehalten werden soll (z. B. ein Release oder ein Go-live). Die alten Tags
-`v0.1.0` und `v1.0.0` bleiben bestehen.
+## 1. Ziel
 
-**Lizenz:** AGPL v3 (`LICENSE`, `"license": "AGPL-3.0-or-later"` in
-`composer.json` und `package.json`). Neue Quelldateien bekommen den
-AGPL-Header aus den globalen Regeln. Ausnahme: `assets/admin/package.json`
-stammt aus dem Sulu-Skeleton und behält dessen `MIT`.
+Ein wiederverwendbares Sulu-Projekt, mit dem eine Gemeinschaft (Verein, Werbegemeinschaft, Institution) ihre Mitglieder im Internet darstellt. Jedes Mitglied pflegt seine eigene Seite selbst. Zusätzlich laufen Monitore (z. B. in Schaufenstern oder Rathaus), auf denen die Mitglieder per Bild-Slides werben.
 
-**Hosting-Ziele (pro Projekt eines wählen):**
+**Mehrfach einsetzbar:** Jeder Verein bekommt eine **eigene Installation** (eigene Datenbank, eigener Webspace, eigene Domain). Der Code ist derselbe, Unterschiede liegen in der Konfiguration (Name, Logo, Farben, Kontingente, Adressen). Updates kommen per `git merge` aus diesem Repo bzw. der Vorlage.
 
-- **Shared Hosting** (z. B. All-Inkl): kein Docker, kein Node auf dem Server.
-  Ablauf in `docs/installation.md`, Abschnitt „Produktion“.
-- **Docker** hinter Traefik: `Dockerfile`, `docker-compose.yml` plus Override
-  (`docker-compose.traefik.yml` oder `docker-compose.local.yml`),
-  `.env.docker.dist`. Ablauf in `docs/docker.md`.
+## 2. Rollen
 
-## Domain / Webspace (Standardwerte der Vorlage)
+| Rolle | Rechte |
+|---|---|
+| Admin | Darf alles (Seiten, Mitglieder, Monitore, Slides, Blog, Rechtliches, Freigaben) |
+| Mitglied | Darf nur die eigene Seite, das eigene Kontaktformular und die eigenen Slide-Bilder bearbeiten |
+| Besucher | Öffentliche Website, Kontaktformular |
+
+## 3. Funktionen
+
+### 3.1 Mitglieder-Seiten
+- Jedes Mitglied bekommt eine eigene Seite unterhalb von z. B. `/mitglieder/<name>`.
+- Struktur wird vom Admin vorgegeben: **1–2 Seitentemplates (Layouts)**.
+- Innerhalb des Layouts befüllt das Mitglied die Content-Blöcke selbst (Text, Bild, Galerie, Öffnungszeiten, Karte, Links usw.).
+- Block-Auswahl pro Template begrenzt, damit das Design stabil bleibt.
+- Mitglieder-Übersichtsseite (Liste/Kacheln, Filter nach Branche, optional Karte mit dem Block `locations`).
+- **Freigabe wie bei Slides:** Standard ist „Mitglied darf direkt veröffentlichen“. Bei gesetztem Flag „Prüfung erforderlich“ darf das Mitglied nur Entwürfe speichern, Admins werden benachrichtigt und veröffentlichen (Umsetzung über das Sulu-Recht „live“, im Detail beim Issue klären).
+- Beim Anlegen eines Mitglieds wird automatisch alles Nötige erzeugt (Seite, Rolle mit Rechten nur auf die eigene Seite, Kontaktformular, Sulu-User), per Event-Subscriber. Das Mitglied bekommt eine Einladungs-Mail und kann sein Passwort selbst setzen und zurücksetzen.
+- **Deaktivieren:** Ein Mitglied kann pausiert werden. Seite geht offline, Slides werden aus den Monitoren genommen, Login gesperrt, nichts wird gelöscht.
+- **Löschen:** Beim Löschen eines Mitglieds wird alles mitgelöscht (Seite, Rolle, User, Formular samt Einträgen, Slides, Bilddateien inkl. generierter Thumbnails). Vorher Sicherheitsabfrage, die auflistet, was gelöscht wird.
+- **Import:** Mitglieder lassen sich per CSV anlegen (Start in Küps mit vielen Mitgliedern).
+
+### 3.2 Kontaktformular pro Mitglied
+- Jedes Mitglied hat ein eigenes Kontaktformular auf seiner Seite.
+- Mails aus diesem Formular gehen an die E-Mail-Adresse des jeweiligen Mitglieds.
+- Spam-Schutz (Honeypot/Zeitprüfung, DSGVO-konform ohne Google), Einwilligungs-Checkbox, Speicherung optional mit automatischer Löschfrist.
+
+### 3.3 Monitor-Slideshow
+- Auf den Monitoren laufen die Slides **aller** Mitglieder. Ein Mitglied darf aber nur **seine eigenen** Slides bearbeiten oder austauschen.
+- **Kontingente:**
+  - **X** = Anzahl Slides, die ein Mitglied insgesamt hochladen darf (Standard 100).
+  - **Y** = Anzahl Slides, die ein Mitglied pro Monitor gleichzeitig veröffentlichen darf (Standard 5).
+  - Beide überschreibbar pro Mitglied, Y zusätzlich pro Monitor.
+- Monitore rufen eine feste URL auf, z. B. `https://monitor1.domain.de` (Machbarkeit auf dem Webspace klären, siehe Offene Punkte).
+- Alle **5 Sekunden** wechselt der Slide (Intervall pro Monitor konfigurierbar).
+- Es können **beliebig viele Monitore** angelegt werden (Admin). Ein Monitor hat Name, Kennung, Intervall, **Ausrichtung** (Quer-/Hochformat) und **Auflösung**. Daraus ergeben sich Bildvorgaben und Zuschnitt.
+- **Admin-Slides:** Die Gemeinschaft kann eigene Slides schalten (z. B. Weihnachtsmarkt, Sponsoren), die keinem Mitglied gehören. Für sie gelten **weder X noch Y**, sie brauchen keine Freigabe und werden nur von Admins bearbeitet.
+- Das Mitglied wählt pro Slide, auf welchen Monitoren sie läuft (im Rahmen von Y) und sieht vor der Veröffentlichung eine **Vorschau**.
+- Slides sind per **Automation** aktivierbar bzw. deaktivierbar (zeitgesteuert, von–bis).
+- **Freigabe-Workflow:**
+  - Status einer Slide: `entwurf` → `zur_pruefung` → `freigegeben` bzw. `abgelehnt` (mit Begründung).
+  - Nur `freigegebene` Slides laufen auf den Monitoren.
+  - Standard: automatische Freigabe (global und pro Mitglied über das Flag „Prüfung erforderlich“ umschaltbar).
+  - Bei Prüfpflicht gehen neue oder geänderte Slides auf `zur_pruefung` und lösen eine **Benachrichtigung an die Admins** aus: **E-Mail und Hinweis im Sulu-Admin**.
+  - Ändert ein Mitglied eine bereits freigegebene Slide, fällt sie bei Prüfpflicht zurück auf `zur_pruefung`.
+  - Admin kann jede Slide jederzeit sperren. Freigaben und Sperren werden protokolliert (wer, wann).
+- **Upload-Bedingungen:** Beim Hochladen bestätigt das Mitglied die Bildrechte und, falls Personen abgebildet sind, deren Einwilligung (Nutzungsbedingungen).
+- Vollbild-Ansicht, ohne Navigation, automatischer Reload bei Änderungen, robust bei Netzausfall, Fallback-Slide wenn nichts läuft.
+- **Monitor-Status:** Admin sieht, wann sich ein Monitor zuletzt gemeldet hat (Heartbeat).
+
+### 3.4 Allgemeine Inhalte
+- Impressum, Datenschutz
+- Blog / News (Artikeltypen des Theme-Bundles)
+- Weitere freie Seiten (Startseite, Über uns, Veranstaltungen usw.)
+- SEO: Sitemap, Meta-Daten, Open Graph, strukturierte Daten `LocalBusiness` für Mitglieder-Seiten
+- Cookie-Einwilligung nur, wo nötig (OSM-Karten, YouTube) über das Consent-Bundle. walkerOS-Tagging standardmäßig aus.
+
+### 3.5 Rechte
+- Mitglieder sehen und bearbeiten ausschließlich ihre eigenen Seiten und Slide-Bilder.
+- Admin hat Zugriff auf alles.
+- Der Sulu-Admin ist für Laien komplex: Mitglieder bekommen einen **reduzierten Admin** (nur eigene Seite, eigene Slides, eigene Formular-Einträge) und eine bebilderte Kurzanleitung.
+
+## 4. Technischer Ansatz
+
+**Basis ist `SuluProjekt_Vorlage`.** Das Projekt entsteht nach `docs/installation.md`, Abschnitt 0 („Neues Projekt aus der Vorlage“). Gemeinsame Änderungen (Sulu, Symfony, Bundles, CI, Doku) kommen per `git merge vorlage/main`, siehe `docs/vorlage-updates.md` der Vorlage.
+
+| Thema | Entscheidung |
+|---|---|
+| CMS | Sulu 3.x (Vorlage: `~3.0.11`), Symfony 7.4, PHP 8.4 |
+| Datenbank | MariaDB. Auf All-Inkl 10.6, DDEV nutzt dieselbe Hauptversion (Vorlage-Vorgabe) |
+| Theme | `itech-world/sulu-tailwind-theme-bundle` ([steeven-th/SuluTailwindThemeBundle](https://github.com/steeven-th/SuluTailwindThemeBundle)), Vorlage nutzt `dev-feat/3.0.0`. Vor Go-live auf getaggtes `^3.0` umstellen. |
+| Zusatzblöcke | `wsc/sulubundle-tailwindthemeextrablocks` (`columns`, `locations`) |
+| Cookie-Banner | `wsc/sulu-orestbida-cookie-consent-bundle` |
+| Tracking | `wsc/sulu-walkeros-bundle` (standardmäßig aus, pro Webspace im Admin schaltbar) |
+| Formulare | `sulu/form-bundle` ^3.0.1, pro Mitglied ein Formular mit eigenem Empfänger |
+| Automation | `sulu/automation-bundle` ^3.0.1, Cron über das KAS des Hosters |
+| Slides/Monitore/Mitglieder | Eigenes Bundle `WSC_SuluBundle_Schaufenster` (Repo unter `Sulu-Bundles/`, Namespace `WSC\SuluSchaufenster`) mit Entities, Admin-Ansicht, Freigabe-Workflow, Benachrichtigungen und Slideshow-Controller samt kleinem JS-Slider. Das Projekt bindet es per Composer ein und hält nur Konfiguration, Templates und Theme. |
+| Monitor-Adressen | `monitorX.domain.de` zeigt auf denselben Webspace. Eine Symfony-Route mit Host-Bedingung im Bundle erkennt den Monitor an der Subdomain und läuft vor dem Sulu-Website-Routing. Die Subdomains selbst legt man im KAS an (Wildcard, falls möglich). |
+| Admin-Benachrichtigung | E-Mail an **alle Benutzer mit Admin-Rolle** (keine feste Adresse), zusätzlich Hinweis im Sulu-Admin. Optional eine zusätzliche Sammeladresse in den Einstellungen. |
+| Hosting | **Webspace per SSH** (Shared Hosting; Küps: All-Inkl), Deployment mit `rsync` und SSH-Befehlen. Kein Docker, kein Node, kein dauerhafter Prozess auf dem Server. Docker/Traefik aus der Vorlage bleibt optional. |
+| Entwicklung | DDEV lokal, Quellcode in `Forgejo/Komplett-Projekte/`, DDEV-Kopie unter `ddev/` nur zum Testen |
+| Git | Forgejo primär, privater Push-Mirror nach GitHub, CI auf dem Forgejo-Runner |
+| Lizenz | AGPL v3 |
+| Vendor-Prefix | WSC |
+
+### Regeln für neue Blöcke
+Neue Blöcke werden zuerst gegen die vorhandenen des Theme-Bundles und der Extrablocks geprüft. Ist ein Block allgemein brauchbar, kommt er nach `wsc_sulubundle_tailwindthemeextrablocks`. Nur wirklich Schaufenster-spezifische Blöcke (z. B. Mitglieder-Kacheln) bleiben in diesem Repo bzw. im Schaufenster-Bundle.
+
+### Bekannte Eigenheiten
+- **Locale-Bug im Theme-Bundle** (hartcodiertes `en` führt bei rein deutschen Webspaces zu 403): Geprüft am 2026-11-24. Auf `feat/3.0.0` (Commit `6b4078d`, von der Vorlage genutzt) **behoben**, auf `main` und im Stable-Release `v2.4.1` **noch vorhanden**. Beim Umstieg auf das getaggte `^3.0` neu prüfen.
+- Auf dem Shared Hosting gibt es keinen Messenger-Worker und kein Varnish: Mails werden synchron gesendet, der HTTP-Cache läuft über den Symfony-HttpCache.
+
+## 5. Datenmodell (grob)
+
+- `Mitglied` (Name, Kontakt-E-Mail, Branche, verknüpfte Seite, verknüpfter Sulu-User, Status aktiv/pausiert, `maxSlides` (X, optional), `maxSlidesProMonitor` (Y, optional), `pruefungErforderlich`)
+- `Monitor` (Name, Kennung/Subdomain, Intervall, Ausrichtung, Auflösung, `maxSlidesProMitglied` (Y, optional), aktiv, zuletzt gesehen)
+- `Slide` (Mitglied, **leer bei Admin-Slides**, Bild, Titel, Status, Ablehnungsgrund, geprüft von/am, Rechte-Bestätigung, aktiv, gültig von/bis)
+- `SlideMonitor` (Slide, Monitor, Reihenfolge): Zuordnung, auf welchem Monitor die Slide läuft
+- Protokoll der Freigaben und Sperren (Objekt, Aktion, Benutzer, Zeitpunkt)
+- Löschkaskade: `Mitglied` → `Slide` → `SlideMonitor` sowie Bilddateien, Seite, Rolle, User, Formular
+
+## 6. Nicht-funktionale Anforderungen
+
+- DSGVO-konform, Hosting in der EU, keine unnötigen externen Dienste
+- Mehrfach einsetzbar durch eigene Installation je Verein, Konfiguration statt Code-Anpassung
+- Einfache Bedienung für technisch unerfahrene Mitglieder
+- Bilder werden automatisch skaliert und optimiert
+- Barrierefreiheit der öffentlichen Seiten (BFSG, WCAG 2.1 AA als Ziel)
+- Backups von Datenbank und Uploads mit definierter Aufbewahrungsfrist, damit gelöschte Mitglieder nicht dauerhaft in Backups bleiben
+- Mailversand über SMTP mit SPF und DKIM
+- Definition of Done: Jede Aufgabe wird vor „fertig“ im DDEV geprüft
+
+## 7. Offene Punkte
+
+- [ ] Automation der Slides im Detail (Wiederholung, Zeitzone Europe/Berlin, Hinweis bei Ablauf)
+- [ ] Wie werden Mitglieder angelegt (Admin manuell oder Selbstregistrierung)? Aktuell: Admin manuell plus CSV-Import
+- [ ] Subdomains der Monitore bei All-Inkl: Wildcard-Subdomain im KAS möglich oder je Monitor eine Subdomain anlegen? Vor dem Bau prüfen.
+- [ ] Domain der ersten Installation (Küps)
+
+Entschieden: Freigabe-Workflow, Kontingente (X = 100, Y = 5), Löschkaskade, Deaktivieren, Benachrichtigung per E-Mail und im Admin an alle Admins, eigene Installation je Verein, Hosting per SSH auf Webspace (Küps: All-Inkl), Subdomains der Monitore auf demselben Webspace, Admin-Slides ohne X/Y-Grenzen, Entities und Slideshow in eigenem Bundle `WSC_SuluBundle_Schaufenster`.
+
+## 8. Meilensteine
+
+Die Meilensteine und Aufgaben stehen als Milestones und Issues in Forgejo. Dort wird der Fortschritt geführt, hier nur die Reihenfolge:
+
+1. Projekt-Setup
+2. Mitglieder-Templates und Blöcke
+3. Mitglieder und Rechte
+4. Kontaktformular pro Mitglied
+5. Monitor- und Slide-Verwaltung
+6. Freigabe-Workflow und Automation
+7. Allgemeine Inhalte
+8. Test und Livegang
+
+## 9. Stand der Vorlage und Projektwerte
+
+Stack, Bundles und Stolperfallen der Vorlage stehen in deren `Projekt.md`
+(`Komplett-Projekte/SuluProjekt_Vorlage`). Updates kommen per `git merge vorlage/main`
+(`docs/vorlage-updates.md`). Wer welche Dateien ändert, regelt die Tabelle dort: Das Projekt ändert
+Webspace, Theme, Domains, `Projekt.md`, `STATUS.md` und eigene Dateien, alles Gemeinsame kommt aus der Vorlage.
 
 | Domain | Webspace-Key | Theme | Locale | Dev-URL (DDEV) |
 |---|---|---|---|---|
-| example.com | `website` | `wsc/website` | `de` | https://sulu-vorlage.ddev.site |
+| example.com (Platzhalter bis die Domain feststeht) | `website` | `wsc/schaufenster` | `de` | https://sulu-schaufenster.ddev.site |
 
-Ein einziger Webspace, `config/webspaces/website.xml`, mit den Umgebungen
-`dev`/`test`/`stage`/`prod`.
-
-## Stack (Stand Paketprüfung 2026-11-21)
-
-| Paket | Version | Zweck |
-|---|---|---|
-| `sulu/sulu` (Basis: `sulu/skeleton` 3.0.10) | `~3.0.11` | CMS-Kern (Page, Article, Snippet, Route, Search/SEAL) |
-| Symfony | `7.4.*` | Framework. Symfony 8 ist **nicht** möglich, weil das Tailwind-Bundle `symfony/framework-bundle ^7.0` verlangt. |
-| `itech-world/sulu-tailwind-theme-bundle` ([steeven-th/SuluTailwindThemeBundle](https://github.com/steeven-th/SuluTailwindThemeBundle)) | `dev-feat/3.0.0` | Theme-Engine, Tailwind 4, Basis-Templates/Blöcke, SEO/JSON-LD. Entwicklungs-Branch von 3.0, wird hier bewusst getestet. |
-| `sulu/form-bundle` | `^3.0.1` | Kontakt- und Newsletter-Formulare |
-| `sulu/automation-bundle` | `^3.0.1` | Zeitgesteuertes Veröffentlichen/Depublizieren |
-| `sulu/theme-bundle` | `^3.2.1` | Theme pro Webspace (`themes/wsc-website`) |
-| `sulu/redirect-bundle` | `^3.0.1` | 301-Weiterleitungen (alte URLs → neue Struktur) |
-| `sulu/mcp-bundle` | `^1.0.1` | MCP-Server (Inhalte per KI-Assistent pflegen, OAuth2) |
-| `wsc/sulu-orestbida-cookie-consent-bundle` | `^2026.11` | Cookie-Banner und Consent-Verwaltung pro Webspace (Orestbida), Repo `Sulu-Bundles/wsc_sulubundle_orestbidacookieconsent` |
-| `wsc/sulu-walkeros-bundle` | `^2026.11` | walkerOS-Tagging (`data-elb`-Attribute, Loader für `walker.js` nach Einwilligung), Repo `Sulu-Bundles/wsc_sulubundle_walkeros` |
-| `wsc/sulubundle-tailwindthemeextrablocks` | `^2026.11` | Zusatzblöcke fürs Theme: `columns` (2 bis 4 Spalten) und `locations` (Karte mit mehreren Pins), Repo `Sulu-Bundles/wsc_sulubundle_tailwindthemeextrablocks` |
-| PHP | `8.4` | lokal und auf All-Inkl gleich halten |
-| MariaDB | `10.6` / `11.8` | All-Inkl läuft auf 10.6.23, DDEV nutzt dieselbe Hauptversion. Docker-Stacks laufen immer auf 11.8 (`docs/docker.md`). |
-| Node | `24` | nur lokal/CI für den Asset-Build, **nicht** auf dem Server |
-
-### Hinweise zu den WSC-Bundles
-
-- Alle drei liegen als VCS-Repositories in der `composer.json` (Forgejo,
-  `git.web-seo-consulting.eu`). Tags folgen dem Schema `vJJJJ-MM-X`, der
-  Constraint `^2026.11` nimmt neuere Stände desselben Monats mit.
-- **Consent:** `{{ wsc_cookie_consent() }}` steht in `templates/base.html.twig`.
-  „Cookies verwalten“ im Footer öffnet direkt die Orestbida-Einstellungen
-  (Override `_footer_copyright.html.twig`), weil der Adapter für die Events
-  `iw:consent-request` und `iw:consent-preferences` noch fehlt
-  (`wsc_sulubundle_orestbidacookieconsent#65`). Das Theme steht im Modus
-  `placeholder`: YouTube, OSM und Karten laden erst nach Klick auf „Inhalt
-  anzeigen“. Die Freigabe gilt pro Dienst.
-- **walkerOS:** `{{ wsc_elb_globals(…) }}` im `<body>` und `{{ wsc_elb_loader() }}`
-  direkt nach dem Consent-Banner (Reihenfolge ist Pflicht). Tagging ist
-  standardmäßig **aus** (`config/packages/wsc_sulu_walkeros.yaml`) und wird pro
-  Webspace im Admin-Tab „WalkerOS“ eingeschaltet. Die Shop-Übergangsroute
-  `/shop-uebergang` ist **nicht** eingebunden, weil die Vorlage keinen Shop hat
-  (sie bräuchte `shop_handover` und ein Secret).
-- **Extra-Blöcke:** Die Seitenvorlagen `iw_theme_default.xml` und `banner.xml`
-  führen die Blockliste jetzt selbst (Liste des Themes plus `columns` und
-  `locations`), weil sich eine Liste nicht per XInclude erweitern lässt. Nach
-  einem Theme-Update die Liste gegen
-  `vendor/itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/page-blocks.xml`
-  prüfen. Das Bundle steht in seinem Repo unter MIT, nicht unter AGPL v3.
-
-Weitere Pakete werden 1:1 aus der Vorlage übernommen: FOS HttpCache, Scheb 2FA,
-stof Doctrine Extensions, SEAL Loupe Adapter, Webpack Encore + Stimulus und die
-Dev-Tools PHPStan, Rector, PHP-CS-Fixer, Twig-CS-Fixer und PHPUnit.
-
-### Hinweise zum Tailwind-Theme-Bundle (Branch `feat/3.0.0`)
-
-- Das Projekt nutzt bewusst den Entwicklungs-Branch der kommenden Version 3.0,
-  um ihn zu testen. Stand 2026-11-21, Commit `6b4078d` (17 Commits nach `b06d581`), über 560 Commits weiter als
-  v2.4.1. Neu sind u. a. Farbverläufe, themenbasierte Fehlerseiten
-  (404/403/410/500), Consent mit Cookie-Manager-Anbindung, selbst gehostete
-  Google-Fonts, srcset für Bilder und viele Fixes.
-- Einbindung: `"itech-world/sulu-tailwind-theme-bundle": "dev-feat/3.0.0"`.
-  `minimum-stability` bleibt `stable`, weil die Dev-Version direkt in der
-  Projekt-`composer.json` angegeben ist.
-- Die `composer.lock` hält den genauen Commit fest. Neue Commits kommen nur mit
-  `composer update itech-world/sulu-tailwind-theme-bundle`.
-- **Risiko:** Bis zum Release 3.0.0 können sich Template-Namen und
-  Theme-Einstellungen noch ändern. Nach jedem Update des Bundles Admin und
-  Website prüfen.
-- Gefundene Fehler oder Verbesserungen als Issue bzw. PR an
-  `steeven-th/SuluTailwindThemeBundle` melden.
-
-### Hinweise zum SuluMcpBundle
-
-- Stabiles Release `1.0.1` (Constraint `^1.0.1`), vorher `1.0.0-RC4`.
-- Abhängigkeiten: `symfony/mcp-bundle` (installiert 0.15), `mcp/sdk` (0.9),
-  `league/oauth2-server-bundle ^1.2`, `nyholm/psr7`, `symfony/lock`.
-  `league/oauth2-server-bundle` 2.x ist erst möglich, wenn das MCP-Bundle es
-  zulässt.
-- Seit `mcp/sdk` 0.9 prüft der DNS-Rebinding-Schutz neben `Host` auch `Origin`.
-  Same-Origin ist erlaubt, fremde Origins bekommen 403. Browser-Clients auf
-  einer anderen Domain brauchen
-  `mcp.servers.sulu.http.allowed_origins` in `config/packages/sulu_mcp.yaml`.
-- Die Flex-Recipe liegt in `recipes-contrib`. Dafür muss
-  `extra.symfony.allow-contrib: true` gesetzt sein (ist in der Vorlage schon so).
-- Manuell bleiben: RSA-Schlüsselpaar in `config/jwt/` (**nicht** in Git), die
-  Env-Variablen `SULU_MCP_SERVER_URL`, `OAUTH_*`, die Konfiguration
-  `league_oauth2_server.yaml` (nur Auth-Code- und Refresh-Token-Grant), die
-  Migration und das Security-Setup.
-- Jede MCP-Anfrage läuft als angemeldeter Sulu-Benutzer. Rechte gelten also wie
-  im Admin.
-
-## Templates & Snippets
-
-Seitenvorlagen (`config/templates/pages/`), alle aus Blöcken aufgebaut:
-
-- **Standardseite** (`iw_theme_default`): Titel, URL, Blöcke. Breadcrumbs über
-  den Blöcken, die Überschrift des ersten Blocks wird zur H1.
-- **Banner-Seite** (`banner`): wie die Standardseite des Tailwind-Bundles,
-  mit Banner (Bild, Titel, Untertitel) als H1.
-- **Artikel-Übersicht** (`iw_article_listing`): Liste von Blogbeiträgen, News
-  oder Veranstaltungen.
-
-Die Seitenvorlagen des Bundles sind in `config/packages/sulu_admin.yaml`
-ausgeblendet. Die Projektvorlagen binden die Felder des Bundles per XInclude
-ein, damit Bundle-Updates automatisch ankommen.
-
-Artikeltypen des Bundles (`config/packages/itech_world_sulu_tailwind_theme.yaml`):
-Blogbeitrag, News, Veranstaltung. Jeder Typ hat eigene Rechte
-(`sulu.article.articles_publications`, `…_news`, `…_events`).
-
-Snippets: `wsc_company` (Firmendaten → JSON-LD, Footer-Kontaktspalte),
-`site_settings`, `wsc_topbar`, `wsc_footer` (Newsletter-HTML, z. B. von Keila,
-über dem Footer). Der Footer selbst kommt aus dem Theme (Einstellungen →
-Themes → Footer), mit Projekt-Override für die Kontaktspalte unter
-`templates/bundles/ItechWorldSuluTailwindThemeBundle/footer/_columns.html.twig`.
-
-## Lokale Entwicklung (DDEV)
-
-Die `.ddev/`-Konfiguration liegt im Repo, wie bei den anderen Projekten.
-
-- DDEV-Projektname: `sulu-vorlage`
-- `type: symfony`, `docroot: public`, PHP 8.4, `nginx-fpm`, Node 24, Composer 2
-- Datenbank: MariaDB 10.6 (wie All-Inkl)
-
-```bash
-ddev start
-ddev composer install
-ddev npm install && ddev npm run build                        # Website-Assets
-ddev exec "cd assets/admin && npm install && npm run build"   # Admin-UI
-ddev exec bin/adminconsole sulu:build dev                     # DB + Initialdaten
-```
-
-Die DB-Zugangsdaten im Container sind `db/db` (Host `db`). Sie werden über
-`.env.local` gesetzt, die nicht in Git kommt.
-
-## Produktion: Shared Hosting (All-Inkl)
-
-Für den Docker-Betrieb gilt stattdessen `docs/docker.md`.
-
-### Rahmenbedingungen von Shared Hosting
-
-- **Keine** Docker-Container, **keine** dauerhaft laufenden Prozesse (kein
-  `messenger:consume`-Worker, kein Varnish).
-- PHP-Version wird im KAS pro Domain bzw. Verzeichnis gewählt → **8.4**.
-- Das Document-Root der Domain zeigt im KAS auf `…/<projekt>/public`.
-- **Kein Node auf dem Server:** Assets (`public/build`, Admin-Build) werden
-  lokal oder in CI gebaut und mit hochgeladen.
-- SSH ist im Tarif enthalten und wird für Deployment, `bin/adminconsole` und
-  Migrationen genutzt.
-- Cronjobs sind im KAS möglich. Darüber werden die Automation-Tasks angestoßen.
-- Messenger-Transports bleiben `sync`. Der HTTP-Cache läuft über den
-  Symfony-HttpCache im PHP-Prozess (FOS HttpCache) statt über Varnish.
-
-### Deployment-Ablauf (Zielbild)
-
-1. Lokal oder in CI einen Build erzeugen: `composer install --no-dev --optimize-autoloader`,
-   `npm run build` und den Admin-Build.
-2. Per `rsync` über SSH auf den Webspace übertragen. Dabei `var/`,
-   `public/uploads/`, `.env.local` und `config/jwt/` ausschließen.
-3. Auf dem Server per SSH:
-   `bin/adminconsole doctrine:migrations:migrate`, `bin/adminconsole cache:clear`,
-   `bin/websiteconsole cache:clear`.
-4. Auf dem Server werden `.env.local` (`APP_ENV=prod`, `DATABASE_URL`, Mailer,
-   `OAUTH_*`, `SULU_MCP_SERVER_URL`) und die JWT-Schlüssel **einmalig manuell**
-   angelegt.
-
-Details folgen in `docs/deployment.md`.
-
-## Übernommene Stolperfallen (aus den Vorlagen)
-
-- Die `serverVersion` in der `DATABASE_URL` muss vollständig sein (hier
-  `10.6.23-MariaDB`), sonst schlägt `cache:clear` mit `InvalidPlatformVersion` fehl.
-- Nach einer frischen Installation liefert der Webspace 404, bis
-  `bin/adminconsole sulu:page:initialize` gelaufen ist.
-- Eine neue oder geänderte Webspace-XML übernimmt `cache:clear` **nicht**. Den
-  Sulu-Webspace-Cache (`var/cache/<admin|website>/<env>/sulu`) dann manuell löschen.
-- Rollen vor dem ersten User anlegen: `sulu:security:role:create` vor
-  `sulu:security:user:create`.
-
-## Offene Punkte (gelten für jedes Projekt aus der Vorlage)
-
-- [ ] Hosting: Sind PHP 8.4 und `pdo_sqlite` (für den SEAL Loupe Adapter) verfügbar?
-      Auf All-Inkl ja (geprüft 2026-10-24), bei anderen Hostern prüfen.
-- [ ] MCP-Bundle auf Shared Hosting: Streamable HTTP und OAuth testen.
-      Auf All-Inkl läuft es (2026-10-24).
-- [ ] Vor dem Go-live das Tailwind-Theme-Bundle von `dev-feat/3.0.0` auf das
-      getaggte Release `^3.0` umstellen.
-- [ ] Forgejo-Repo, GitHub-Push-Mirror und Dependabot alerts für das neue
-      Projekt einrichten (Projekt-Setup-Check).
-- [ ] `docs/deployment.md` mit den Daten des Projekts füllen (Platzhalter
-      `<account>`, `<projekt>`, `<domain>` …) und den ersten Deploy testen.
+- Ein Webspace, `config/webspaces/website.xml`. Der Key `website` bleibt bewusst von der Vorlage übernommen, damit deren Doku und Merges passen.
+- DDEV-Projektname: `sulu-schaufenster`, Datenbank MariaDB 10.6 (wie All-Inkl).
+- Hosting-Ziel: Shared Hosting (All-Inkl), Ablauf in `docs/deployment.md`. Docker aus der Vorlage bleibt ungenutzt.
+- Das eigene Bundle `wsc/sulu-schaufenster-bundle` (Repo `Sulu-Bundles/wsc_sulubundle_schaufenster`) wird per Composer eingebunden, sobald es Inhalt hat. Es ist dann ein projektspezifisches Paket (siehe Konflikt-Hinweis in `docs/vorlage-updates.md`).

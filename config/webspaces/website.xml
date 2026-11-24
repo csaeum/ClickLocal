@@ -12,7 +12,7 @@
         <localization language="de" default="true"/>
     </localizations>
 
-    <theme>wsc/website</theme>
+    <theme>wsc/schaufenster</theme>
 
     <default-templates>
         <default-template type="page">iw_theme_default</default-template>
@@ -67,7 +67,7 @@
                 </environment>
                 <environment type="dev">
                     <urls>
-                        <url language="de">sulu-vorlage.ddev.site</url>
+                        <url language="de">sulu-schaufenster.ddev.site</url>
                     </urls>
                 </environment>
             </environments>

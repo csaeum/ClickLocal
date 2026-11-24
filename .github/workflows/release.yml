@@ -1,4 +1,4 @@
-# release.yml - Sulu-Vorlage - START
+# release.yml - Sulu-Schaufenster - START
 # Zweite Prüfstufe auf GitHub – läuft nur bei einem Release-Tag (v*), nicht bei
 # jedem Push (die normale CI läuft auf dem Forgejo-Runner, siehe .forgejo/).
 # Externe Actions sind auf Commit-SHA festgenagelt, die Version steht dahinter.
@@ -43,4 +43,4 @@ jobs:
         uses: github/codeql-action/analyze@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2 # v4.38.2
         with:
           category: /language:${{ matrix.language }}
-# release.yml - Sulu-Vorlage - END
+# release.yml - Sulu-Schaufenster - END
