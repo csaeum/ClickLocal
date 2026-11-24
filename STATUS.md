@@ -6,8 +6,8 @@
 ## Aktueller Stand — 2026-11-24
 
 **Aktives Issue:** #1 — Projekt aus SuluProjekt_Vorlage ableiten und in DDEV starten
-**Erledigt diese Sitzung:** `main` ist der unveränderte Stand der Vorlage (Remote `vorlage`). Auf `feature/projekt-aus-vorlage` sind Namen, DDEV-Projekt, Dev-Domain, Theme (`wsc/schaufenster`) und Kopfzeilen angepasst, `composer.lock`-Hash aktualisiert, `composer install`, MCP-Schlüssel, Website- und Admin-Build laufen im DDEV.
-**Nächster Schritt:** Datenbank anlegen (`sulu:build dev`, Migrationen nur markieren, `schema:validate`), Theme installieren, Admin-Benutzer und Rolle (Sprache `de`), Prüfungen aus `docs/installation.md` Abschnitt 6 und 7, danach Pull Request.
+**Erledigt diese Sitzung:** Projekt aus der Vorlage abgeleitet (Namen, DDEV `sulu-schaufenster`, Theme `wsc/schaufenster`). Im DDEV geprüft: `composer install`, MCP-Schlüssel, Website- und Admin-Build, `sulu:build dev`, Migrationen markiert, `schema:validate` in sync, `sulu:page:initialize`, Theme `corporate` installiert und kompiliert, Theme-Check grün. `/` 200, `/admin/` 200, OAuth-Metadaten 200, `POST /admin/mcp` 401. php-cs, PHPStan, Rector und twig-cs sauber.
+**Nächster Schritt:** PR von `feature/projekt-aus-vorlage` mergen (Issue #1). Danach im Admin der Rolle „User“ die Sprache `de` geben (Benutzer `admin`, nur lokal), dann Milestone 2 (Mitglieder-Templates) und der Bundle-Bau.
 **Blocker / Offene Fragen:** Domain der Installation für Küps (bis dahin `example.com`), Absender-Mailadresse, KAS-Daten für `docs/deployment.md`.
 **Stolperfallen:** `composer install` entfernt den Block `@wsc/sulubundle-tailwindthemeextrablocks` aus `assets/controllers.json`: mit `git checkout assets/controllers.json` zurücksetzen. `composer audit` meldet 9 Advisories für `twig/twig` < 3.31.1 (heute gemeldet), Behebung gehört in die Vorlage. Die Vorlage-eigenen Dateien (`src/`, `migrations/`, `config/packages/` usw.) nicht anfassen, sonst gibt es Merge-Konflikte. Migrationen nur nach ausdrücklicher Bestätigung ausführen.
 
