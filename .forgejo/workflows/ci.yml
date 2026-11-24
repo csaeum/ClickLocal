@@ -1,4 +1,4 @@
-# ci.yml - Sulu-Vorlage - START
+# ci.yml - Sulu-Schaufenster - START
 name: CI
 
 on:
@@ -172,4 +172,4 @@ jobs:
         run: |
           semgrep scan --metrics off --error \
             --config p/php --config p/phpcs-security-audit --config p/security-audit .
-# ci.yml - Sulu-Vorlage - END
+# ci.yml - Sulu-Schaufenster - END

@@ -11,17 +11,17 @@ services:
             - traefik.docker.network=${PROXY_NETWORK:-traefik_proxy_network}
 
             # HTTP -> HTTPS redirect
-            - traefik.http.routers.${TRAEFIK_ROUTER:-sulu-vorlage}-http.rule=Host(`${DOMAIN}`) || Host(`${DOMAIN_WWW}`)
-            - traefik.http.routers.${TRAEFIK_ROUTER:-sulu-vorlage}-http.entrypoints=web-http
-            - traefik.http.routers.${TRAEFIK_ROUTER:-sulu-vorlage}-http.middlewares=redirect-to-https@file
+            - traefik.http.routers.${TRAEFIK_ROUTER:-sulu-schaufenster}-http.rule=Host(`${DOMAIN}`) || Host(`${DOMAIN_WWW}`)
+            - traefik.http.routers.${TRAEFIK_ROUTER:-sulu-schaufenster}-http.entrypoints=web-http
+            - traefik.http.routers.${TRAEFIK_ROUTER:-sulu-schaufenster}-http.middlewares=redirect-to-https@file
 
             # HTTPS router: www -> non-www, security headers, compression
-            - traefik.http.routers.${TRAEFIK_ROUTER:-sulu-vorlage}.rule=Host(`${DOMAIN}`) || Host(`${DOMAIN_WWW}`)
-            - traefik.http.routers.${TRAEFIK_ROUTER:-sulu-vorlage}.entrypoints=websecure-https
-            - traefik.http.routers.${TRAEFIK_ROUTER:-sulu-vorlage}.tls.certresolver=letsEncrypt
-            - traefik.http.routers.${TRAEFIK_ROUTER:-sulu-vorlage}.tls.options=modern@file
-            - traefik.http.routers.${TRAEFIK_ROUTER:-sulu-vorlage}.middlewares=redirect-to-non-www@file,security-headers-framedeny-false@file,compression@file
-            - traefik.http.services.${TRAEFIK_ROUTER:-sulu-vorlage}.loadbalancer.server.port=80
+            - traefik.http.routers.${TRAEFIK_ROUTER:-sulu-schaufenster}.rule=Host(`${DOMAIN}`) || Host(`${DOMAIN_WWW}`)
+            - traefik.http.routers.${TRAEFIK_ROUTER:-sulu-schaufenster}.entrypoints=websecure-https
+            - traefik.http.routers.${TRAEFIK_ROUTER:-sulu-schaufenster}.tls.certresolver=letsEncrypt
+            - traefik.http.routers.${TRAEFIK_ROUTER:-sulu-schaufenster}.tls.options=modern@file
+            - traefik.http.routers.${TRAEFIK_ROUTER:-sulu-schaufenster}.middlewares=redirect-to-non-www@file,security-headers-framedeny-false@file,compression@file
+            - traefik.http.services.${TRAEFIK_ROUTER:-sulu-schaufenster}.loadbalancer.server.port=80
 
 networks:
     proxy:

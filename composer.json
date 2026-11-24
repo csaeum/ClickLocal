@@ -1,6 +1,6 @@
 {
-    "name": "wsc/sulu-vorlage",
-    "description": "WSC Sulu-Vorlage: Sulu 3 mit Tailwind-Theme-Bundle, Formularen und MCP-Server",
+    "name": "wsc/sulu-schaufenster",
+    "description": "WSC Schaufenster: Sulu 3 Projekt für Vereine und Werbegemeinschaften mit Mitglieder-Seiten und Monitor-Slideshow",
     "license": "AGPL-3.0-or-later",
     "type": "project",
     "homepage": "https://sulu.io/",
