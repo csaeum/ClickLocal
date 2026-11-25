@@ -26,12 +26,6 @@
                         <title lang="en">Tagline</title>
                     </meta>
                 </property>
-                <property name="branche" type="category_selection" colspan="12">
-                    <meta>
-                        <title lang="de">Branche</title>
-                        <title lang="en">Industry</title>
-                    </meta>
-                </property>
                 <property name="logo" type="single_media_selection" colspan="6">
                     <meta>
                         <title lang="de">Logo</title>
