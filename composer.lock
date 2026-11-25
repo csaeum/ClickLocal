@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8e3f5d8dfc49d76bda3f8d0c608369a8",
+    "content-hash": "577493f46eaf467f1156ef9ed856bab7",
     "packages": [
         {
             "name": "clue/stream-filter",
@@ -14149,6 +14149,72 @@
             "time": "2026-11-13T21:28:52+00:00"
         },
         {
+            "name": "wsc/sulu-schaufenster-bundle",
+            "version": "dev-local/ddev-schaufenster",
+            "dist": {
+                "type": "path",
+                "url": ".local-bundle",
+                "reference": "0cf332629a2f005e610fca7aeffdbe493922e48d"
+            },
+            "require": {
+                "php": ">=8.4",
+                "sulu/sulu": "^3.0"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.75",
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpunit/phpunit": "^12.0"
+            },
+            "type": "symfony-bundle",
+            "autoload": {
+                "psr-4": {
+                    "WSC\\SuluSchaufenster\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "WSC\\SuluSchaufenster\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "cs-check": [
+                    "php-cs-fixer fix --dry-run --diff --config=.php-cs-fixer.dist.php"
+                ],
+                "cs-fix": [
+                    "php-cs-fixer fix --config=.php-cs-fixer.dist.php"
+                ],
+                "phpstan": [
+                    "phpstan analyse --configuration=phpstan.neon --memory-limit=1G"
+                ],
+                "test": [
+                    "phpunit"
+                ]
+            },
+            "license": [
+                "AGPL-3.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Christian Säum",
+                    "email": "Christian.Saeum@Web-SEO-Consulting.eu",
+                    "homepage": "https://web-seo-consulting.eu"
+                }
+            ],
+            "description": "Members, monitors and slideshow with approval workflow for Sulu 3 websites of clubs, trade associations and institutions",
+            "keywords": [
+                "digital-signage",
+                "members",
+                "slideshow",
+                "sulu",
+                "sulu-bundle"
+            ],
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
+        {
             "name": "wsc/sulu-walkeros-bundle",
             "version": "v2026-11-7",
             "source": {
@@ -17291,7 +17357,8 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "itech-world/sulu-tailwind-theme-bundle": 20
+        "itech-world/sulu-tailwind-theme-bundle": 20,
+        "wsc/sulu-schaufenster-bundle": 20
     },
     "prefer-stable": false,
     "prefer-lowest": false,
