@@ -58,6 +58,15 @@ Template `schaufenster_mitglieder_uebersicht` (`config/templates/pages/…xml`, 
 - **Kachel:** Titelbild (sonst Logo), Name, Kurzbeschreibung, Branche und Ort.
 - **Cache:** Die Seite wird 10 Minuten zwischengespeichert. Ob Sulu die Seite beim Anlegen eines neuen Mitglieds sofort neu aufbaut, ist im DDEV nicht prüfbar (dort läuft kein HTTP-Cache) und auf dem Server zu prüfen.
 
+## SEO der Mitglieder-Seiten (Issue #35)
+
+- **Vom Theme/Sulu:** Meta-Daten, Canonical, `robots`, `og:title`, `og:url`, Sitemap (`/sitemap.xml`, Seiten stehen in `pages-1.xml`), Breadcrumb als JSON-LD.
+- **Ergänzt in `schaufenster_mitglied.html.twig`:** `og:description` (Kurzbeschreibung, sonst Text), `og:image` (Titelbild, sonst Logo) und ein **LocalBusiness-JSON-LD des Mitglieds** (Name, Adresse, Telefon, Webseite, Bilder, Öffnungszeiten). Das JSON-LD der Gemeinschaft aus `base.html.twig` wird auf Mitglieder-Seiten bewusst nicht ausgegeben, sonst stünde dort die falsche Firma.
+- **Öffnungszeiten im JSON-LD:** nur im Format `08:00 - 17:00`. Freitext wie „geschlossen“ erscheint auf der Seite, aber nicht im JSON-LD.
+- **Pausierte Mitglieder:** Die Seite geht offline und fällt damit aus der Sitemap (Umsetzung in Milestone 3).
+- **Monitor-Seiten `noindex`:** kommt mit dem Slideshow-Controller (Milestone 5).
+- **`robots.txt`:** Die Sitemap-Zeile ist statisch (`example.com`) und muss je Installation auf die echte Domain gesetzt werden (Deploy-Checkliste).
+
 ## Regeln
 
 - **Neuer Block:** Zuerst gegen die vorhandenen Blöcke prüfen. Allgemein brauchbar, dann in `wsc_sulubundle_tailwindthemeextrablocks`. Nur Schaufenster-spezifisch, dann in dieses Projekt oder ins Schaufenster-Bundle. Die Entscheidung steht im Issue, mit Begründung.
