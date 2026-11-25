@@ -1,0 +1,136 @@
+<?xml version="1.0" ?>
+<!--
+    This file is part of SuluProjekt_Schaufenster.
+
+    (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+
+    This source file is subject to the GNU Affero General Public License v3
+    that is bundled with this source code in the file LICENSE.
+
+    Fragment: the fixed member fields (master data, address and contact, opening hours),
+    shared by the member templates A and B. Include it after the page header:
+
+        <xi:include href="../fragments/schaufenster-mitglied-felder.xml"
+                    xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:section)"/>
+-->
+<properties xmlns="http://schemas.sulu.io/template/template">
+        <section name="stammdaten">
+            <meta>
+                <title lang="de">Das Unternehmen</title>
+                <title lang="en">The business</title>
+            </meta>
+            <properties>
+                <property name="slogan" type="text_line" colspan="12">
+                    <meta>
+                        <title lang="de">Kurzbeschreibung (eine Zeile)</title>
+                        <title lang="en">Tagline</title>
+                    </meta>
+                </property>
+                <property name="branche" type="category_selection" colspan="12">
+                    <meta>
+                        <title lang="de">Branche</title>
+                        <title lang="en">Industry</title>
+                    </meta>
+                </property>
+                <property name="logo" type="single_media_selection" colspan="6">
+                    <meta>
+                        <title lang="de">Logo</title>
+                        <title lang="en">Logo</title>
+                    </meta>
+                    <params>
+                        <param name="types" value="image"/>
+                    </params>
+                </property>
+                <property name="image" type="single_media_selection" colspan="6">
+                    <meta>
+                        <title lang="de">Titelbild</title>
+                        <title lang="en">Main image</title>
+                    </meta>
+                    <params>
+                        <param name="types" value="image"/>
+                    </params>
+                </property>
+                <property name="description" type="text_area" colspan="12">
+                    <meta>
+                        <title lang="de">Über uns</title>
+                        <title lang="en">About us</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="kontakt">
+            <meta>
+                <title lang="de">Adresse und Kontakt</title>
+                <title lang="en">Address and contact</title>
+            </meta>
+            <properties>
+                <property name="street" type="text_line" colspan="12">
+                    <meta>
+                        <title lang="de">Straße und Hausnummer</title>
+                        <title lang="en">Street</title>
+                    </meta>
+                </property>
+                <property name="postal_code" type="text_line" colspan="4">
+                    <meta>
+                        <title lang="de">PLZ</title>
+                        <title lang="en">Postal code</title>
+                    </meta>
+                </property>
+                <property name="city" type="text_line" colspan="8">
+                    <meta>
+                        <title lang="de">Ort</title>
+                        <title lang="en">City</title>
+                    </meta>
+                </property>
+                <property name="phone" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">Telefon</title>
+                        <title lang="en">Phone</title>
+                    </meta>
+                </property>
+                <property name="website" type="text_line" colspan="6">
+                    <meta>
+                        <title lang="de">Webseite (mit https://)</title>
+                        <title lang="en">Website (with https://)</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="oeffnungszeiten">
+            <meta>
+                <title lang="de">Öffnungszeiten</title>
+                <title lang="en">Opening hours</title>
+            </meta>
+            <properties>
+                <property name="hours_monday" type="text_line" colspan="4">
+                    <meta><title lang="de">Montag</title><title lang="en">Monday</title></meta>
+                </property>
+                <property name="hours_tuesday" type="text_line" colspan="4">
+                    <meta><title lang="de">Dienstag</title><title lang="en">Tuesday</title></meta>
+                </property>
+                <property name="hours_wednesday" type="text_line" colspan="4">
+                    <meta><title lang="de">Mittwoch</title><title lang="en">Wednesday</title></meta>
+                </property>
+                <property name="hours_thursday" type="text_line" colspan="4">
+                    <meta><title lang="de">Donnerstag</title><title lang="en">Thursday</title></meta>
+                </property>
+                <property name="hours_friday" type="text_line" colspan="4">
+                    <meta><title lang="de">Freitag</title><title lang="en">Friday</title></meta>
+                </property>
+                <property name="hours_saturday" type="text_line" colspan="4">
+                    <meta><title lang="de">Samstag</title><title lang="en">Saturday</title></meta>
+                </property>
+                <property name="hours_sunday" type="text_line" colspan="4">
+                    <meta><title lang="de">Sonntag</title><title lang="en">Sunday</title></meta>
+                </property>
+                <property name="hours_note" type="text_line" colspan="12">
+                    <meta>
+                        <title lang="de">Hinweis (z. B. Mittagspause, Termine nach Vereinbarung)</title>
+                        <title lang="en">Note</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+</properties>

@@ -1,0 +1,54 @@
+<?xml version="1.0" ?>
+<!--
+    This file is part of SuluProjekt_Schaufenster.
+
+    (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+
+    This source file is subject to the GNU Affero General Public License v3
+    that is bundled with this source code in the file LICENSE.
+
+    Member page "A": fixed structure (master data, address and contact, opening hours)
+    plus a short list of content blocks. The member fills the fields and the blocks,
+    the layout stays the same for every member. The block list is deliberately small
+    so the design stays stable (see docs/mitglieder-templates.md).
+-->
+<template xmlns="http://schemas.sulu.io/template/template"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xmlns:xi="http://www.w3.org/2001/XInclude"
+          xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
+
+    <key>schaufenster_mitglied_a</key>
+    <view>pages/schaufenster_mitglied</view>
+    <controller>Sulu\Content\UserInterface\Controller\Website\ContentController::indexAction</controller>
+    <cacheLifetime>604800</cacheLifetime>
+
+    <meta>
+        <title lang="de">Mitglied A (Standard)</title>
+        <title lang="en">Member A (standard)</title>
+    </meta>
+
+    <properties>
+        <xi:include href="../../../vendor/itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/page-header.xml"
+                    xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
+
+        <xi:include href="../fragments/schaufenster-mitglied-felder.xml"
+                    xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:section)"/>
+
+        <!-- Deliberately short list: the member picks from a few blocks that always fit the layout.
+             Wider choice (cards, timeline, forms) is left to the admin pages. -->
+        <block name="blocks" default-type="text" minOccurs="0">
+            <meta>
+                <title lang="de">Inhalte</title>
+                <title lang="en">Content</title>
+            </meta>
+            <types>
+                <type ref="text"/>
+                <type ref="text_images"/>
+                <type ref="gallery"/>
+                <type ref="accordion"/>
+                <type ref="location"/>
+                <type ref="separator"/>
+            </types>
+        </block>
+    </properties>
+</template>
