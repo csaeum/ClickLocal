@@ -9,4 +9,4 @@
 {# Member page "B" (gallery focus): same data as A, but the blocks come right under the title #}
 {% extends 'pages/schaufenster_mitglied.html.twig' %}
 
-{% set blocks_first = true %}
+{% block blocks_position %}first{% endblock %}

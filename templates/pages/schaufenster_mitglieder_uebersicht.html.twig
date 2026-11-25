@@ -11,24 +11,6 @@
    at least one member uses are offered. The filter is a plain GET link (?branche=<category id>), no JavaScript. #}
 {% extends 'base.html.twig' %}
 
-{% set members = content.members|default([]) %}
-
-{# Categories in use, one entry per id (a list of pairs: merge() would renumber integer keys). The query value is
-   only compared to these ids and never printed. query.all() without a key does not throw for array values. #}
-{% set branchen = [] %}
-{% set branchen_ids = [] %}
-{% for member in members %}
-    {% for category in member.excerptCategories|default([]) %}
-        {% if category.id not in branchen_ids %}
-            {% set branchen_ids = branchen_ids|merge([category.id]) %}
-            {% set branchen = branchen|merge([{id: category.id, name: category.name}]) %}
-        {% endif %}
-    {% endfor %}
-{% endfor %}
-{% set branchen = branchen|sort((a, b) => a.name <=> b.name) %}
-{% set requested = app.request.query.all()['branche']|default('') %}
-{% set active = (requested is not iterable and requested in branchen_ids) ? requested : null %}
-
 {% block seo_structured_data %}
     {{ parent() }}
     {{ include('@ItechWorldSuluTailwindTheme/components/_breadcrumb_auto.html.twig', {
@@ -39,6 +21,24 @@
 {% endblock %}
 
 {% block content %}
+    {% set members = content.members|default([]) %}
+
+    {# Categories in use, one entry per id (a list of pairs: merge() would renumber integer keys). The query value is
+       only compared to these ids and never printed. query.all() without a key does not throw for array values. #}
+    {% set branchen = [] %}
+    {% set branchen_ids = [] %}
+    {% for member in members %}
+        {% for category in member.excerptCategories|default([]) %}
+            {% if category.id not in branchen_ids %}
+                {% set branchen_ids = branchen_ids|merge([category.id]) %}
+                {% set branchen = branchen|merge([{id: category.id, name: category.name}]) %}
+            {% endif %}
+        {% endfor %}
+    {% endfor %}
+    {% set branchen = branchen|sort((a, b) => a.name <=> b.name) %}
+    {% set requested = app.request.query.all()['branche']|default('') %}
+    {% set active = (requested is not iterable and requested in branchen_ids) ? requested : null %}
+
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         {{ include('@ItechWorldSuluTailwindTheme/components/_breadcrumb_auto.html.twig', {
             context: 'page',
