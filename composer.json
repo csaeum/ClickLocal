@@ -57,7 +57,7 @@
         "symfony/security-bundle": "^7.4",
         "symfony/twig-bundle": "^7.4",
         "wsc/sulu-orestbida-cookie-consent-bundle": "^2026.11",
-        "wsc/sulu-schaufenster-bundle": "@dev",
+        "wsc/sulu-schaufenster-bundle": "^2026.11",
         "wsc/sulu-walkeros-bundle": "^2026.11",
         "wsc/sulubundle-tailwindthemeextrablocks": "^2026.11"
     },
@@ -213,12 +213,9 @@
         }
     },
     "repositories": [{
-        "name": "local-wsc-schaufenster",
-        "type": "path",
-        "url": ".local-bundle",
-        "options": {
-            "symlink": false
-        }
+        "name": "wsc-schaufenster",
+        "type": "vcs",
+        "url": "https://git.web-seo-consulting.eu/Sulu-Bundles/wsc_sulubundle_schaufenster.git"
     },{
         "name": "wsc-walkeros",
         "type": "vcs",

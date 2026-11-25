@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "577493f46eaf467f1156ef9ed856bab7",
+    "content-hash": "a55a6a97c5aa820970cb37ca9c3dec3f",
     "packages": [
         {
             "name": "clue/stream-filter",
@@ -14150,11 +14150,11 @@
         },
         {
             "name": "wsc/sulu-schaufenster-bundle",
-            "version": "dev-local/ddev-schaufenster",
-            "dist": {
-                "type": "path",
-                "url": ".local-bundle",
-                "reference": "0cf332629a2f005e610fca7aeffdbe493922e48d"
+            "version": "v2026-11-1",
+            "source": {
+                "type": "git",
+                "url": "https://git.web-seo-consulting.eu/Sulu-Bundles/wsc_sulubundle_schaufenster.git",
+                "reference": "052a7133b24d36a8036fd8beb589f9dc313a75d3"
             },
             "require": {
                 "php": ">=8.4",
@@ -14209,10 +14209,7 @@
                 "sulu",
                 "sulu-bundle"
             ],
-            "transport-options": {
-                "symlink": false,
-                "relative": true
-            }
+            "time": "2026-11-25T16:09:53+00:00"
         },
         {
             "name": "wsc/sulu-walkeros-bundle",
@@ -17357,8 +17354,7 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "itech-world/sulu-tailwind-theme-bundle": 20,
-        "wsc/sulu-schaufenster-bundle": 20
+        "itech-world/sulu-tailwind-theme-bundle": 20
     },
     "prefer-stable": false,
     "prefer-lowest": false,
