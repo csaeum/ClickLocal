@@ -68,6 +68,14 @@ Template `schaufenster_mitglieder_uebersicht` (`config/templates/pages/…xml`, 
 - **Monitor-Seiten `noindex`:** kommt mit dem Slideshow-Controller (Milestone 5).
 - **`robots.txt`:** Die Sitemap-Zeile ist statisch (`example.com`) und muss je Installation auf die echte Domain gesetzt werden (Deploy-Checkliste).
 
+## Live-Vorschau im Admin
+
+Sulus Live-Vorschau rendert **nur den Block `content`** des Templates. Variablen, die oben im Template außerhalb von Blöcken mit `{% set %}` angelegt werden, gibt es dort nicht (Fehler „Variable … does not exist“, die öffentliche Seite läuft trotzdem). Deshalb gilt für alle Seitenvorlagen dieses Projekts:
+
+- Vorbereitung (`{% set … %}`) steht am Anfang des Blocks `content`, nicht am Template-Kopf.
+- Was Meta-Tags und JSON-LD brauchen, liegt in `templates/pages/partials/_mitglied_head.html.twig` mit eigener Vorbereitung.
+- Vorlage B ändert die Reihenfolge über den Block `blocks_position` (`first`/`last`), nicht über ein `{% set %}` im Kind-Template. `block('blocks_position')` funktioniert auch in der Vorschau.
+
 ## Regeln
 
 - **Neuer Block:** Zuerst gegen die vorhandenen Blöcke prüfen. Allgemein brauchbar, dann in `wsc_sulubundle_tailwindthemeextrablocks`. Nur Schaufenster-spezifisch, dann in dieses Projekt oder ins Schaufenster-Bundle. Die Entscheidung steht im Issue, mit Begründung.
@@ -87,4 +95,5 @@ Dass ein Mitglied nur die eigene Seite sieht und nur diese beiden Templates wäh
 - Bilder: Logo und Titelbild kommen als `picture` mit AVIF, WebP und Original, `sizes` passend zum Platz
 - Karte: Pins, Pin-Liste und Kacheln zeigen bei `?branche=<ID>` dieselben Mitglieder (im Browser mit dem installierten Paket `v2026-11-3` geprüft)
 - Übersicht: Kacheln, Filter nach Branche (je Kategorie, ungültige Werte, Array-Werte, mehrfacher Wert) laufen ohne Fehler
-- Nicht geprüft: Bedienung im Admin-Formular (nur über die API), Darstellung in verschiedenen Bildschirmbreiten, Barrierefreiheit im Detail (#44)
+- Admin im Browser (Chrome): Formular von Mitglied A, B und der Übersicht lädt mit allen Feldern, die Live-Vorschau rendert alle drei Seiten, HTML in Feldern erscheint als Text
+- Nicht geprüft: Speichern und Neuanlegen einer Seite im Formular, Darstellung in verschiedenen Bildschirmbreiten, Barrierefreiheit im Detail (#44)

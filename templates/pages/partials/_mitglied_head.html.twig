@@ -1,0 +1,72 @@
+{#
+ # This file is part of SuluProjekt_Schaufenster.
+ #
+ # (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ #
+ # This source file is subject to the GNU Affero General Public License v3
+ # that is bundled with this source code in the file LICENSE.
+ #}
+{# Head output of a member page: Open Graph details (part "meta") or the LocalBusiness JSON-LD (part "jsonld").
+   Own partial with its own variables: Sulu's live preview renders only the content block, and variables set
+   at the top of a page template do not exist there. #}
+{% set has_address = content.street|default('') is not empty or content.city|default('') is not empty %}
+{% set website = content.website|default('') %}
+{# Only http(s) links are output, everything else a member types is dropped #}
+{% set website_ok = website starts with 'https://' or website starts with 'http://' %}
+{# single_media_selection arrives as an already resolved media (url set) or as an id, like in the theme's own templates #}
+{% set logo = content.logo|default(null) %}
+{% if logo and not (logo is iterable and logo.url is defined) %}{% set logo = sulu_resolve_media(logo.id|default(logo), app.request.locale) %}{% endif %}
+{% set image = content.image|default(null) %}
+{% if image and not (image is iterable and image.url is defined) %}{% set image = sulu_resolve_media(image.id|default(image), app.request.locale) %}{% endif %}
+
+{% if part|default('') == 'meta' %}
+    {% set og_text = content.slogan|default('') is not empty ? content.slogan : content.description|default('') %}
+    {% if og_text is not empty %}
+        <meta property="og:description" content="{{ og_text|striptags|slice(0, 200) }}">
+    {% endif %}
+    {% set og_media = image ?: logo %}
+    {% if og_media and og_media.url|default('') is not empty %}
+        <meta property="og:image" content="{{ app.request.schemeAndHttpHost ~ og_media.url }}">
+    {% endif %}
+{% elseif part|default('') == 'jsonld' %}
+    {% set member_jsonld = {
+        '@context': 'https://schema.org',
+        '@type': 'LocalBusiness',
+        name: content.title|default(''),
+        url: app.request.schemeAndHttpHost ~ app.request.pathInfo,
+    } %}
+    {% if content.slogan|default('') is not empty %}{% set member_jsonld = member_jsonld|merge({slogan: content.slogan}) %}{% endif %}
+    {% if content.description|default('') is not empty %}{% set member_jsonld = member_jsonld|merge({description: content.description|striptags}) %}{% endif %}
+    {% if image and image.url|default('') is not empty %}{% set member_jsonld = member_jsonld|merge({image: app.request.schemeAndHttpHost ~ image.url}) %}{% endif %}
+    {% if logo and logo.url|default('') is not empty %}{% set member_jsonld = member_jsonld|merge({logo: app.request.schemeAndHttpHost ~ logo.url}) %}{% endif %}
+    {% if content.phone|default('') is not empty %}{% set member_jsonld = member_jsonld|merge({telephone: content.phone}) %}{% endif %}
+    {% if website_ok %}{% set member_jsonld = member_jsonld|merge({sameAs: [website]}) %}{% endif %}
+    {% if has_address %}
+        {% set member_jsonld = member_jsonld|merge({address: {
+            '@type': 'PostalAddress',
+            streetAddress: content.street|default(''),
+            postalCode: content.postal_code|default(''),
+            addressLocality: content.city|default(''),
+            addressCountry: 'DE',
+        }}) %}
+    {% endif %}
+    {% set week = {Monday: 'hours_monday', Tuesday: 'hours_tuesday', Wednesday: 'hours_wednesday', Thursday: 'hours_thursday', Friday: 'hours_friday', Saturday: 'hours_saturday', Sunday: 'hours_sunday'} %}
+    {% set opening_hours = [] %}
+    {% for day_name, field in week %}
+        {# Only the format "08:00 - 17:00" is machine-readable; free text such as "geschlossen" is skipped #}
+        {% set times = attribute(content, field)|default('')|split(' - ') %}
+        {% if times|length == 2 %}
+            {% set opening_hours = opening_hours|merge([{'@type': 'OpeningHoursSpecification', dayOfWeek: day_name, opens: times[0]|trim, closes: times[1]|trim}]) %}
+        {% endif %}
+    {% endfor %}
+    {% if opening_hours is not empty %}{% set member_jsonld = member_jsonld|merge({openingHoursSpecification: opening_hours}) %}{% endif %}
+
+    {# JSON_HEX_TAG escapes < and >, so no value can close the script tag #}
+    {# nosemgrep: generic.html-templates.security.var-in-script-tag.var-in-script-tag - JSON data block (not executed), json_encode with JSON_HEX_TAG #}
+    <script type="application/ld+json">{{ member_jsonld|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_HEX_TAG'))|raw }}</script>
+    {{ include('@ItechWorldSuluTailwindTheme/components/_breadcrumb_auto.html.twig', {
+        output: 'jsonld',
+        context: 'page',
+        pageUuid: resource.uuid|default(null),
+    }, with_context: false) }}
+{% endif %}
