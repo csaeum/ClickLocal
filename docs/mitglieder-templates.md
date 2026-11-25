@@ -17,11 +17,11 @@ Dateien:
 
 | Bereich | Felder |
 |---|---|
-| Das Unternehmen | Kurzbeschreibung (eine Zeile), Branche (Kategorien), Logo, Titelbild, Über uns |
+| Das Unternehmen | Kurzbeschreibung (eine Zeile), Logo, Titelbild, Über uns |
 | Adresse und Kontakt | Straße, PLZ, Ort, Telefon, Webseite |
 | Öffnungszeiten | Montag bis Sonntag (je eine Zeile), Hinweis |
 
-Der Seitentitel ist der Name des Mitglieds. Die E-Mail-Adresse steht bewusst nicht auf der Seite. Kontakt läuft über das Kontaktformular (Milestone 4).
+Der Seitentitel ist der Name des Mitglieds. Die **Branche** ist kein eigenes Feld, sondern die Sulu-Kategorie im Reiter „Excerpt“ der Seite (siehe Mitglieder-Übersicht unten). Die E-Mail-Adresse steht bewusst nicht auf der Seite. Kontakt läuft über das Kontaktformular (Milestone 4).
 
 Die Ausgabe maskiert alle Felder (HTML wird als Text angezeigt). Die Webseite wird nur als Link ausgegeben, wenn sie mit `https://` oder `http://` beginnt. Bilder kommen über das Theme (AVIF, WebP und Original, mehrere Breiten).
 
@@ -45,8 +45,18 @@ Das Theme-Bundle liefert diese Blöcke: `accordion`, `article_carousel`, `articl
 Was für Mitglieder fehlt, ist kein Block:
 
 - **Öffnungszeiten, Adresse, Kontakt** sind feste Felder der Vorlage. Ein Block würde nur das Layout aufweichen.
-- **Mitglieder-Kacheln** (Übersicht mit Branchenfilter) sind Issue #8. Sie gehören in dieses Projekt, weil sie nur hier Sinn ergeben.
+- **Mitglieder-Kacheln** (Übersicht mit Branchenfilter) sind die eigene Seitenvorlage `schaufenster_mitglieder_uebersicht` (Issue #8), siehe unten.
 - **Kontaktformular** je Mitglied kommt mit Milestone 4 als fester Teil der Seite, nicht als wählbarer Block.
+
+## Mitglieder-Übersicht (Issue #8)
+
+Template `schaufenster_mitglieder_uebersicht` (`config/templates/pages/…xml`, Ansicht `templates/pages/schaufenster_mitglieder_uebersicht.html.twig`).
+
+- **Liste:** Sulus Smart-Content (Provider `pages`). Im Admin wird die Seite gewählt, unter der die Mitglieder-Seiten liegen. Dafür gibt es keine eigene Datenhaltung, neue Mitglieder erscheinen mit ihrer Seite.
+- **Branchen:** Sulus eigene Kategorien. Jede Mitglieder-Seite bekommt ihre Branche(n) im Reiter „Excerpt“. Die Kategorien selbst pflegt der Admin unter Einstellungen → Kategorien. Der Filter bietet nur Kategorien an, die mindestens ein Mitglied nutzt.
+- **Filter:** einfache Links (`?branche=<Kategorie-ID>`), ohne JavaScript. Ungültige Werte zeigen alle Mitglieder. Der Wert wird nie ausgegeben, nur mit den bekannten IDs verglichen.
+- **Kachel:** Titelbild (sonst Logo), Name, Kurzbeschreibung, Branche und Ort.
+- **Cache:** Die Seite wird 10 Minuten zwischengespeichert. Ob Sulu die Seite beim Anlegen eines neuen Mitglieds sofort neu aufbaut, ist im DDEV nicht prüfbar (dort läuft kein HTTP-Cache) und auf dem Server zu prüfen.
 
 ## Regeln
 
@@ -65,4 +75,5 @@ Dass ein Mitglied nur die eigene Seite sieht und nur diese beiden Templates wäh
 - Blöcke: bei A unter den Kontaktdaten, bei B direkt unter dem Titel
 - Ausgabe: HTML in Feldern wird maskiert, `javascript:`-Link wird nicht ausgegeben
 - Bilder: Logo und Titelbild kommen als `picture` mit AVIF, WebP und Original, `sizes` passend zum Platz
+- Übersicht: Kacheln, Filter nach Branche (je Kategorie, ungültige Werte, Array-Werte, mehrfacher Wert) laufen ohne Fehler
 - Nicht geprüft: Bedienung im Admin-Formular (nur über die API), Darstellung in verschiedenen Bildschirmbreiten, Barrierefreiheit im Detail (#44)
