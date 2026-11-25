@@ -37,6 +37,18 @@
             </meta>
         </property>
 
+        <!-- Optional content above the tiles, e.g. the member map (block "locations_pages") -->
+        <block name="blocks" default-type="locations_pages" minOccurs="0">
+            <meta>
+                <title lang="de">Inhalte über den Kacheln</title>
+                <title lang="en">Content above the tiles</title>
+            </meta>
+            <types>
+                <type ref="locations_pages"/>
+                <type ref="text"/>
+            </types>
+        </block>
+
         <property name="members" type="smart_content" mandatory="true">
             <meta>
                 <title lang="de">Mitglieder</title>

@@ -59,6 +59,14 @@
                 <title lang="en">Address and contact</title>
             </meta>
             <properties>
+                <property name="location" type="location" colspan="12">
+                    <meta>
+                        <title lang="de">Standort auf der Karte</title>
+                        <title lang="en">Location on the map</title>
+                        <info_text lang="de">Auf der Karte den Standort suchen oder setzen. Damit erscheint das Mitglied auf der Mitglieder-Karte.</info_text>
+                    </meta>
+                </property>
+
                 <property name="street" type="text_line" colspan="12">
                     <meta>
                         <title lang="de">Straße und Hausnummer</title>
