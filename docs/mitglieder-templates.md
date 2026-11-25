@@ -1,0 +1,68 @@
+# Mitglieder-Seiten: Templates und Blöcke
+
+Jedes Mitglied pflegt seine Seite selbst. Damit das Design stabil bleibt, gibt es zwei feste Seitenvorlagen mit festen Feldern und einer kurzen Liste erlaubter Blöcke.
+
+| Template | Schlüssel | Aufbau |
+|---|---|---|
+| Mitglied A (Standard) | `schaufenster_mitglied_a` | Titel, Titelbild und Text, daneben Kontakt und Öffnungszeiten, darunter die Blöcke |
+| Mitglied B (Galerie) | `schaufenster_mitglied_b` | Titel, direkt darunter die Blöcke (Galerie als Voreinstellung), dann Titelbild, Text, Kontakt und Öffnungszeiten |
+
+Dateien:
+
+- `config/templates/pages/schaufenster_mitglied_a.xml` und `…_b.xml`: Template-Definition, je mit eigener Block-Liste
+- `config/templates/fragments/schaufenster-mitglied-felder.xml`: die festen Felder, von A und B eingebunden
+- `templates/pages/schaufenster_mitglied.html.twig` (A) und `schaufenster_mitglied_b.html.twig` (B erweitert A und setzt `blocks_first`)
+
+## Feste Felder
+
+| Bereich | Felder |
+|---|---|
+| Das Unternehmen | Kurzbeschreibung (eine Zeile), Branche (Kategorien), Logo, Titelbild, Über uns |
+| Adresse und Kontakt | Straße, PLZ, Ort, Telefon, Webseite |
+| Öffnungszeiten | Montag bis Sonntag (je eine Zeile), Hinweis |
+
+Der Seitentitel ist der Name des Mitglieds. Die E-Mail-Adresse steht bewusst nicht auf der Seite. Kontakt läuft über das Kontaktformular (Milestone 4).
+
+Die Ausgabe maskiert alle Felder (HTML wird als Text angezeigt). Die Webseite wird nur als Link ausgegeben, wenn sie mit `https://` oder `http://` beginnt. Bilder kommen über das Theme (AVIF, WebP und Original, mehrere Breiten).
+
+## Erlaubte Blöcke
+
+| Block | A | B | Zweck |
+|---|---|---|---|
+| `text` | ja (Standard) | ja | Text |
+| `text_images` | ja | ja | Text mit Bildern |
+| `gallery` | ja | ja (Standard) | Bildergalerie |
+| `accordion` | ja | nein | Aufklappbare Fragen und Antworten |
+| `location` | ja | ja | Karte (OpenStreetMap), vom Consent-Banner geschützt |
+| `separator` | ja | ja | Trennlinie |
+
+Diese Liste soll klein bleiben. Alle anderen Blöcke stehen nur den Admin-Seiten zur Verfügung.
+
+## Bestandsaufnahme (Stand 2026-11-25)
+
+Das Theme-Bundle liefert diese Blöcke: `accordion`, `article_carousel`, `article_featured`, `article_list`, `cards`, `code`, `document`, `form`, `gallery`, `iframe`, `key_figures`, `linked_pages`, `location`, `separator`, `testimonial`, `text`, `text_images`, `timeline`. `wsc/sulubundle-tailwindthemeextrablocks` ergänzt `columns` und `locations`. Die Seiten für Admins (`iw_theme_default`) nutzen alle.
+
+Was für Mitglieder fehlt, ist kein Block:
+
+- **Öffnungszeiten, Adresse, Kontakt** sind feste Felder der Vorlage. Ein Block würde nur das Layout aufweichen.
+- **Mitglieder-Kacheln** (Übersicht mit Branchenfilter) sind Issue #8. Sie gehören in dieses Projekt, weil sie nur hier Sinn ergeben.
+- **Kontaktformular** je Mitglied kommt mit Milestone 4 als fester Teil der Seite, nicht als wählbarer Block.
+
+## Regeln
+
+- **Neuer Block:** Zuerst gegen die vorhandenen Blöcke prüfen. Allgemein brauchbar, dann in `wsc_sulubundle_tailwindthemeextrablocks`. Nur Schaufenster-spezifisch, dann in dieses Projekt oder ins Schaufenster-Bundle. Die Entscheidung steht im Issue, mit Begründung.
+- **Neue Blöcke zu den Mitglieder-Vorlagen** nur, wenn sie das Layout nicht sprengen. Jede Änderung der Liste in beiden XML-Dateien prüfen.
+- **Nach Theme-Updates:** Die Listen der Admin-Vorlage (`iw_theme_default.xml`) gegen `vendor/itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/page-blocks.xml` abgleichen. Die Mitglieder-Vorlagen enthalten absichtlich nur eine Auswahl.
+- **Neue Tailwind-Klassen** in Templates unter `templates/` werden erst nach `ddev npm run build` (danach den Admin-Build) im CSS sichtbar.
+
+## Rechte der Mitglieder
+
+Dass ein Mitglied nur die eigene Seite sieht und nur diese beiden Templates wählen kann, gehört zu Milestone 3 (Mitglieder und Rechte). Hier ist nur die Vorlage geliefert. Die Block-Liste begrenzt, was in der Seite wählbar ist, ersetzt aber keine Rechte.
+
+## Geprüft (DDEV, 2026-11-25)
+
+- Beide Templates laden (Seite per Admin-API angelegt und veröffentlicht), Frontend 200, genau ein `h1`
+- Blöcke: bei A unter den Kontaktdaten, bei B direkt unter dem Titel
+- Ausgabe: HTML in Feldern wird maskiert, `javascript:`-Link wird nicht ausgegeben
+- Bilder: Logo und Titelbild kommen als `picture` mit AVIF, WebP und Original, `sizes` passend zum Platz
+- Nicht geprüft: Bedienung im Admin-Formular (nur über die API), Darstellung in verschiedenen Bildschirmbreiten, Barrierefreiheit im Detail (#44)

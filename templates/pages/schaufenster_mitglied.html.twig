@@ -1,0 +1,151 @@
+{#
+ # This file is part of SuluProjekt_Schaufenster.
+ #
+ # (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ #
+ # This source file is subject to the GNU Affero General Public License v3
+ # that is bundled with this source code in the file LICENSE.
+ #}
+{# Member page: master data, address/contact and opening hours from fixed fields, plus the member's blocks.
+   Template A (this file) puts the blocks below the data. Template B (schaufenster_mitglied_b) extends this
+   file and sets blocks_first, so the blocks come right under the title. #}
+{% extends 'base.html.twig' %}
+
+{% set blocks_first = blocks_first|default(false) %}
+{% set days = {
+    hours_monday: 'Montag',
+    hours_tuesday: 'Dienstag',
+    hours_wednesday: 'Mittwoch',
+    hours_thursday: 'Donnerstag',
+    hours_friday: 'Freitag',
+    hours_saturday: 'Samstag',
+    hours_sunday: 'Sonntag',
+} %}
+{% set has_hours = false %}
+{% for field, label in days %}
+    {% if attribute(content, field)|default('') is not empty %}{% set has_hours = true %}{% endif %}
+{% endfor %}
+{% set has_address = content.street|default('') is not empty or content.city|default('') is not empty %}
+{% set website = content.website|default('') %}
+{# Only http(s) links are output, everything else a member types is dropped #}
+{% set website_ok = website starts with 'https://' or website starts with 'http://' %}
+{# single_media_selection arrives as an already resolved media (url set) or as an id, like in the theme's own templates #}
+{% set logo = content.logo|default(null) %}
+{% if logo and not (logo is iterable and logo.url is defined) %}{% set logo = sulu_resolve_media(logo.id|default(logo), app.request.locale) %}{% endif %}
+{% set image = content.image|default(null) %}
+{% if image and not (image is iterable and image.url is defined) %}{% set image = sulu_resolve_media(image.id|default(image), app.request.locale) %}{% endif %}
+
+{% block seo_structured_data %}
+    {{ parent() }}
+    {{ include('@ItechWorldSuluTailwindTheme/components/_breadcrumb_auto.html.twig', {
+        output: 'jsonld',
+        context: 'page',
+        pageUuid: resource.uuid|default(null),
+    }, with_context: false) }}
+{% endblock %}
+
+{% block content %}
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        {{ include('@ItechWorldSuluTailwindTheme/components/_breadcrumb_auto.html.twig', {
+            context: 'page',
+            pageUuid: resource.uuid|default(null),
+        }, with_context: false) }}
+    </div>
+
+    <article>
+        <header class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-6 md:flex-row md:items-center">
+            {% if logo %}
+                <div class="w-32 shrink-0">
+                    {{ include('@ItechWorldSuluTailwindTheme/blocks/common/_image.html.twig', {
+                        media: logo,
+                        format: 'iw_theme_1_1',
+                        alt: content.title|default(''),
+                        sizes: '128px',
+                        loading: 'eager',
+                    }, with_context: false) }}
+                </div>
+            {% endif %}
+            <div>
+                <h1 class="text-3xl font-bold">{{ content.title }}</h1>
+                {% if content.slogan|default('') is not empty %}
+                    <p class="mt-2 text-lg">{{ content.slogan }}</p>
+                {% endif %}
+            </div>
+        </header>
+
+        {# Never a second h1: the page title above is the only one #}
+        {% if blocks_first %}
+            {{ include('@ItechWorldSuluTailwindTheme/components/_blocks.html.twig', {
+                blocks: content.blocks|default([]),
+            }) }}
+        {% endif %}
+
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 grid gap-8 lg:grid-cols-3">
+            <div class="lg:col-span-2 space-y-6">
+                {% if image %}
+                    {{ include('@ItechWorldSuluTailwindTheme/blocks/common/_image.html.twig', {
+                        media: image,
+                        format: 'iw_theme_16_9',
+                        alt: image.title|default(content.title|default('')),
+                        sizes: '(min-width: 1024px) 66vw, 100vw',
+                        loading: blocks_first ? 'lazy' : 'eager',
+                        fetchpriority: blocks_first ? 'auto' : 'high',
+                    }, with_context: false) }}
+                {% endif %}
+                {% if content.description|default('') is not empty %}
+                    <div class="prose max-w-none">{{ content.description|nl2br }}</div>
+                {% endif %}
+            </div>
+
+            {% if has_address or content.phone|default('') is not empty or website_ok or has_hours %}
+                <aside class="space-y-6" aria-label="Kontakt und Öffnungszeiten">
+                    {% if has_address or content.phone|default('') is not empty or website_ok %}
+                        <section>
+                            <h2 class="text-xl font-semibold">Kontakt</h2>
+                            {% if has_address %}
+                                <address class="mt-2 not-italic">
+                                    {% if content.street|default('') is not empty %}{{ content.street }}<br>{% endif %}
+                                    {{ content.postal_code|default('') }} {{ content.city|default('') }}
+                                </address>
+                            {% endif %}
+                            {% if content.phone|default('') is not empty %}
+                                <p class="mt-2">
+                                    <a href="tel:{{ content.phone|replace({' ': '', '/': '', '-': ''}) }}">{{ content.phone }}</a>
+                                </p>
+                            {% endif %}
+                            {% if website_ok %}
+                                <p class="mt-2">
+                                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- false positive: website_ok above allows only values starting with http:// or https://, so a javascript: URI never reaches the href #}
+                                    <a href="{{ website }}" rel="noopener noreferrer" target="_blank">Webseite besuchen</a>
+                                </p>
+                            {% endif %}
+                        </section>
+                    {% endif %}
+
+                    {% if has_hours %}
+                        <section>
+                            <h2 class="text-xl font-semibold">Öffnungszeiten</h2>
+                            <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+                                {% for field, label in days %}
+                                    {% if attribute(content, field)|default('') is not empty %}
+                                        <dt>{{ label }}</dt>
+                                        <dd>{{ attribute(content, field) }}</dd>
+                                    {% endif %}
+                                {% endfor %}
+                            </dl>
+                            {% if content.hours_note|default('') is not empty %}
+                                <p class="mt-2 text-sm">{{ content.hours_note }}</p>
+                            {% endif %}
+                        </section>
+                    {% endif %}
+                </aside>
+            {% endif %}
+        </div>
+
+        {% if not blocks_first %}
+            {{ include('@ItechWorldSuluTailwindTheme/components/_blocks.html.twig', {
+                blocks: content.blocks|default([]),
+            }) }}
+        {% endif %}
+    </article>
+{% endblock %}
