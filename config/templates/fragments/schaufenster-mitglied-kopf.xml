@@ -1,0 +1,26 @@
+<?xml version="1.0" ?>
+<!--
+    This file is part of SuluProjekt_Schaufenster.
+
+    (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+
+    This source file is subject to the GNU Affero General Public License v3
+    that is bundled with this source code in the file LICENSE.
+
+    Title and URL of a member page. Same as the theme's page-header.xml, but both fields are disabled for
+    members (`_member` is set by the Schaufenster bundle in the page data of a member). The server resets the
+    values on saving anyway, the lock only shows the member that these fields are not theirs to change.
+-->
+<properties xmlns="http://schemas.sulu.io/template/template">
+    <property name="title" type="text_line" mandatory="true" disabledCondition="_member">
+        <meta><title>iw_sulu_tailwind_theme.title</title></meta>
+        <params>
+            <param name="headline" value="true"/>
+        </params>
+        <tag name="sulu.rlp.part"/>
+    </property>
+    <property name="url" type="route" mandatory="true" disabledCondition="_member">
+        <meta><title>iw_sulu_tailwind_theme.url</title></meta>
+        <tag name="sulu.rlp"/>
+    </property>
+</properties>

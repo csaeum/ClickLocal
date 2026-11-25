@@ -28,7 +28,7 @@
     </meta>
 
     <properties>
-        <xi:include href="../../../vendor/itech-world/sulu-tailwind-theme-bundle/config/templates/fragments/page-header.xml"
+        <xi:include href="../fragments/schaufenster-mitglied-kopf.xml"
                     xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
 
         <xi:include href="../fragments/schaufenster-mitglied-felder.xml"

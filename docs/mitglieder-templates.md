@@ -85,6 +85,8 @@ Sulus Live-Vorschau rendert **nur den Block `content`** des Templates. Variablen
 
 ## Rechte der Mitglieder
 
+**Titel und URL sind für Mitglieder gesperrt:** Beide Templates nutzen `config/templates/fragments/schaufenster-mitglied-kopf.xml` statt des Kopfes des Theme-Bundles. Dort stehen Titel und URL mit `disabledCondition="_member"`. Das Schaufenster-Bundle setzt `_member` in den Seiten-Daten, wenn ein Mitglied die Seite lädt. Der Server setzt beide Felder beim Speichern ohnehin auf den aktuellen Wert zurück, die Sperre zeigt es nur an. Ohne das Bundle bleibt die Bedingung leer und die Felder sind frei. Änderungen am Kopf des Theme-Bundles (`page-header.xml`) müssen hier von Hand nachgezogen werden.
+
 Dass ein Mitglied nur die eigene Seite sieht und nur diese beiden Templates wählen kann, gehört zu Milestone 3 (Mitglieder und Rechte). Hier ist nur die Vorlage geliefert. Die Block-Liste begrenzt, was in der Seite wählbar ist, ersetzt aber keine Rechte.
 
 ## Geprüft (DDEV, 2026-11-25)
