@@ -76,6 +76,10 @@ Sulus Live-Vorschau rendert **nur den Block `content`** des Templates. Variablen
 - Was Meta-Tags und JSON-LD brauchen, liegt in `templates/pages/partials/_mitglied_head.html.twig` mit eigener Vorbereitung.
 - Vorlage B ändert die Reihenfolge über den Block `blocks_position` (`first`/`last`), nicht über ein `{% set %}` im Kind-Template. `block('blocks_position')` funktioniert auch in der Vorschau.
 
+## Kontaktformular
+
+Das Formular des Mitglieds (Felder, Empfänger, Mail) legt das Schaufenster-Bundle ab Release `v2026-11-2` beim Anlegen des Mitglieds an, siehe `docs/einrichtung-projekt.md` (Abschnitt 9) im Bundle. `schaufenster_mitglied.html.twig` zeigt es unter den Blöcken in einem Abschnitt „Nachricht an …“ (`wsc_schaufenster_contact_form_id(resource.uuid)`, Ausgabe über die Brücke des Theme-Bundles). Zwei Stolpersteine: Der Typ ist `pages` (der Titel-Anbieter des Form-Bundles), und das Formular ist **kein** wählbarer Block, sonst könnte ein Mitglied ein fremdes Formular einbinden. Mitglieder ohne Formular (vor dem Release angelegt) zeigen keinen Abschnitt.
+
 ## Regeln
 
 - **Neuer Block:** Zuerst gegen die vorhandenen Blöcke prüfen. Allgemein brauchbar, dann in `wsc_sulubundle_tailwindthemeextrablocks`. Nur Schaufenster-spezifisch, dann in dieses Projekt oder ins Schaufenster-Bundle. Die Entscheidung steht im Issue, mit Begründung.

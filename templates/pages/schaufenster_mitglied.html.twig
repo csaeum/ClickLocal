@@ -152,5 +152,23 @@
                 blocks: content.blocks|default([]),
             }) }}
         {% endif %}
+
+        {# The contact form of this member: created with the member, the member does not choose or build it.
+           resource.uuid is the page, so the entries are saved for this page. The type is the alias of the form bundle's title provider ("pages"). #}
+        {% set contact_form_id = wsc_schaufenster_contact_form_id(resource.uuid|default(null)) %}
+        {% if contact_form_id %}
+            <section class="container mx-auto px-4 sm:px-6 lg:px-8 py-8" aria-labelledby="kontakt-formular">
+                <div class="max-w-2xl mx-auto">
+                    <h2 id="kontakt-formular" class="text-2xl font-semibold mb-4">Nachricht an {{ content.title }}</h2>
+                    {{ include('@ItechWorldSuluTailwindTheme/forms/_sulu_form.html.twig', {
+                        formView: contact_form_id,
+                        formId: contact_form_id,
+                        formType: 'pages',
+                        formTypeId: resource.uuid|default(''),
+                        colorScheme: 'auto',
+                    }, with_context: false) }}
+                </div>
+            </section>
+        {% endif %}
     </article>
 {% endblock %}
