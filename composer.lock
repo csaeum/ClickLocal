@@ -14152,11 +14152,11 @@
         },
         {
             "name": "wsc/sulu-schaufenster-bundle",
-            "version": "v2026-11-11",
+            "version": "v2026-11-13",
             "source": {
                 "type": "git",
                 "url": "https://git.web-seo-consulting.eu/Sulu-Bundles/wsc_sulubundle_schaufenster.git",
-                "reference": "cd2473153de46a7344cd0b3c2c6349131d20b63b"
+                "reference": "27c54954ad84656eb958361ddcc0c25d222dadb5"
             },
             "require": {
                 "php": ">=8.4",
@@ -14212,7 +14212,7 @@
                 "sulu",
                 "sulu-bundle"
             ],
-            "time": "2026-11-29T20:52:40+00:00"
+            "time": "2026-11-30T08:08:12+00:00"
         },
         {
             "name": "wsc/sulu-walkeros-bundle",
