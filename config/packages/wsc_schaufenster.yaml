@@ -3,3 +3,4 @@ parameters:
     wsc_sulu_schaufenster.members_parent_page_uuid: '%env(WSC_SCHAUFENSTER_MEMBERS_PARENT_PAGE)%'
     wsc_sulu_schaufenster.mail_sender: '%env(WSC_SCHAUFENSTER_MAIL_SENDER)%'
     wsc_sulu_schaufenster.notify_address: '%env(WSC_SCHAUFENSTER_NOTIFY_ADDRESS)%'
+    wsc_sulu_schaufenster.terms_url: '%env(WSC_SCHAUFENSTER_TERMS_URL)%'
