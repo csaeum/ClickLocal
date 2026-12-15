@@ -14298,11 +14298,17 @@
         },
         {
             "name": "wsc/sulubundle-tailwindthemeextrablocks",
-            "version": "v2026-11-3",
+            "version": "v2026-12-1",
             "source": {
                 "type": "git",
-                "url": "https://git.web-seo-consulting.eu/Sulu-Bundles/wsc_sulubundle_tailwindthemeextrablocks.git",
-                "reference": "5604fbb62513a6dfcb2082f8513e77607243614e"
+                "url": "https://github.com/csaeum/wsc_sulubundle_tailwindthemeextrablocks.git",
+                "reference": "16cf9855b45b2406faee9723506cfb03e381d4f6"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/csaeum/wsc_sulubundle_tailwindthemeextrablocks/zipball/16cf9855b45b2406faee9723506cfb03e381d4f6",
+                "reference": "16cf9855b45b2406faee9723506cfb03e381d4f6",
+                "shasum": ""
             },
             "require": {
                 "itech-world/sulu-tailwind-theme-bundle": "dev-feat/3.0.0",
@@ -14356,7 +14362,7 @@
                 "symfony",
                 "tailwind"
             ],
-            "time": "2026-11-25T09:46:10+00:00"
+            "time": "2026-12-15T16:51:03+00:00"
         }
     ],
     "packages-dev": [
