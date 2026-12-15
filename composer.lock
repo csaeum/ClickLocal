@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a55a6a97c5aa820970cb37ca9c3dec3f",
+    "content-hash": "9545c4c752645f219ceeac3851b46631",
     "packages": [
         {
             "name": "clue/stream-filter",
@@ -14155,8 +14155,14 @@
             "version": "v2026-11-20",
             "source": {
                 "type": "git",
-                "url": "https://git.web-seo-consulting.eu/Sulu-Bundles/wsc_sulubundle_schaufenster.git",
+                "url": "https://github.com/csaeum/wsc_sulubundle_schaufenster.git",
                 "reference": "ff576e13d797ac337eb127a6683c6bf5a6df58a6"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/csaeum/wsc_sulubundle_schaufenster/zipball/ff576e13d797ac337eb127a6683c6bf5a6df58a6",
+                "reference": "ff576e13d797ac337eb127a6683c6bf5a6df58a6",
+                "shasum": ""
             },
             "require": {
                 "php": ">=8.4",
