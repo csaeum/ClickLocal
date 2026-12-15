@@ -215,18 +215,22 @@
     "repositories": [{
         "name": "wsc-schaufenster",
         "type": "vcs",
-        "url": "https://git.web-seo-consulting.eu/Sulu-Bundles/wsc_sulubundle_schaufenster.git"
+        "url": "https://github.com/csaeum/wsc_sulubundle_schaufenster.git",
+        "no-api": true
     },{
         "name": "wsc-walkeros",
         "type": "vcs",
-        "url": "https://git.web-seo-consulting.eu/Sulu-Bundles/wsc_sulubundle_walkeros.git"
+        "url": "https://github.com/csaeum/wsc_sulubundle_walkeros.git",
+        "no-api": true
     },{
         "name": "wsc-tailwindtheme-extrablocks",
         "type": "vcs",
-        "url": "https://git.web-seo-consulting.eu/Sulu-Bundles/wsc_sulubundle_tailwindthemeextrablocks.git"
+        "url": "https://github.com/csaeum/wsc_sulubundle_tailwindthemeextrablocks.git",
+        "no-api": true
     },{
         "name": "wsc-orestbida-cookie-consent",
         "type": "vcs",
-        "url": "https://git.web-seo-consulting.eu/Sulu-Bundles/wsc_sulubundle_orestbidacookieconsent.git"
+        "url": "https://github.com/csaeum/wsc_sulubundle_orestbidacookieconsent.git",
+        "no-api": true
     }]
 }
