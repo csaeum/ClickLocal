@@ -57,7 +57,7 @@ Auf einer frischen Live-Datenbank laufen alle Bundle-Migrationen (`Version202611
   - `https://<domain>/cron/task-run/<CRON_TOKEN>` minütlich (Sulu-Automation, Zeitsteuerung)
   - `https://<domain>/cron/schaufenster/<CRON_TOKEN>` alle 15 Minuten (Ablauf-Hinweise, Sammel-Mail „Zu prüfen“, Mail bei Monitor-Ausfall, Löschfrist der Formular-Einträge)
 - [ ] Nach jedem Einbinden einer neuen Bundle-Version: `bin/console cache:clear` und `bin/adminconsole cache:clear`
-- [ ] Subdomains der Monitore im KAS anlegen (Wildcard oder je Monitor, offen) und die Route unter `/monitor/<kennung>` prüfen
+- [ ] Route der Monitore unter `https://<domain>/monitor/<kennung>` prüfen (keine Subdomains nötig)
 - [ ] Backups von Datenbank und Uploads mit Aufbewahrungsfrist
 
 ## 5. Abnahme
