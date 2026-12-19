@@ -1,0 +1,52 @@
+# Go-live-Checkliste (je Installation)
+
+Reihenfolge für eine neue Installation, zum Beispiel Küps. Abhaken im Issue oder in einer Kopie dieser Liste, nicht hier.
+Ablauf des Deployments selbst: `docs/deployment.md`. Dort steht auch, dass `./deploy.sh` die Migrationen mit
+`doctrine:migrations:migrate` ausführt. **Das Skript also erst nach der Bestätigung unten starten.**
+
+## 1. Vorher entscheiden (Milestone 1)
+
+- [ ] Domain, KAS-Account, Datenbank, SSH-Zugang (`.env.deploy`), Mail-Postfach mit SPF und DKIM (#34)
+- [ ] Logo, Farben, Schriften (#2), Repo je Verein (#4)
+- [ ] Theme auf getaggtes `^3.0` umstellen und den Locale-Bug im Theme-Bundle neu prüfen (`Projekt.md`)
+- [ ] Text der Nutzungsbedingungen juristisch geprüft und eingetragen, `WSC_SCHAUFENSTER_TERMS_URL` gesetzt (#41)
+- [ ] `composer audit` ist sauber (sonst erst `composer update`, siehe CI)
+
+## 2. Migrationen (nur nach ausdrücklicher Bestätigung)
+
+Auf einer frischen Live-Datenbank laufen alle Bundle-Migrationen (`Version20261125120000` bis `Version20261215120000`) in einem Schritt. Die letzten drei sind bisher nur im DDEV gelaufen:
+
+| Migration | Wirkung |
+|---|---|
+| `Version20261130180000` | legt `wsc_schaufenster_protokoll` an (Protokoll der Freigaben und Sperren) |
+| `Version20261204100000` | Spalte `expired_notified_at` an den Slides, abgelaufene Slides bekommen `NOW()` |
+| `Version20261215120000` | Spalte `outage_notified_at` an den Monitoren, bereits offline Monitore bekommen `NOW()` |
+
+- [ ] Sicherung der Datenbank gemacht
+- [ ] Bestätigung von Christian liegt vor
+- [ ] `bin/adminconsole doctrine:migrations:migrate` ausgeführt, danach `doctrine:migrations:status` ohne "New"
+
+## 3. Rechte und Rollen (je Installation von Hand im Admin)
+
+- [ ] Admin-Rolle: "Schaufenster → Mitglieder", "Admin-Slides", "Slides prüfen", "Seiten prüfen", "Protokoll"
+- [ ] Bestehende Mitglieder-Rollen: "Meine Slides" und "Meine Anfragen" ergänzen (neue Rechte kommen nicht von selbst)
+- [ ] Einladung eines Test-Mitglieds: Mail kommt an, Passwort setzen und Anmeldung klappen
+- [ ] Anmeldung mit 2FA und Passwort-Reset im Admin einmal durchspielen (Sulu 3.0.13)
+
+## 4. Server
+
+- [ ] PHP-Zeitzone `Europe/Berlin`
+- [ ] Cronjobs im KAS:
+  - `schaufenster:slides:ablauf-melden` stündlich
+  - `schaufenster:pruefungen:melden` alle 15 Minuten
+  - `schaufenster:monitore:ausfall-melden` alle 15 Minuten
+  - `schaufenster:anfragen:aufraeumen --apply` für die Löschfrist der Formular-Einträge
+- [ ] Nach jedem Einbinden einer neuen Bundle-Version: `bin/console cache:clear` und `bin/adminconsole cache:clear`
+- [ ] Subdomains der Monitore im KAS anlegen (Wildcard oder je Monitor, offen) und die Route unter `/monitor/<kennung>` prüfen
+- [ ] Backups von Datenbank und Uploads mit Aufbewahrungsfrist
+
+## 5. Abnahme
+
+- [ ] Testmitglied: Seite bearbeiten, Slide hochladen, Vorschau, Prüfpflicht, Pausieren, Löschen
+- [ ] Monitor am echten Gerät (Raspberry Pi) laufen lassen: Wechsel, Neuladen nach 30 Minuten, Fortsetzen bei langen Playlists (#75), Ausfall-Mail
+- [ ] Impressum und Datenschutz vorhanden, Cookie-Einwilligung nur wo nötig
