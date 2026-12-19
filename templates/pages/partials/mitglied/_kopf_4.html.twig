@@ -18,6 +18,9 @@
         {% if content.slogan|default('') is not empty %}<p class="mt-2 max-w-2xl text-lg text-gray-700">{{ content.slogan }}</p>{% endif %}
         <ul class="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center">
             {% set chip = 'inline-flex w-full items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-gray-900 sm:w-auto' %}
+            {% if contact_form_id %}
+                <li>{{ include('pages/partials/mitglied/_kontakt_button.html.twig', {style: 'chip'}) }}</li>
+            {% endif %}
             {% if has_address %}
                 <li><a class="{{ chip }}" href="{{ route_url }}" rel="noopener noreferrer" target="_blank"><span style="color: var(--color-primary);">{{ include('pages/partials/mitglied/_icon.html.twig', {name: 'pin', size: 'h-4 w-4'}, with_context: false) }}</span>{{ (content.street|default('') ~ ', ' ~ content.postal_code|default('') ~ ' ' ~ content.city|default(''))|trim(' ,') }}</a></li>
             {% endif %}

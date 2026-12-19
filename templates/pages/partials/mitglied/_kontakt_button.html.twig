@@ -1,0 +1,22 @@
+{#
+ # This file is part of SuluProjekt_Schaufenster.
+ #
+ # (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ #
+ # This source file is subject to the GNU Affero General Public License v3
+ # that is bundled with this source code in the file LICENSE.
+ #}
+{# Button that opens the contact modal, only if the member has a form. style: primary | secondary | chip | link #}
+{% if contact_form_id %}
+    {% set style = style|default('primary') %}
+    <button type="button" data-action="click->member-modal#open"
+            class="{{ {
+                primary: 'iw-button iw-button--primary inline-flex! items-center gap-2 whitespace-nowrap px-5 py-2.5 font-semibold',
+                secondary: 'iw-button iw-button--secondary inline-flex! items-center gap-2 whitespace-nowrap px-5 py-2.5 font-semibold',
+                chip: 'inline-flex w-full items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-gray-900 sm:w-auto',
+                link: 'mt-1 inline-block text-sm font-semibold underline',
+            }[style] }}"{% if style == 'link' %} style="color: var(--color-primary);"{% endif %}>
+        {% if style != 'link' %}{{ include('pages/partials/mitglied/_icon.html.twig', {name: 'mail', size: 'h-4 w-4'}, with_context: false) }}{% endif %}
+        Nachricht schreiben{% if style == 'link' %} &rarr;{% endif %}
+    </button>
+{% endif %}

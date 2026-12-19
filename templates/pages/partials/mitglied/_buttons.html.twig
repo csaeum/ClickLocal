@@ -6,10 +6,13 @@
  # This source file is subject to the GNU Affero General Public License v3
  # that is bundled with this source code in the file LICENSE.
  #}
-{# Call, route and website as buttons. Which ones: buttons = ['call', 'route', 'website'].
+{# Call, route and website as buttons. Which ones: buttons = ['message', 'call', 'route', 'website'].
    The look comes from the theme's own button classes (primary colour), so it follows the colours set in the Tailwind bundle. #}
-{% set wanted = buttons|default(['call', 'route', 'website']) %}
+{% set wanted = buttons|default(['message', 'call', 'route', 'website']) %}
 <div class="flex flex-wrap gap-3 {{ buttons_classes|default('') }}">
+    {% if 'message' in wanted %}
+        {{ include('pages/partials/mitglied/_kontakt_button.html.twig', {style: 'primary'}) }}
+    {% endif %}
     {% if 'call' in wanted and phone_href is not empty %}
         <a class="iw-button iw-button--primary inline-flex! items-center gap-2 whitespace-nowrap px-5 py-2.5 font-semibold" href="{{ phone_href }}">
             {{ include('pages/partials/mitglied/_icon.html.twig', {name: 'phone', size: 'h-4 w-4'}, with_context: false) }} Anrufen

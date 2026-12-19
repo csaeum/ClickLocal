@@ -10,7 +10,7 @@
    Template A (this file) puts the blocks below the data. Template B (schaufenster_mitglied_b) extends this
    file and overrides blocks_position, so the blocks come right under the title.
    The head of the page (cover, logo, title, contact data, opening hours) comes from one of five designs in
-   pages/partials/mitglied/_kopf_<1-5>.html.twig, picked by the number `design` below (one design per installation). #}
+   pages/partials/mitglied/_kopf_<1-5>.html.twig, picked by the number `design` below (chosen by the member in the field `design`, default 3). #}
 {% extends 'base.html.twig' %}
 
 {% block meta %}
@@ -29,9 +29,14 @@
 {% block content %}
     {# B overrides the block blocks_position. block() works in the live preview, a top-level set does not #}
     {% set blocks_first = block('blocks_position')|trim == 'first' %}
-    {# Which head design this installation uses: 1 cover and profile, 2 image with info card, 3 banner card (suggestion),
+    {# The member can set the position in the field blocks_position: first, last, or auto (= as the template says) #}
+    {% if content.blocks_position|default('auto') in ['first', 'last'] %}{% set blocks_first = content.blocks_position == 'first' %}{% endif %}
+    {# Only in debug mode (DDEV): ?blocks=first or ?blocks=last shows the other template (B or A) on the same page #}
+    {% if app.debug and app.request.query.get('blocks') in ['first', 'last'] %}{% set blocks_first = app.request.query.get('blocks') == 'first' %}{% endif %}
+    {# Which head design this page uses: 1 cover and profile, 2 image with info card, 3 banner card (suggestion),
        4 centred with round logo, 5 centred with opening hours at the side #}
-    {% set design = 3 %}
+    {% set design = content.design|default(3)|number_format(0, '', '') + 0 %}
+    {% if design not in 1..5 %}{% set design = 3 %}{% endif %}
     {# Only in debug mode (DDEV): ?design=1..5 shows another design to compare them. Never on a live installation, the page is cached there #}
     {% if app.debug and app.request.query.getInt('design') in 1..5 %}{% set design = app.request.query.getInt('design') %}{% endif %}
 
@@ -81,6 +86,8 @@
     {% for category in extension.excerpt.categories|default([]) %}
         {% if kicker is empty %}{% set kicker = category.name|default('') %}{% endif %}
     {% endfor %}
+    {# The contact form of this member (id for the form bundle), null if it has none: then no button and no modal #}
+    {% set contact_form_id = wsc_schaufenster_contact_form_id(resource.uuid|default(null)) %}
     {# Gradient from the primary to the secondary colour of the theme (CSS variables of the Tailwind bundle) #}
     {% set gradient = 'background-image: linear-gradient(100deg, var(--color-primary) 35%, var(--color-secondary));' %}
     {# single_media_selection arrives as an already resolved media (url set) or as an id, like in the theme's own templates #}
@@ -96,7 +103,7 @@
         }, with_context: false) }}
     </div>
 
-    <article>
+    <article data-controller="member-modal">
         {{ include('pages/partials/mitglied/_kopf_' ~ design ~ '.html.twig') }}
 
         {# Never a second h1: the page title in the head is the only one #}
@@ -118,22 +125,7 @@
             }) }}
         {% endif %}
 
-        {# The contact form of this member: created with the member, the member does not choose or build it.
-           resource.uuid is the page, so the entries are saved for this page. The type is the alias of the form bundle's title provider ("pages"). #}
-        {% set contact_form_id = wsc_schaufenster_contact_form_id(resource.uuid|default(null)) %}
-        {% if contact_form_id %}
-            <section class="container mx-auto px-4 sm:px-6 lg:px-8 py-8" aria-labelledby="kontakt-formular">
-                <div class="max-w-2xl mx-auto">
-                    <h2 id="kontakt-formular" class="text-2xl font-semibold mb-4">Nachricht an {{ content.title }}</h2>
-                    {{ include('@ItechWorldSuluTailwindTheme/forms/_sulu_form.html.twig', {
-                        formView: contact_form_id,
-                        formId: contact_form_id,
-                        formType: 'pages',
-                        formTypeId: resource.uuid|default(''),
-                        colorScheme: 'auto',
-                    }, with_context: false) }}
-                </div>
-            </section>
-        {% endif %}
+        {# The contact form of this member sits in a modal, opened by the buttons in the head #}
+        {{ include('pages/partials/mitglied/_kontakt_modal.html.twig') }}
     </article>
 {% endblock %}

@@ -28,6 +28,9 @@
             {% if website_ok %}
                 {{ include('pages/partials/mitglied/_info_item.html.twig', {icon: 'globe', label: 'Website', lines: [website|replace({'https://': '', 'http://': ''})|trim('/')], href: website}, with_context: false) }}
             {% endif %}
+            {% if contact_form_id %}
+                <div>{{ include('pages/partials/mitglied/_kontakt_button.html.twig', {style: 'primary'}) }}</div>
+            {% endif %}
         </div>
         {% if has_hours %}
             <section class="rounded-2xl bg-gray-50 p-5 md:order-3">

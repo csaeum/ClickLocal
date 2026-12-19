@@ -1,0 +1,29 @@
+{#
+ # This file is part of SuluProjekt_Schaufenster.
+ #
+ # (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ #
+ # This source file is subject to the GNU Affero General Public License v3
+ # that is bundled with this source code in the file LICENSE.
+ #}
+{# The contact form of this member in a modal. The buttons in the head open it (see _kontakt_button). The controller sits on the <article> of the page.
+   The form is created with the member, the member does not choose or build it. resource.uuid is the page, so the
+   entries are saved for this page. The type is the alias of the form bundle's title provider ("pages"). #}
+{% if contact_form_id %}
+        <dialog data-member-modal-target="dialog" data-action="click->member-modal#backdrop" aria-labelledby="kontakt-formular"
+                class="m-auto w-[min(42rem,calc(100vw-2rem))] max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl backdrop:bg-black/60 md:p-8">
+            <div class="mb-4 flex items-start justify-between gap-4">
+                <h2 id="kontakt-formular" class="text-2xl font-semibold text-gray-900">Nachricht an {{ content.title }}</h2>
+                <button type="button" class="rounded-full p-2 text-gray-700 hover:bg-gray-100" data-action="member-modal#close" aria-label="Schließen">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+            </div>
+            {{ include('@ItechWorldSuluTailwindTheme/forms/_sulu_form.html.twig', {
+                formView: contact_form_id,
+                formId: contact_form_id,
+                formType: 'pages',
+                formTypeId: resource.uuid|default(''),
+                colorScheme: 'light',
+            }, with_context: false) }}
+        </dialog>
+{% endif %}
