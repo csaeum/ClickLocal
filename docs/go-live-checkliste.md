@@ -17,6 +17,18 @@ Ablauf des Deployments selbst: `docs/deployment.md`. Dort steht auch, dass `./de
 - [ ] Text der Nutzungsbedingungen juristisch geprüft und eingetragen, `WSC_SCHAUFENSTER_TERMS_URL` gesetzt (#41)
 - [ ] `composer audit` ist sauber (sonst erst `composer update`, siehe CI)
 
+## 1a. Zusätzliche Variablen in der `.env.local` (Schaufenster-Bundle)
+
+Der Block für die `.env.local` in `docs/deployment.md`, Abschnitt 3, kennt diese Variablen nicht. Ohne sie bricht **Mitglied anlegen** mit „Die Einrichtung ist unvollständig“ ab:
+
+- [ ] Elternseite anlegen: im Admin **Webspaces → Website** die Seite `Mitglieder` mit der Vorlage **Mitglieder-Übersicht** (`schaufenster_mitglieder_uebersicht`) anlegen und **veröffentlichen**
+- [ ] UUID aus der Adresszeile kopieren (beim Bearbeiten der Seite der letzte Teil von `…/#/webspaces/website/pages/de/<uuid>`)
+- [ ] In `.env.local` auf dem Server ergänzen: `WSC_SCHAUFENSTER_MEMBERS_PARENT_PAGE="<uuid>"` und `WSC_SCHAUFENSTER_MAIL_SENDER="<absender>"` (das Sende-Postfach, dasselbe wie `SULU_ADMIN_EMAIL`)
+- [ ] Optional: `WSC_SCHAUFENSTER_NOTIFY_ADDRESS` (Sammeladresse für „Zu prüfen“) und `WSC_SCHAUFENSTER_TERMS_URL` (Seite mit den Nutzungsbedingungen, #41)
+- [ ] `php84 bin/adminconsole cache:clear` und `php84 bin/websiteconsole cache:clear`
+
+Die UUID gilt nur für diese Installation. Beim Go-live auf derselben Datenbank bleibt sie gleich.
+
 ## 2. Migrationen (nur nach ausdrücklicher Bestätigung)
 
 Auf einer frischen Live-Datenbank laufen alle Bundle-Migrationen (`Version20261125120000` bis `Version20261215120000`) in einem Schritt. Die letzten drei sind bisher nur im DDEV gelaufen:
