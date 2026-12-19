@@ -1,0 +1,40 @@
+{#
+ # This file is part of SuluProjekt_Schaufenster.
+ #
+ # (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ #
+ # This source file is subject to the GNU Affero General Public License v3
+ # that is bundled with this source code in the file LICENSE.
+ #}
+{# Design 1: wide cover, round logo on its lower edge, title and buttons beside it, data in a row below #}
+<header>
+    {{ include('pages/partials/mitglied/_cover.html.twig', {cover_classes: 'h-48 md:h-80'}) }}
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative flex flex-col gap-4 md:flex-row md:items-start md:gap-8">
+            <div class="relative z-10 -mt-14 md:-mt-20">
+                {{ include('pages/partials/mitglied/_logo.html.twig', {logo_classes: 'h-28 w-28 md:h-40 md:w-40 rounded-full ring-4 ring-white shadow'}) }}
+            </div>
+            <div class="min-w-0 flex-1 md:pt-6">
+                {% if kicker is not empty %}<p class="text-sm font-bold uppercase tracking-wide" style="color: var(--color-secondary);">{{ kicker }}</p>{% endif %}
+                <h1 class="text-3xl font-bold text-gray-900 md:text-4xl">{{ content.title }}</h1>
+                {% if content.slogan|default('') is not empty %}<p class="mt-2 text-lg text-gray-700">{{ content.slogan }}</p>{% endif %}
+            </div>
+            <div class="md:pt-6">{{ include('pages/partials/mitglied/_buttons.html.twig') }}</div>
+        </div>
+
+        <div class="mt-8 grid gap-6 border-t border-gray-200 py-6 sm:grid-cols-2 lg:grid-cols-4">
+            {% if has_address %}
+                {{ include('pages/partials/mitglied/_info_item.html.twig', {icon: 'pin', label: 'Adresse', lines: [content.street|default(''), (content.postal_code|default('') ~ ' ' ~ content.city|default(''))|trim]|filter(l => l is not empty)}, with_context: false) }}
+            {% endif %}
+            {% if has_hours %}
+                {{ include('pages/partials/mitglied/_info_item.html.twig', {icon: 'clock', label: 'Öffnungszeiten', lines: hours_summary, with_status: true}) }}
+            {% endif %}
+            {% if phone is not empty %}
+                {{ include('pages/partials/mitglied/_info_item.html.twig', {icon: 'phone', label: 'Telefon', lines: [phone], href: phone_href}, with_context: false) }}
+            {% endif %}
+            {% if website_ok %}
+                {{ include('pages/partials/mitglied/_info_item.html.twig', {icon: 'globe', label: 'Website', lines: [website|replace({'https://': '', 'http://': ''})|trim('/')], href: website}, with_context: false) }}
+            {% endif %}
+        </div>
+    </div>
+</header>

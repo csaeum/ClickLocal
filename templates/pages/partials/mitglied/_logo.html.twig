@@ -1,0 +1,25 @@
+{#
+ # This file is part of SuluProjekt_Schaufenster.
+ #
+ # (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ #
+ # This source file is subject to the GNU Affero General Public License v3
+ # that is bundled with this source code in the file LICENSE.
+ #}
+{# Logo of the member in a round or rounded box. Without a logo the first letter of the name stands in.
+   logo_classes: size, shape, border #}
+<div class="overflow-hidden bg-white {{ logo_classes|default('h-28 w-28 rounded-full') }}">
+    {% if logo %}
+        {{ include('@ItechWorldSuluTailwindTheme/blocks/common/_image.html.twig', {
+            media: logo,
+            format: 'iw_theme_1_1',
+            alt: content.title|default(''),
+            sizes: '160px',
+            ratio: '1/1',
+            classes: 'h-full w-full object-cover',
+            loading: 'eager',
+        }, with_context: false) }}
+    {% else %}
+        <span class="flex h-full w-full items-center justify-center text-3xl font-bold" style="color: var(--color-primary); background-color: color-mix(in srgb, var(--color-primary) 12%, white);" aria-hidden="true">{{ content.title|default('?')|slice(0, 1)|upper }}</span>
+    {% endif %}
+</div>

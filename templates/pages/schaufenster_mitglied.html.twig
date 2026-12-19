@@ -8,7 +8,9 @@
  #}
 {# Member page: master data, address/contact and opening hours from fixed fields, plus the member's blocks.
    Template A (this file) puts the blocks below the data. Template B (schaufenster_mitglied_b) extends this
-   file and overrides blocks_position, so the blocks come right under the title. #}
+   file and overrides blocks_position, so the blocks come right under the title.
+   The head of the page (cover, logo, title, contact data, opening hours) comes from one of five designs in
+   pages/partials/mitglied/_kopf_<1-5>.html.twig, picked by the number `design` below (one design per installation). #}
 {% extends 'base.html.twig' %}
 
 {% block meta %}
@@ -27,23 +29,60 @@
 {% block content %}
     {# B overrides the block blocks_position. block() works in the live preview, a top-level set does not #}
     {% set blocks_first = block('blocks_position')|trim == 'first' %}
-    {% set days = {
-        hours_monday: 'Montag',
-        hours_tuesday: 'Dienstag',
-        hours_wednesday: 'Mittwoch',
-        hours_thursday: 'Donnerstag',
-        hours_friday: 'Freitag',
-        hours_saturday: 'Samstag',
-        hours_sunday: 'Sonntag',
-    } %}
-    {% set has_hours = false %}
-    {% for field, label in days %}
-        {% if attribute(content, field)|default('') is not empty %}{% set has_hours = true %}{% endif %}
+    {# Which head design this installation uses: 1 cover and profile, 2 image with info card, 3 banner card (suggestion),
+       4 centred with round logo, 5 centred with opening hours at the side #}
+    {% set design = 3 %}
+    {# Only in debug mode (DDEV): ?design=1..5 shows another design to compare them. Never on a live installation, the page is cached there #}
+    {% if app.debug and app.request.query.getInt('design') in 1..5 %}{% set design = app.request.query.getInt('design') %}{% endif %}
+
+    {# Opening hours: free text per weekday. Following days with the same text are grouped ("Montag – Freitag") #}
+    {% set day_fields = ['hours_monday', 'hours_tuesday', 'hours_wednesday', 'hours_thursday', 'hours_friday', 'hours_saturday', 'hours_sunday'] %}
+    {% set day_long = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'] %}
+    {% set day_short = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'] %}
+    {% set hour_groups = [] %}
+    {% set hours_map = {} %}
+    {% for i in 0..6 %}
+        {% set value = attribute(content, day_fields[i])|default('')|trim %}
+        {% if value is not empty %}
+            {% set hours_map = hours_map|merge({('d' ~ (i + 1)): value}) %}
+            {% set last = hour_groups is empty ? null : (hour_groups|last) %}
+            {% if last is not null and last.value == value and last.end == i - 1 %}
+                {% set hour_groups = hour_groups|slice(0, hour_groups|length - 1)|merge([last|merge({end: i})]) %}
+            {% else %}
+                {% set hour_groups = hour_groups|merge([{start: i, end: i, value: value}]) %}
+            {% endif %}
+        {% endif %}
+    {% endfor %}
+    {% set has_hours = hour_groups is not empty %}
+    {% set hours_summary = [] %}
+    {% for group in hour_groups %}
+        {% set hours_summary = hours_summary|merge([day_short[group.start] ~ (group.end > group.start ? ' – ' ~ day_short[group.end] : '') ~ ' ' ~ group.value]) %}
     {% endfor %}
     {% set has_address = content.street|default('') is not empty or content.city|default('') is not empty %}
     {% set website = content.website|default('') %}
     {# Only http(s) links are output, everything else a member types is dropped #}
     {% set website_ok = website starts with 'https://' or website starts with 'http://' %}
+    {# Phone link: digits and a leading plus only #}
+    {% set phone = content.phone|default('') %}
+    {% set phone_href = phone is not empty ? 'tel:' ~ phone|replace({' ': '', '/': '', '-': '', '(': '', ')': ''}) : '' %}
+    {# Route: the pin of the member if set, else a search for the address. Only a link, no map is loaded here #}
+    {% set location = content.location|default(null) %}
+    {% set lat = location.lat|default(null) %}
+    {% set lng = location.long|default(location.lng|default(null)) %}
+    {% if lat is not null and lng is not null %}
+        {% set route_url = 'https://www.openstreetmap.org/directions?route=%3B' ~ lat|url_encode ~ '%2C' ~ lng|url_encode %}
+    {% elseif has_address %}
+        {% set route_url = 'https://www.openstreetmap.org/search?query=' ~ ((content.street|default('') ~ ' ' ~ content.postal_code|default('') ~ ' ' ~ content.city|default(''))|trim)|url_encode %}
+    {% else %}
+        {% set route_url = '' %}
+    {% endif %}
+    {# First industry of the page (excerpt tab), shown above the title #}
+    {% set kicker = '' %}
+    {% for category in extension.excerpt.categories|default([]) %}
+        {% if kicker is empty %}{% set kicker = category.name|default('') %}{% endif %}
+    {% endfor %}
+    {# Gradient from the primary to the secondary colour of the theme (CSS variables of the Tailwind bundle) #}
+    {% set gradient = 'background-image: linear-gradient(100deg, var(--color-primary) 35%, var(--color-secondary));' %}
     {# single_media_selection arrives as an already resolved media (url set) or as an id, like in the theme's own templates #}
     {% set logo = content.logo|default(null) %}
     {% if logo and not (logo is iterable and logo.url is defined) %}{% set logo = sulu_resolve_media(logo.id|default(logo), app.request.locale) %}{% endif %}
@@ -58,94 +97,20 @@
     </div>
 
     <article>
-        <header class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-6 md:flex-row md:items-center">
-            {% if logo %}
-                <div class="w-32 shrink-0">
-                    {{ include('@ItechWorldSuluTailwindTheme/blocks/common/_image.html.twig', {
-                        media: logo,
-                        format: 'iw_theme_1_1',
-                        alt: content.title|default(''),
-                        sizes: '128px',
-                        loading: 'eager',
-                    }, with_context: false) }}
-                </div>
-            {% endif %}
-            <div>
-                <h1 class="text-3xl font-bold">{{ content.title }}</h1>
-                {% if content.slogan|default('') is not empty %}
-                    <p class="mt-2 text-lg">{{ content.slogan }}</p>
-                {% endif %}
-            </div>
-        </header>
+        {{ include('pages/partials/mitglied/_kopf_' ~ design ~ '.html.twig') }}
 
-        {# Never a second h1: the page title above is the only one #}
+        {# Never a second h1: the page title in the head is the only one #}
         {% if blocks_first %}
             {{ include('@ItechWorldSuluTailwindTheme/components/_blocks.html.twig', {
                 blocks: content.blocks|default([]),
             }) }}
         {% endif %}
 
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 grid gap-8 lg:grid-cols-3">
-            <div class="lg:col-span-2 space-y-6">
-                {% if image %}
-                    {{ include('@ItechWorldSuluTailwindTheme/blocks/common/_image.html.twig', {
-                        media: image,
-                        format: 'iw_theme_16_9',
-                        alt: image.title|default(content.title|default('')),
-                        sizes: '(min-width: 1024px) 66vw, 100vw',
-                        loading: blocks_first ? 'lazy' : 'eager',
-                        fetchpriority: blocks_first ? 'auto' : 'high',
-                    }, with_context: false) }}
-                {% endif %}
-                {% if content.description|default('') is not empty %}
-                    <div class="prose max-w-none">{{ content.description|nl2br }}</div>
-                {% endif %}
+        {% if content.description|default('') is not empty %}
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="prose max-w-3xl">{{ content.description|nl2br }}</div>
             </div>
-
-            {% if has_address or content.phone|default('') is not empty or website_ok or has_hours %}
-                <aside class="space-y-6" aria-label="Kontakt und Öffnungszeiten">
-                    {% if has_address or content.phone|default('') is not empty or website_ok %}
-                        <section>
-                            <h2 class="text-xl font-semibold">Kontakt</h2>
-                            {% if has_address %}
-                                <address class="mt-2 not-italic">
-                                    {% if content.street|default('') is not empty %}{{ content.street }}<br>{% endif %}
-                                    {{ content.postal_code|default('') }} {{ content.city|default('') }}
-                                </address>
-                            {% endif %}
-                            {% if content.phone|default('') is not empty %}
-                                <p class="mt-2">
-                                    <a href="tel:{{ content.phone|replace({' ': '', '/': '', '-': ''}) }}">{{ content.phone }}</a>
-                                </p>
-                            {% endif %}
-                            {% if website_ok %}
-                                <p class="mt-2">
-                                    {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- false positive: website_ok above allows only values starting with http:// or https://, so a javascript: URI never reaches the href #}
-                                    <a href="{{ website }}" rel="noopener noreferrer" target="_blank">Webseite besuchen</a>
-                                </p>
-                            {% endif %}
-                        </section>
-                    {% endif %}
-
-                    {% if has_hours %}
-                        <section>
-                            <h2 class="text-xl font-semibold">Öffnungszeiten</h2>
-                            <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-                                {% for field, label in days %}
-                                    {% if attribute(content, field)|default('') is not empty %}
-                                        <dt>{{ label }}</dt>
-                                        <dd>{{ attribute(content, field) }}</dd>
-                                    {% endif %}
-                                {% endfor %}
-                            </dl>
-                            {% if content.hours_note|default('') is not empty %}
-                                <p class="mt-2 text-sm">{{ content.hours_note }}</p>
-                            {% endif %}
-                        </section>
-                    {% endif %}
-                </aside>
-            {% endif %}
-        </div>
+        {% endif %}
 
         {% if not blocks_first %}
             {{ include('@ItechWorldSuluTailwindTheme/components/_blocks.html.twig', {

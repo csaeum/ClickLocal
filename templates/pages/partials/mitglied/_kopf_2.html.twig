@@ -1,0 +1,47 @@
+{#
+ # This file is part of SuluProjekt_Schaufenster.
+ #
+ # (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ #
+ # This source file is subject to the GNU Affero General Public License v3
+ # that is bundled with this source code in the file LICENSE.
+ #}
+{# Design 2: image on the left with a gradient banner at its foot, info card on the right #}
+<header class="grid md:grid-cols-2">
+    <div class="flex flex-col">
+        <div class="relative min-h-56 flex-1">
+            {{ include('pages/partials/mitglied/_cover.html.twig', {cover_classes: 'absolute inset-0 h-full'}) }}
+        </div>
+        <div class="flex items-center gap-4 px-5 py-5 text-white md:px-8" style="{{ gradient }}">
+            {{ include('pages/partials/mitglied/_logo.html.twig', {logo_classes: 'h-16 w-16 rounded-xl ring-2 ring-white md:h-20 md:w-20'}) }}
+            <div class="min-w-0">
+                {% if kicker is not empty %}<p class="text-xs font-bold uppercase tracking-wide opacity-90">{{ kicker }}</p>{% endif %}
+                <h1 class="text-2xl font-bold md:text-3xl">{{ content.title }}</h1>
+                {% if content.slogan|default('') is not empty %}<p class="mt-1 hidden text-sm opacity-95 md:block">{{ content.slogan }}</p>{% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="flex flex-col gap-6 bg-gray-50 p-5 md:p-10">
+        {% if content.slogan|default('') is not empty %}<p class="text-gray-700 md:hidden">{{ content.slogan }}</p>{% endif %}
+        {% if has_address %}
+            <section class="rounded-2xl bg-white p-5 md:bg-transparent md:p-0">
+                <p class="text-xs font-semibold uppercase tracking-wide text-gray-600">Adresse</p>
+                <address class="mt-2 text-lg font-semibold not-italic text-gray-900">
+                    {% if content.street|default('') is not empty %}{{ content.street }}<br>{% endif %}
+                    {{ content.postal_code|default('') }} {{ content.city|default('') }}
+                </address>
+                {% if route_url is not empty %}<a class="mt-2 inline-block text-sm font-semibold underline" style="color: var(--color-primary);" href="{{ route_url }}" rel="noopener noreferrer" target="_blank">Route planen &rarr;</a>{% endif %}
+            </section>
+        {% endif %}
+        {% if has_hours %}
+            <section class="rounded-2xl bg-white p-5 md:bg-transparent md:p-0">
+                <div class="flex items-center justify-between gap-3">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-gray-600">Öffnungszeiten</p>
+                    {{ include('pages/partials/mitglied/_status.html.twig', {variant: 'badge', tone: 'light'}) }}
+                </div>
+                <div class="mt-2">{{ include('pages/partials/mitglied/_hours_table.html.twig') }}</div>
+            </section>
+        {% endif %}
+        <div class="mt-auto">{{ include('pages/partials/mitglied/_buttons.html.twig', {buttons: ['call', 'website']}) }}</div>
+    </div>
+</header>

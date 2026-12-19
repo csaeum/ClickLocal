@@ -1,0 +1,26 @@
+{#
+ # This file is part of SuluProjekt_Schaufenster.
+ #
+ # (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ #
+ # This source file is subject to the GNU Affero General Public License v3
+ # that is bundled with this source code in the file LICENSE.
+ #}
+{# Cover image of the member (field "image"). Without an image a soft tint of the primary colour stands in.
+   cover_classes: size and shape of the box (height, rounded corners) #}
+<div class="relative overflow-hidden {{ cover_classes|default('h-56 md:h-80') }}"
+     style="background-color: color-mix(in srgb, var(--color-primary) 12%, white);">
+    {% if image %}
+        {{ include('@ItechWorldSuluTailwindTheme/blocks/common/_image.html.twig', {
+            media: image,
+            format: 'iw_theme_16_9',
+            alt: '',
+            sizes: '100vw',
+            cover: true,
+            pictureClasses: 'absolute inset-0 block h-full w-full',
+            classes: 'h-full w-full object-cover',
+            loading: 'eager',
+            fetchpriority: 'high',
+        }, with_context: false) }}
+    {% endif %}
+</div>

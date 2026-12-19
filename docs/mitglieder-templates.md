@@ -103,3 +103,20 @@ Dass ein Mitglied nur die eigene Seite sieht und nur diese beiden Templates wäh
 - Übersicht: Kacheln, Filter nach Branche (je Kategorie, ungültige Werte, Array-Werte, mehrfacher Wert) laufen ohne Fehler
 - Admin im Browser (Chrome): Formular von Mitglied A, B und der Übersicht lädt mit allen Feldern, die Live-Vorschau rendert alle drei Seiten, HTML in Feldern erscheint als Text
 - Nicht geprüft: Speichern und Neuanlegen einer Seite im Formular, Darstellung in verschiedenen Bildschirmbreiten, Barrierefreiheit im Detail (#44)
+
+## Designs des Seitenkopfs (5 Varianten)
+
+Der Kopf der Mitglieder-Seite (Titelbild, Logo, Name, Branche, Adresse, Telefon, Website, Öffnungszeiten) kommt aus einem von fünf Designs in `templates/pages/partials/mitglied/_kopf_<1-5>.html.twig`. Beide Seitenvorlagen (A und B) nutzen dasselbe Design, gewählt wird in `schaufenster_mitglied.html.twig` über die Variable `design` (Standard 3).
+
+| Nr. | Aussehen |
+|---|---|
+| 1 | breites Titelbild, rundes Logo am Rand, Name und Knöpfe daneben, Daten in einer Reihe |
+| 2 | Bild links mit Verlaufsband, Infokarte rechts |
+| 3 | Titelbild mit Verlaufskarte am unteren Rand, drei Infokarten (Standard) |
+| 4 | zentriert, abgerundetes Titelbild, Daten als Chips |
+| 5 | zentriert, Daten links, Öffnungszeiten rechts |
+
+- Verläufe und Akzente nutzen `--color-primary` und `--color-secondary` des Tailwind-Bundles, keine festen Farben.
+- „Jetzt geöffnet“ rechnet der Browser (`assets/controllers/member_open_status_controller.js`, Zeitzone Europe/Berlin), weil die Seite auf dem Server zwischengespeichert wird. Lesbar sind Zeiten wie `06:30 – 18:00`; bei freiem Text bleibt die Anzeige aus.
+- Im DEBUG-Modus (DDEV) zeigt `?design=1` bis `?design=5` die Varianten zum Vergleich. Browser-Cache dabei ggf. neu laden.
+- Branche über der Überschrift: erste Kategorie des Reiters „Auszug“ der Seite.
