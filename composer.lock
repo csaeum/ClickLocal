@@ -14181,16 +14181,16 @@
         },
         {
             "name": "wsc/sulu-schaufenster-bundle",
-            "version": "v2026-12-7",
+            "version": "v2026-12-8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/csaeum/wsc_sulubundle_schaufenster.git",
-                "reference": "6ede8612310911f8df468245180a0ad6eb3a03bb"
+                "reference": "ca840100dac8aa1f95ccac91bfe0a13d5ded53c2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/csaeum/wsc_sulubundle_schaufenster/zipball/6ede8612310911f8df468245180a0ad6eb3a03bb",
-                "reference": "6ede8612310911f8df468245180a0ad6eb3a03bb",
+                "url": "https://api.github.com/repos/csaeum/wsc_sulubundle_schaufenster/zipball/ca840100dac8aa1f95ccac91bfe0a13d5ded53c2",
+                "reference": "ca840100dac8aa1f95ccac91bfe0a13d5ded53c2",
                 "shasum": ""
             },
             "require": {
@@ -14247,7 +14247,7 @@
                 "sulu",
                 "sulu-bundle"
             ],
-            "time": "2026-12-19T16:10:33+00:00"
+            "time": "2026-12-19T17:13:17+00:00"
         },
         {
             "name": "wsc/sulu-walkeros-bundle",
