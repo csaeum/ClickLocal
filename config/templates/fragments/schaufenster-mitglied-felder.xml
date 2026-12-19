@@ -14,6 +14,45 @@
                     xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:section)"/>
 -->
 <properties xmlns="http://schemas.sulu.io/template/template">
+        <section name="design">
+            <meta>
+                <title lang="de">Design des Seitenkopfs</title>
+                <title lang="en">Head design</title>
+            </meta>
+            <properties>
+                <property name="design" type="single_select" colspan="12">
+                    <meta>
+                        <title lang="de">Kopf-Design (Titelbild, Logo, Name und Kontaktdaten)</title>
+                        <title lang="en">Head design</title>
+                    </meta>
+                    <params>
+                        <param name="default_value" value="3"/>
+                        <param name="values" type="collection">
+                            <param name="1"><meta><title lang="de">1 – Titelbild und Profil</title></meta></param>
+                            <param name="2"><meta><title lang="de">2 – Bild links, Infokarte rechts</title></meta></param>
+                            <param name="3"><meta><title lang="de">3 – Titelbild mit Verlaufskarte</title></meta></param>
+                            <param name="4"><meta><title lang="de">4 – Zentriert mit Chips</title></meta></param>
+                            <param name="5"><meta><title lang="de">5 – Zentriert, Öffnungszeiten seitlich</title></meta></param>
+                        </param>
+                    </params>
+                </property>
+                <property name="blocks_position" type="single_select" colspan="12">
+                    <meta>
+                        <title lang="de">Position der Inhalte</title>
+                        <title lang="en">Position of the content</title>
+                    </meta>
+                    <params>
+                        <param name="default_value" value="auto"/>
+                        <param name="values" type="collection">
+                            <param name="auto"><meta><title lang="de">Wie die Seitenvorlage (Standard)</title></meta></param>
+                            <param name="last"><meta><title lang="de">Inhalt unter den Daten</title></meta></param>
+                            <param name="first"><meta><title lang="de">Inhalt zuerst (Galerie)</title></meta></param>
+                        </param>
+                    </params>
+                </property>
+            </properties>
+        </section>
+
         <section name="stammdaten">
             <meta>
                 <title lang="de">Das Unternehmen</title>

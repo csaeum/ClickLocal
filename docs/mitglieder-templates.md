@@ -103,3 +103,30 @@ Dass ein Mitglied nur die eigene Seite sieht und nur diese beiden Templates wäh
 - Übersicht: Kacheln, Filter nach Branche (je Kategorie, ungültige Werte, Array-Werte, mehrfacher Wert) laufen ohne Fehler
 - Admin im Browser (Chrome): Formular von Mitglied A, B und der Übersicht lädt mit allen Feldern, die Live-Vorschau rendert alle drei Seiten, HTML in Feldern erscheint als Text
 - Nicht geprüft: Speichern und Neuanlegen einer Seite im Formular, Darstellung in verschiedenen Bildschirmbreiten, Barrierefreiheit im Detail (#44)
+
+## Designs des Seitenkopfs (5 Varianten)
+
+Der Kopf der Mitglieder-Seite (Titelbild, Logo, Name, Branche, Adresse, Telefon, Website, Öffnungszeiten) kommt aus einem von fünf Designs in `templates/pages/partials/mitglied/_kopf_<1-5>.html.twig`. Beide Seitenvorlagen nutzen dieselben Designs. Das Mitglied wählt unter „Meine Seite“ im Feld „Kopf-Design“ (Fragment `schaufenster-mitglied-felder.xml`, Feld `design`). Ohne Auswahl gilt Design 3.
+
+Die beiden Seitenvorlagen unterscheiden sich nur in der Stelle der Inhaltsblöcke: „Inhalt unter den Daten (Standard)“ legt sie unter die Beschreibung, „Inhalt zuerst (Galerie)“ direkt unter den Kopf. Weil Mitglieder die Vorlage nicht selbst wechseln können, gibt es zusätzlich das Feld „Position der Inhalte“ (`blocks_position`: wie Vorlage, unter den Daten, zuerst). Es überschreibt die Vorlage, wenn es gesetzt ist.
+
+| Nr. | Aussehen |
+|---|---|
+| 1 | breites Titelbild, rundes Logo am Rand, Name und Knöpfe daneben, Daten in einer Reihe |
+| 2 | Bild links mit Verlaufsband, Infokarte rechts |
+| 3 | Titelbild mit Verlaufskarte am unteren Rand, drei Infokarten (Standard) |
+| 4 | zentriert, abgerundetes Titelbild, Daten als Chips |
+| 5 | zentriert, Daten links, Öffnungszeiten rechts |
+
+- Verläufe und Akzente nutzen `--color-primary` und `--color-secondary` des Tailwind-Bundles, keine festen Farben.
+- „Jetzt geöffnet“ rechnet der Browser (`assets/controllers/member_open_status_controller.js`, Zeitzone Europe/Berlin), weil die Seite auf dem Server zwischengespeichert wird. Lesbar sind Zeiten wie `06:30 – 18:00`; bei freiem Text bleibt die Anzeige aus.
+- Im DEBUG-Modus (DDEV) zeigt `?design=1` bis `?design=5` die Varianten zum Vergleich. Browser-Cache dabei ggf. neu laden.
+- Branche über der Überschrift: erste Kategorie des Reiters „Auszug“ der Seite.
+
+## Kontaktformular im Modal
+
+Das Kontaktformular des Mitglieds liegt in einem `<dialog>` (`partials/mitglied/_kontakt_modal.html.twig`) und öffnet sich über den Knopf „Nachricht schreiben“ im Kopf jedes Designs (`_kontakt_button.html.twig`, Stimulus-Controller `member_modal_controller.js` am `<article>`). Knopf und Modal erscheinen nur, wenn das Mitglied ein Formular hat.
+
+- Das Formular wird normal abgeschickt und die Seite lädt neu. Das Modal öffnet sich deshalb von selbst nach dem Senden (`?send=`), bei Fehlern im Formular und bei der Adresse `#nachricht`.
+- Die E-Mail-Adresse des Mitglieds wird nirgends angezeigt. Die Nachricht geht wie bisher nur an das Mitglied.
+- Mitglieder, die vor `v2026-11-2` angelegt wurden, haben kein Formular und deshalb keinen Knopf.

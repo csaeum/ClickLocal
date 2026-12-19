@@ -1,0 +1,45 @@
+{#
+ # This file is part of SuluProjekt_Schaufenster.
+ #
+ # (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ #
+ # This source file is subject to the GNU Affero General Public License v3
+ # that is bundled with this source code in the file LICENSE.
+ #}
+{# Design 5: rounded cover, round logo centred on its edge, title in the middle, data on the left and opening hours on the right #}
+<header class="container mx-auto px-4 pt-6 sm:px-6 lg:px-8">
+    {{ include('pages/partials/mitglied/_cover.html.twig', {cover_classes: 'h-44 rounded-3xl md:h-72'}) }}
+    <div class="relative z-10 -mt-12 flex justify-center md:-mt-14">
+        {{ include('pages/partials/mitglied/_logo.html.twig', {logo_classes: 'h-24 w-24 rounded-full ring-8 ring-white md:h-28 md:w-28'}) }}
+    </div>
+    <div class="mt-4 grid gap-8 md:grid-cols-[1fr_1.1fr_1fr] md:items-start">
+        <div class="text-center md:order-2">
+            {% if kicker is not empty %}<p class="text-sm font-bold uppercase tracking-wide" style="color: var(--color-secondary);">{{ kicker }}</p>{% endif %}
+            <h1 class="mt-1 text-3xl font-bold text-gray-900 md:text-4xl">{{ content.title }}</h1>
+            {% if content.slogan|default('') is not empty %}<p class="mt-2 text-lg text-gray-700">{{ content.slogan }}</p>{% endif %}
+        </div>
+        <div class="space-y-5 md:order-1">
+            {% if has_address %}
+                {{ include('pages/partials/mitglied/_info_item.html.twig', {icon: 'pin', label: 'Adresse', lines: [content.street|default(''), (content.postal_code|default('') ~ ' ' ~ content.city|default(''))|trim]|filter(l => l is not empty)}, with_context: false) }}
+            {% endif %}
+            {% if phone is not empty %}
+                {{ include('pages/partials/mitglied/_info_item.html.twig', {icon: 'phone', label: 'Telefon', lines: [phone], href: phone_href}, with_context: false) }}
+            {% endif %}
+            {% if website_ok %}
+                {{ include('pages/partials/mitglied/_info_item.html.twig', {icon: 'globe', label: 'Website', lines: [website|replace({'https://': '', 'http://': ''})|trim('/')], href: website}, with_context: false) }}
+            {% endif %}
+            {% if contact_form_id %}
+                <div>{{ include('pages/partials/mitglied/_kontakt_button.html.twig', {style: 'primary'}) }}</div>
+            {% endif %}
+        </div>
+        {% if has_hours %}
+            <section class="rounded-2xl bg-gray-50 p-5 md:order-3">
+                <div class="flex items-center justify-between gap-3">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-gray-600">Öffnungszeiten</p>
+                    {{ include('pages/partials/mitglied/_status.html.twig', {variant: 'badge', tone: 'light'}) }}
+                </div>
+                <div class="mt-2">{{ include('pages/partials/mitglied/_hours_table.html.twig') }}</div>
+            </section>
+        {% endif %}
+    </div>
+</header>

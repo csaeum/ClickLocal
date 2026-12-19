@@ -1,0 +1,20 @@
+{#
+ # This file is part of SuluProjekt_Schaufenster.
+ #
+ # (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ #
+ # This source file is subject to the GNU Affero General Public License v3
+ # that is bundled with this source code in the file LICENSE.
+ #}
+{# Opening hours as a table, one row per group of days ("Montag – Freitag"). Optional note of the member below #}
+<dl class="divide-y divide-gray-200 text-sm">
+    {% for group in hour_groups %}
+        <div class="flex justify-between gap-4 py-2">
+            <dt class="text-gray-700">{{ day_long[group.start] }}{% if group.end > group.start %} – {{ day_long[group.end] }}{% endif %}</dt>
+            <dd class="text-right font-semibold text-gray-900">{{ group.value }}</dd>
+        </div>
+    {% endfor %}
+</dl>
+{% if content.hours_note|default('') is not empty %}
+    <p class="mt-2 text-sm text-gray-700">{{ content.hours_note }}</p>
+{% endif %}

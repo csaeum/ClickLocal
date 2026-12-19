@@ -1,0 +1,21 @@
+{#
+ # This file is part of SuluProjekt_Schaufenster.
+ #
+ # (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ #
+ # This source file is subject to the GNU Affero General Public License v3
+ # that is bundled with this source code in the file LICENSE.
+ #}
+{# "Jetzt geöffnet" from the opening hours, worked out in the browser (the page is cached on the server).
+   Stays hidden without JavaScript or when the hours of today can not be read.
+   variant: badge (small pill) | today (plain text). tone: light (on white) | onbrand (on the gradient) #}
+{% if hours_map is not empty %}
+    <span class="{{ variant|default('badge') == 'badge' ? 'inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-semibold ' ~ (tone|default('light') == 'onbrand' ? 'bg-white text-gray-900' : 'bg-green-50 text-green-900') : 'font-semibold' }}"
+          data-controller="member-open-status"
+          data-member-open-status-hours-value="{{ hours_map|json_encode|e('html_attr') }}"
+          data-member-open-status-variant-value="{{ variant|default('badge') }}"
+          hidden>
+        {% if variant|default('badge') == 'badge' %}<span class="h-2 w-2 rounded-full bg-gray-400" data-member-open-status-target="dot" aria-hidden="true"></span>{% endif %}
+        <span data-member-open-status-target="label"></span>
+    </span>
+{% endif %}

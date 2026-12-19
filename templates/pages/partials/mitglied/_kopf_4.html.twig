@@ -1,0 +1,44 @@
+{#
+ # This file is part of SuluProjekt_Schaufenster.
+ #
+ # (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ #
+ # This source file is subject to the GNU Affero General Public License v3
+ # that is bundled with this source code in the file LICENSE.
+ #}
+{# Design 4: rounded cover, round logo centred on its edge, centred title, data as chips #}
+<header class="container mx-auto px-4 pt-6 sm:px-6 lg:px-8">
+    {{ include('pages/partials/mitglied/_cover.html.twig', {cover_classes: 'h-44 rounded-3xl md:h-72'}) }}
+    <div class="flex flex-col items-center text-center">
+        <div class="relative z-10 -mt-12 md:-mt-14">
+            {{ include('pages/partials/mitglied/_logo.html.twig', {logo_classes: 'h-24 w-24 rounded-full ring-8 ring-white md:h-28 md:w-28'}) }}
+        </div>
+        {% if kicker is not empty %}<p class="mt-4 text-sm font-bold uppercase tracking-wide" style="color: var(--color-secondary);">{{ kicker }}</p>{% endif %}
+        <h1 class="mt-1 text-3xl font-bold text-gray-900 md:text-4xl">{{ content.title }}</h1>
+        {% if content.slogan|default('') is not empty %}<p class="mt-2 max-w-2xl text-lg text-gray-700">{{ content.slogan }}</p>{% endif %}
+        <ul class="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center">
+            {% set chip = 'inline-flex w-full items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-gray-900 sm:w-auto' %}
+            {% if contact_form_id %}
+                <li>{{ include('pages/partials/mitglied/_kontakt_button.html.twig', {style: 'chip'}) }}</li>
+            {% endif %}
+            {% if has_address %}
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- false positive: route_url starts with https://www.openstreetmap.org/ and phone_href with tel: followed by digits only #}
+                <li><a class="{{ chip }}" href="{{ route_url }}" rel="noopener noreferrer" target="_blank"><span style="color: var(--color-primary);">{{ include('pages/partials/mitglied/_icon.html.twig', {name: 'pin', size: 'h-4 w-4'}, with_context: false) }}</span>{{ (content.street|default('') ~ ', ' ~ content.postal_code|default('') ~ ' ' ~ content.city|default(''))|trim(' ,') }}</a></li>
+            {% endif %}
+            {% if has_hours %}
+                <li><a class="{{ chip }}" href="#oeffnungszeiten"><span style="color: var(--color-primary);">{{ include('pages/partials/mitglied/_icon.html.twig', {name: 'clock', size: 'h-4 w-4'}, with_context: false) }}</span><span>{{ hours_summary|join(' · ') }}</span></a></li>
+            {% endif %}
+            {% if phone is not empty %}
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- false positive: route_url starts with https://www.openstreetmap.org/ and phone_href with tel: followed by digits only #}
+                <li><a class="{{ chip }}" href="{{ phone_href }}"><span style="color: var(--color-primary);">{{ include('pages/partials/mitglied/_icon.html.twig', {name: 'phone', size: 'h-4 w-4'}, with_context: false) }}</span>{{ phone }}</a></li>
+            {% endif %}
+            {% if website_ok %}
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- false positive: website_ok allows only values starting with http:// or https:// #}
+                <li><a class="{{ chip }}" href="{{ website }}" rel="noopener noreferrer" target="_blank"><span style="color: var(--color-primary);">{{ include('pages/partials/mitglied/_icon.html.twig', {name: 'globe', size: 'h-4 w-4'}, with_context: false) }}</span>Website</a></li>
+            {% endif %}
+        </ul>
+        {% if has_hours %}
+            <div id="oeffnungszeiten" class="mt-4">{{ include('pages/partials/mitglied/_status.html.twig', {variant: 'badge', tone: 'light'}) }}</div>
+        {% endif %}
+    </div>
+</header>

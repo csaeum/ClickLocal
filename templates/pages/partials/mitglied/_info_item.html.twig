@@ -1,0 +1,33 @@
+{#
+ # This file is part of SuluProjekt_Schaufenster.
+ #
+ # (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
+ #
+ # This source file is subject to the GNU Affero General Public License v3
+ # that is bundled with this source code in the file LICENSE.
+ #}
+{# One data item with a round icon: icon, label, lines (list of text), href (optional, makes the lines a link),
+   with_status (adds the small "geöffnet" line under the lines), link_url + link_label (optional link below) #}
+<div class="flex items-start gap-3">
+    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full" style="color: var(--color-primary); background-color: color-mix(in srgb, var(--color-primary) 10%, white);">
+        {{ include('pages/partials/mitglied/_icon.html.twig', {name: icon}, with_context: false) }}
+    </span>
+    <div class="min-w-0">
+        <p class="text-xs font-semibold uppercase tracking-wide text-gray-600">{{ label }}</p>
+        {% for line in lines %}
+            {% if href|default('') is not empty %}
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- false positive: href is built in the member template from tel: with digits only or from website_ok (only http:// and https:// values) #}
+                <p class="font-semibold text-gray-900 break-words"><a class="hover:underline" href="{{ href }}"{% if href starts with 'http' %} rel="noopener noreferrer" target="_blank"{% endif %}>{{ line }}</a></p>
+            {% else %}
+                <p class="font-semibold text-gray-900 break-words">{{ line }}</p>
+            {% endif %}
+        {% endfor %}
+        {% if with_status|default(false) %}
+            <p class="mt-1 text-sm">{{ include('pages/partials/mitglied/_status.html.twig', {variant: 'today', tone: 'light'}) }}</p>
+        {% endif %}
+        {% if link_url|default('') is not empty %}
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- false positive: link_url is the OpenStreetMap route link or a website that passed the http(s) check in the member template #}
+            <a class="mt-1 inline-block text-sm font-semibold underline" style="color: var(--color-primary);" href="{{ link_url }}" rel="noopener noreferrer" target="_blank">{{ link_label }} &rarr;</a>
+        {% endif %}
+    </div>
+</div>
