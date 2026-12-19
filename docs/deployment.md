@@ -189,7 +189,9 @@ php84 bin/websiteconsole fos:httpcache:clear
   `var/cache/<admin|website>/<env>/sulu` löschen.
 
 **Cronjob im KAS** einmalig anlegen, siehe `docs/installation.md` P7
-(URL `/cron/task-run/<CRON_TOKEN>`, minütlich, ohne E-Mail).
+(URL `/cron/task-run/<CRON_TOKEN>`, minütlich, ohne E-Mail). Ein zweiter Cronjob
+ruft `/cron/schaufenster/<CRON_TOKEN>` alle 15 Minuten auf (Bundle-Jobs: Ablauf-Hinweise,
+Sammel-Mail „Zu prüfen“, Mail bei Monitor-Ausfall, Löschfrist der Formular-Einträge).
 
 **Prüfen:**
 
@@ -201,6 +203,8 @@ php84 bin/websiteconsole fos:httpcache:clear
 | `POST /admin/mcp` ohne Token | 401 mit `WWW-Authenticate: Bearer …` |
 | `/cron/task-run/falsch` | 404 |
 | `/cron/task-run/<CRON_TOKEN>` | 200 `OK` |
+| `/cron/schaufenster/falsch` | 404 |
+| `/cron/schaufenster/<CRON_TOKEN>` | 200 `OK` |
 | `php84 bin/adminconsole mailer:test <adresse> --from=sender@<domain>` | Mail kommt an |
 | `ls -ld /www/htdocs/<account>/<projekt>` | `drwxr-xr-x` (755) |
 

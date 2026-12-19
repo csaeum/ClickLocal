@@ -6,7 +6,7 @@ Ablauf des Deployments selbst: `docs/deployment.md`. Dort steht auch, dass `./de
 
 ## 1. Vorher entscheiden (Milestone 1)
 
-- [ ] Domain, KAS-Account, Datenbank, SSH-Zugang (`.env.deploy`), Mail-Postfach mit SPF und DKIM (#34)
+- [ ] Domain, KAS-Account, Datenbank, SSH-Zugang (`.env.deploy`), Mail-Postfach mit SPF und DKIM
 - [ ] Logo, Farben, Schriften (#2), Repo je Verein (#4)
 - [ ] Beim Umschalten von `stage` auf `prod`: `APP_ENV=prod`, `DEFAULT_URI` und `SULU_MCP_SERVER_URL` in `.env.local`, Domain in `config/webspaces/website.xml` (statt `example.com`), danach Cache leeren
 - [ ] `public/robots.txt`: Zeile `Sitemap:` zeigt noch auf `https://example.com/sitemap.xml`, auf die echte Domain ändern (die Datei ist statisch). Auf der Stage ist das harmlos, dort setzt `APP_ENV=stage` den Header `noindex`.
@@ -53,18 +53,16 @@ Auf einer frischen Live-Datenbank laufen alle Bundle-Migrationen (`Version202611
 ## 4. Server
 
 - [ ] PHP-Zeitzone `Europe/Berlin`
-- [ ] Cronjobs im KAS:
-  - `schaufenster:slides:ablauf-melden` stündlich
-  - `schaufenster:pruefungen:melden` alle 15 Minuten
-  - `schaufenster:monitore:ausfall-melden` alle 15 Minuten
-  - `schaufenster:anfragen:aufraeumen --apply` für die Löschfrist der Formular-Einträge
+- [ ] Cronjobs im KAS (nur URLs, `CRON_TOKEN` muss gesetzt sein):
+  - `https://<domain>/cron/task-run/<CRON_TOKEN>` minütlich (Sulu-Automation, Zeitsteuerung)
+  - `https://<domain>/cron/schaufenster/<CRON_TOKEN>` alle 15 Minuten (Ablauf-Hinweise, Sammel-Mail „Zu prüfen“, Mail bei Monitor-Ausfall, Löschfrist der Formular-Einträge)
 - [ ] Nach jedem Einbinden einer neuen Bundle-Version: `bin/console cache:clear` und `bin/adminconsole cache:clear`
 - [ ] Subdomains der Monitore im KAS anlegen (Wildcard oder je Monitor, offen) und die Route unter `/monitor/<kennung>` prüfen
 - [ ] Backups von Datenbank und Uploads mit Aufbewahrungsfrist
 
 ## 5. Abnahme
 
-- [ ] Testmitglied anlegen: Die Organisation vorher als Admin unter **Kontakte → Organisationen** anlegen (nicht über „Meine Organisation“, das ist nur für Mitglieder und meldet Admins „Keine Berechtigung“, #89), dann **Mitglieder → Neu**
+- [ ] Testmitglied anlegen: Die Organisation vorher als Admin unter **Kontakte → Organisationen** anlegen (nicht über „Meine Organisation“, das ist nur für Mitglieder und meldet Admins „Keine Berechtigung“), dann **Mitglieder → Neu**
 - [ ] Testmitglied: Seite bearbeiten, Slide hochladen, Vorschau, Prüfpflicht, Pausieren, Löschen
 - [ ] Monitor am echten Gerät (Raspberry Pi) laufen lassen: Wechsel, Neuladen nach 30 Minuten, Fortsetzen bei langen Playlists (#75), Ausfall-Mail
 - [ ] Impressum und Datenschutz vorhanden, Cookie-Einwilligung nur wo nötig
