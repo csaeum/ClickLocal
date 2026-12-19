@@ -8,6 +8,11 @@ Ablauf des Deployments selbst: `docs/deployment.md`. Dort steht auch, dass `./de
 
 - [ ] Domain, KAS-Account, Datenbank, SSH-Zugang (`.env.deploy`), Mail-Postfach mit SPF und DKIM (#34)
 - [ ] Logo, Farben, Schriften (#2), Repo je Verein (#4)
+- [ ] Beim Umschalten von `stage` auf `prod`: `APP_ENV=prod`, `DEFAULT_URI` und `SULU_MCP_SERVER_URL` in `.env.local`, Domain in `config/webspaces/website.xml` (statt `example.com`), danach Cache leeren
+- [ ] `public/robots.txt`: Zeile `Sitemap:` zeigt noch auf `https://example.com/sitemap.xml`, auf die echte Domain ändern (die Datei ist statisch). Auf der Stage ist das harmlos, dort setzt `APP_ENV=stage` den Header `noindex`.
+- [ ] Nach dem Umschalten prüfen: kein `X-Robots-Tag: noindex` mehr, `<meta name="robots" content="index,follow">`, Sitemap mit der echten Domain (`docs/deployment.md`, Abschnitt 7)
+- [ ] Cron-URL im KAS auf `https://<domain>/cron/task-run/<CRON_TOKEN>` umstellen, `www.` und die Stage-Domain leiten per 301 weiter, `http://` auf `https://` (`docs/deployment.md`, Abschnitt 7)
+- [ ] Testmitglieder, Test-Slides und Testmonitore löschen, echte Mitglieder erst einladen, wenn `DEFAULT_URI` stimmt (Einladungsmails enthalten diese Adresse)
 - [ ] Theme auf getaggtes `^3.0` umstellen und den Locale-Bug im Theme-Bundle neu prüfen (`Projekt.md`)
 - [ ] Text der Nutzungsbedingungen juristisch geprüft und eingetragen, `WSC_SCHAUFENSTER_TERMS_URL` gesetzt (#41)
 - [ ] `composer audit` ist sauber (sonst erst `composer update`, siehe CI)
