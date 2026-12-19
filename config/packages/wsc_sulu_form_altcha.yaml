@@ -1,0 +1,4 @@
+wsc_sulu_form_altcha:
+    # Secret used to sign the challenges. Each environment sets its own random value (.env.local on the server,
+    # e.g. openssl rand -hex 32). Never commit a real key.
+    hmac_key: '%env(ALTCHA_HMAC_KEY)%'

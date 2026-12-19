@@ -88,6 +88,7 @@ SULU_MCP_SERVER_URL=https://<test-domain>
 OAUTH_PASSPHRASE=$(php84 -r 'echo bin2hex(random_bytes(32));')
 OAUTH_ENCRYPTION_KEY=$(php84 -r 'echo bin2hex(random_bytes(32));')
 CRON_TOKEN=$(php84 -r 'echo bin2hex(random_bytes(32));')
+ALTCHA_HMAC_KEY=$(php84 -r 'echo bin2hex(random_bytes(32));')
 EOF
 ```
 

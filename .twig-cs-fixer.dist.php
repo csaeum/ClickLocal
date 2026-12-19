@@ -12,6 +12,9 @@ $ruleset->addStandard(new TwigCsFixer());
 
 $finder = new Finder();
 $finder->in('templates/');
+// Copy of a theme bundle file with one changed line (Altcha form theme). It keeps the style of the original,
+// so it is not linted here. After a theme update compare it with vendor/ instead.
+$finder->exclude('bundles/ItechWorldSuluTailwindThemeBundle/forms');
 
 $config = new Config();
 $config->allowNonFixableRules();

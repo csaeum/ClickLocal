@@ -56,6 +56,7 @@
         "symfony/runtime": "^7.4",
         "symfony/security-bundle": "^7.4",
         "symfony/twig-bundle": "^7.4",
+        "wsc/sulu-form-altcha-bundle": "^2026.12",
         "wsc/sulu-orestbida-cookie-consent-bundle": "^2026.11",
         "wsc/sulu-schaufenster-bundle": "^2026.11",
         "wsc/sulu-walkeros-bundle": "^2026.11",
@@ -213,6 +214,10 @@
         }
     },
     "repositories": [{
+        "name": "wsc-form-altcha",
+        "type": "vcs",
+        "url": "https://github.com/csaeum/wsc_sulubundle_altcha-captcha.git"
+    },{
         "name": "wsc-schaufenster",
         "type": "vcs",
         "url": "https://github.com/csaeum/wsc_sulubundle_schaufenster.git",
