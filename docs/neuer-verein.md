@@ -33,7 +33,7 @@ Was ein Verein ändern können soll, gehört in den Admin oder in die `.env.loca
    ```
 
 3. Die Werte der Tabelle in `docs/installation.md` (Abschnitt 0) auf den Verein umstellen: `composer.json`, DDEV-Name, Dev-Domain, Webspace-XML mit Domain, Theme-Name, `robots.txt`, Kopfzeilen von CI und Dependabot, `Projekt.md`, `STATUS.md`, `README.md`.
-4. Hosting nach `docs/deployment.md` einrichten (KAS, SSH, `.env.local`, Cronjob).
+4. Hosting nach `docs/deployment.md` einrichten (KAS, SSH, `.env.local` mit `TRUSTED_HOSTS`, `ALTCHA_HMAC_KEY`, Cronjob).
 5. Erstinstallation und Theme-Einstellungen, danach Mitglieder per CSV importieren.
 
 ## Updates

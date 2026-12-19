@@ -89,9 +89,11 @@ OAUTH_PASSPHRASE=$(php84 -r 'echo bin2hex(random_bytes(32));')
 OAUTH_ENCRYPTION_KEY=$(php84 -r 'echo bin2hex(random_bytes(32));')
 CRON_TOKEN=$(php84 -r 'echo bin2hex(random_bytes(32));')
 ALTCHA_HMAC_KEY=$(php84 -r 'echo bin2hex(random_bytes(32));')
+TRUSTED_HOSTS='^(<test-domain>|www\.<domain>|<domain>)$'
 EOF
 ```
 
+- `TRUSTED_HOSTS` ist ein Regex der erlaubten Hostnamen (Test-Domain, später Live-Domain mit und ohne `www.`). Ohne den Wert sperrt Sulu „Passwort vergessen“ (501), mit einem falschen Wert antwortet jede Seite mit 400. Bei einem Domain-Wechsel (Go-live) anpassen, die Prüfung: `https://<domain>/admin/` lädt und die Anfrage mit fremdem Host-Header wird abgelehnt.
 - `serverVersion` vorher auf dem Server prüfen (`SELECT VERSION()`) und
   vollständig eintragen.
 - `SULU_ADMIN_EMAIL` muss das Sende-Postfach sein. Es ist der Absender aller

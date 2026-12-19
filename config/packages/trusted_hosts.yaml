@@ -1,0 +1,6 @@
+# Allowed host names (regex) from the environment: TRUSTED_HOSTS.
+# Sulu refuses the route "Passwort vergessen" (sulu_security.reset_password.email) with 501 without this setting,
+# because a forged Host header could change the link in the reset mail. A wrong value answers every request with 400.
+framework:
+    trusted_hosts:
+        - '%env(TRUSTED_HOSTS)%'
