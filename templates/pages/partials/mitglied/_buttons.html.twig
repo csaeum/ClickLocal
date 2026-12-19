@@ -14,11 +14,13 @@
         {{ include('pages/partials/mitglied/_kontakt_button.html.twig', {style: 'primary'}) }}
     {% endif %}
     {% if 'call' in wanted and phone_href is not empty %}
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- false positive: phone_href holds only digits and a plus after tel:, route_url is built from the fixed https://www.openstreetmap.org/ address with url-encoded values #}
         <a class="iw-button iw-button--primary inline-flex! items-center gap-2 whitespace-nowrap px-5 py-2.5 font-semibold" href="{{ phone_href }}">
             {{ include('pages/partials/mitglied/_icon.html.twig', {name: 'phone', size: 'h-4 w-4'}, with_context: false) }} Anrufen
         </a>
     {% endif %}
     {% if 'route' in wanted and route_url is not empty %}
+        {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- false positive: phone_href holds only digits and a plus after tel:, route_url is built from the fixed https://www.openstreetmap.org/ address with url-encoded values #}
         <a class="iw-button iw-button--secondary inline-flex! items-center gap-2 whitespace-nowrap px-5 py-2.5 font-semibold" href="{{ route_url }}" rel="noopener noreferrer" target="_blank">
             {{ include('pages/partials/mitglied/_icon.html.twig', {name: 'pin', size: 'h-4 w-4'}, with_context: false) }} Route
         </a>

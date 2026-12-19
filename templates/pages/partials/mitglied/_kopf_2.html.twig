@@ -30,6 +30,7 @@
                     {% if content.street|default('') is not empty %}{{ content.street }}<br>{% endif %}
                     {{ content.postal_code|default('') }} {{ content.city|default('') }}
                 </address>
+                {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- false positive: route_url is built from the fixed https://www.openstreetmap.org/ address with url-encoded values #}
                 {% if route_url is not empty %}<a class="mt-2 inline-block text-sm font-semibold underline" style="color: var(--color-primary);" href="{{ route_url }}" rel="noopener noreferrer" target="_blank">Route planen &rarr;</a>{% endif %}
             </section>
         {% endif %}

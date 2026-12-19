@@ -26,6 +26,7 @@
             <p class="mt-1 text-sm">{{ include('pages/partials/mitglied/_status.html.twig', {variant: 'today', tone: 'light'}) }}</p>
         {% endif %}
         {% if link_url|default('') is not empty %}
+            {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- false positive: link_url is the OpenStreetMap route link or a website that passed the http(s) check in the member template #}
             <a class="mt-1 inline-block text-sm font-semibold underline" style="color: var(--color-primary);" href="{{ link_url }}" rel="noopener noreferrer" target="_blank">{{ link_label }} &rarr;</a>
         {% endif %}
     </div>
