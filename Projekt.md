@@ -47,7 +47,7 @@ Ein wiederverwendbares Sulu-Projekt, mit dem eine Gemeinschaft (Verein, Werbegem
   - **X** = Anzahl Slides, die ein Mitglied insgesamt hochladen darf (Standard 100).
   - **Y** = Anzahl Slides, die ein Mitglied pro Monitor gleichzeitig veröffentlichen darf (Standard 5).
   - Beide überschreibbar pro Mitglied, Y zusätzlich pro Monitor.
-- Monitore rufen eine feste URL auf, z. B. `https://monitor1.domain.de` (Machbarkeit auf dem Webspace klären, siehe Offene Punkte).
+- Monitore rufen eine feste URL auf dem Pfad der Hauptdomain auf, z. B. `https://domain.de/monitor/<kennung>` (keine eigenen Subdomains, entschieden am 2026-12-19).
 - Alle **5 Sekunden** wechselt der Slide (Intervall pro Monitor konfigurierbar).
 - Es können **beliebig viele Monitore** angelegt werden (Admin). Ein Monitor hat Name, Kennung, Intervall, **Ausrichtung** (Quer-/Hochformat) und **Auflösung**. Daraus ergeben sich Bildvorgaben und Zuschnitt.
 - **Admin-Slides:** Die Gemeinschaft kann eigene Slides schalten (z. B. Weihnachtsmarkt, Sponsoren), die keinem Mitglied gehören. Für sie gelten **weder X noch Y**, sie brauchen keine Freigabe und werden nur von Admins bearbeitet.
@@ -91,7 +91,7 @@ Ein wiederverwendbares Sulu-Projekt, mit dem eine Gemeinschaft (Verein, Werbegem
 | Formulare | `sulu/form-bundle` ^3.0.1, pro Mitglied ein Formular mit eigenem Empfänger |
 | Automation | `sulu/automation-bundle` ^3.0.1, Cron über das KAS des Hosters |
 | Slides/Monitore/Mitglieder | Eigenes Bundle `WSC_SuluBundle_Schaufenster` (Repo unter `Sulu-Bundles/`, Namespace `WSC\SuluSchaufenster`) mit Entities, Admin-Ansicht, Freigabe-Workflow, Benachrichtigungen und Slideshow-Controller samt kleinem JS-Slider. Das Projekt bindet es per Composer ein und hält nur Konfiguration, Templates und Theme. |
-| Monitor-Adressen | `monitorX.domain.de` zeigt auf denselben Webspace. Eine Symfony-Route mit Host-Bedingung im Bundle erkennt den Monitor an der Subdomain und läuft vor dem Sulu-Website-Routing. Die Subdomains selbst legt man im KAS an (Wildcard, falls möglich). |
+| Monitor-Adressen | `https://domain.de/monitor/<kennung>`: Die Kennung des Monitors steht im Pfad, eine Route im Bundle liefert die Slideshow. Keine Subdomains, deshalb keine KAS-Einträge und nur ein TLS-Zertifikat (Entscheidung 2026-12-19). |
 | Admin-Benachrichtigung | E-Mail an **alle Benutzer mit Admin-Rolle** (keine feste Adresse), zusätzlich Hinweis im Sulu-Admin. Optional eine zusätzliche Sammeladresse in den Einstellungen. |
 | Hosting | **Webspace per SSH** (Shared Hosting; Küps: All-Inkl), Deployment mit `rsync` und SSH-Befehlen. Kein Docker, kein Node, kein dauerhafter Prozess auf dem Server. Docker/Traefik aus der Vorlage bleibt optional. |
 | Entwicklung | DDEV lokal, Quellcode in `Forgejo/Komplett-Projekte/`, DDEV-Kopie unter `ddev/` nur zum Testen |
@@ -109,7 +109,7 @@ Neue Blöcke werden zuerst gegen die vorhandenen des Theme-Bundles und der Extra
 ## 5. Datenmodell (grob)
 
 - `Mitglied` (Name, Kontakt-E-Mail, Branche, verknüpfte Seite, verknüpfter Sulu-User, Status aktiv/pausiert, `maxSlides` (X, optional), `maxSlidesProMonitor` (Y, optional), `pruefungErforderlich`)
-- `Monitor` (Name, Kennung/Subdomain, Intervall, Ausrichtung, Auflösung, `maxSlidesProMitglied` (Y, optional), aktiv, zuletzt gesehen)
+- `Monitor` (Name, Kennung (im Pfad), Intervall, Ausrichtung, Auflösung, `maxSlidesProMitglied` (Y, optional), aktiv, zuletzt gesehen)
 - `Slide` (Mitglied, **leer bei Admin-Slides**, Bild, Titel, Status, Ablehnungsgrund, geprüft von/am, Rechte-Bestätigung, aktiv, gültig von/bis)
 - `SlideMonitor` (Slide, Monitor, Reihenfolge): Zuordnung, auf welchem Monitor die Slide läuft
 - Protokoll der Freigaben und Sperren (Objekt, Aktion, Benutzer, Zeitpunkt)
@@ -130,10 +130,9 @@ Neue Blöcke werden zuerst gegen die vorhandenen des Theme-Bundles und der Extra
 
 - [ ] Automation der Slides im Detail (Wiederholung, Zeitzone Europe/Berlin, Hinweis bei Ablauf)
 - [ ] Wie werden Mitglieder angelegt (Admin manuell oder Selbstregistrierung)? Aktuell: Admin manuell plus CSV-Import
-- [ ] Subdomains der Monitore bei All-Inkl: Wildcard-Subdomain im KAS möglich oder je Monitor eine Subdomain anlegen? Vor dem Bau prüfen.
 - [ ] Domain der ersten Installation (Küps)
 
-Entschieden: Freigabe-Workflow, Kontingente (X = 100, Y = 5), Löschkaskade, Deaktivieren, Benachrichtigung per E-Mail und im Admin an alle Admins, eigene Installation je Verein, Hosting per SSH auf Webspace (Küps: All-Inkl), Subdomains der Monitore auf demselben Webspace, Admin-Slides ohne X/Y-Grenzen, Entities und Slideshow in eigenem Bundle `WSC_SuluBundle_Schaufenster`.
+Entschieden: Freigabe-Workflow, Kontingente (X = 100, Y = 5), Löschkaskade, Deaktivieren, Benachrichtigung per E-Mail und im Admin an alle Admins, eigene Installation je Verein, Hosting per SSH auf Webspace (Küps: All-Inkl), Monitore über den Pfad `/monitor/<kennung>` der Hauptdomain (keine Subdomains), Admin-Slides ohne X/Y-Grenzen, Entities und Slideshow in eigenem Bundle `WSC_SuluBundle_Schaufenster`.
 
 ## 8. Meilensteine
 
