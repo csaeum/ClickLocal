@@ -130,6 +130,7 @@ Das Kontaktformular des Mitglieds liegt in einem `<dialog>` (`partials/mitglied/
 - Das Formular wird normal abgeschickt und die Seite lädt neu. Das Modal öffnet sich deshalb von selbst nach dem Senden (`?send=`), bei Fehlern im Formular und bei der Adresse `#nachricht`.
 - Die E-Mail-Adresse des Mitglieds wird nirgends angezeigt. Die Nachricht geht wie bisher nur an das Mitglied.
 - Mitglieder, die vor `v2026-11-2` angelegt wurden, haben kein Formular und deshalb keinen Knopf.
+- **Captcha (Altcha, #13):** Das Formular jedes Mitglieds hat zusätzlich ein Altcha-Feld (selbst gehostet, ohne Cookies und ohne externe Anfragen, Bundle `wsc/sulu-form-altcha-bundle`), zusätzlich zum Honeypot und zur Zeitprüfung. Der Schlüssel `ALTCHA_HMAC_KEY` steht je Umgebung in `.env.local` (Server) bzw. `.env.dev` (DDEV). Das Widget kommt über `templates/form/altcha_blocks.html.twig`, eingebunden im Override `templates/bundles/ItechWorldSuluTailwindThemeBundle/forms/_sulu_form.html.twig` (Kopie der Theme-Datei mit einer Zeile mehr, nach Theme-Updates vergleichen). Neue Mitglieder-Formulare bekommen das Feld automatisch (Parameter `wsc_sulu_schaufenster.form_captcha`), bestehende ergänzt der Befehl `bin/websiteconsole schaufenster:formulare:captcha-ergaenzen --apply` (ohne `--apply` nur eine Zählung).
 
 ## Mitglieder-Übersicht
 
