@@ -64,6 +64,7 @@ Auf einer frischen Live-Datenbank laufen alle Bundle-Migrationen (`Version202611
 
 ## 5. Abnahme
 
+- [ ] Testmitglied anlegen: Die Organisation vorher als Admin unter **Kontakte → Organisationen** anlegen (nicht über „Meine Organisation“, das ist nur für Mitglieder und meldet Admins „Keine Berechtigung“, #89), dann **Mitglieder → Neu**
 - [ ] Testmitglied: Seite bearbeiten, Slide hochladen, Vorschau, Prüfpflicht, Pausieren, Löschen
 - [ ] Monitor am echten Gerät (Raspberry Pi) laufen lassen: Wechsel, Neuladen nach 30 Minuten, Fortsetzen bei langen Playlists (#75), Ausfall-Mail
 - [ ] Impressum und Datenschutz vorhanden, Cookie-Einwilligung nur wo nötig
