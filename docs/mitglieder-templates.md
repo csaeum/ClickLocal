@@ -130,3 +130,7 @@ Das Kontaktformular des Mitglieds liegt in einem `<dialog>` (`partials/mitglied/
 - Das Formular wird normal abgeschickt und die Seite lädt neu. Das Modal öffnet sich deshalb von selbst nach dem Senden (`?send=`), bei Fehlern im Formular und bei der Adresse `#nachricht`.
 - Die E-Mail-Adresse des Mitglieds wird nirgends angezeigt. Die Nachricht geht wie bisher nur an das Mitglied.
 - Mitglieder, die vor `v2026-11-2` angelegt wurden, haben kein Formular und deshalb keinen Knopf.
+
+## Mitglieder-Übersicht
+
+Die Kacheln auf der Übersichtsseite zeigen das Logo des Mitglieds neben dem Namen (nicht das Titelbild). Ohne Logo steht der Anfangsbuchstabe des Namens in einem getönten Quadrat.
