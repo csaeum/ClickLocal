@@ -48,7 +48,8 @@ Auf einer frischen Live-Datenbank laufen alle Bundle-Migrationen (`Version202611
 - [ ] Admin-Rolle: "Schaufenster → Mitglieder", "Admin-Slides", "Slides prüfen", "Seiten prüfen", "Protokoll"
 - [ ] Bestehende Mitglieder-Rollen: "Meine Slides" und "Meine Anfragen" ergänzen (neue Rechte kommen nicht von selbst)
 - [ ] Einladung eines Test-Mitglieds: Mail kommt an, Passwort setzen und Anmeldung klappen
-- [ ] Anmeldung mit 2FA und Passwort-Reset im Admin einmal durchspielen (Sulu 3.0.13)
+- [ ] `TRUSTED_HOSTS` in `.env.local` auf die Live-Domain (mit und ohne `www.`) setzen, sonst sperrt Sulu „Passwort vergessen“ (501) oder jede Seite antwortet mit 400
+- [ ] Anmeldung mit 2FA und Passwort-Reset im Admin einmal durchspielen (Sulu 3.0.13), die Reset-Mail kommt mit englischem Text (Betreff „Reset your Sulu password“)
 
 ## 4. Server
 
