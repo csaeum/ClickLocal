@@ -35,7 +35,7 @@ Auf einer frischen Live-Datenbank laufen alle Bundle-Migrationen (`Version202611
 
 | Migration | Wirkung |
 |---|---|
-| `Version20261130180000` | legt `wsc_schaufenster_protokoll` an (Protokoll der Freigaben und Sperren) |
+| `Version20261130180000` | legt `wsc_clicklocal_protokoll` an (Protokoll der Freigaben und Sperren) |
 | `Version20261204100000` | Spalte `expired_notified_at` an den Slides, abgelaufene Slides bekommen `NOW()` |
 | `Version20261215120000` | Spalte `outage_notified_at` an den Monitoren, bereits offline Monitore bekommen `NOW()` |
 
