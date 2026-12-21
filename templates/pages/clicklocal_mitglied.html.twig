@@ -1,5 +1,5 @@
 {#
- # This file is part of SuluProjekt_Schaufenster.
+ # This file is part of SuluProjekt_ClickLocal.
  #
  # (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  #
@@ -7,7 +7,7 @@
  # that is bundled with this source code in the file LICENSE.
  #}
 {# Member page: master data, address/contact and opening hours from fixed fields, plus the member's blocks.
-   Template A (this file) puts the blocks below the data. Template B (schaufenster_mitglied_b) extends this
+   Template A (this file) puts the blocks below the data. Template B (clicklocal_mitglied_b) extends this
    file and overrides blocks_position, so the blocks come right under the title.
    The head of the page (cover, logo, title, contact data, opening hours) comes from one of five designs in
    pages/partials/mitglied/_kopf_<1-5>.html.twig, picked by the number `design` below (chosen by the member in the field `design`, default 3). #}
@@ -87,7 +87,7 @@
         {% if kicker is empty %}{% set kicker = category.name|default('') %}{% endif %}
     {% endfor %}
     {# The contact form of this member (id for the form bundle), null if it has none: then no button and no modal #}
-    {% set contact_form_id = wsc_schaufenster_contact_form_id(resource.uuid|default(null)) %}
+    {% set contact_form_id = wsc_clicklocal_contact_form_id(resource.uuid|default(null)) %}
     {# Gradient from the primary to the secondary colour of the theme (CSS variables of the Tailwind bundle) #}
     {% set gradient = 'background-image: linear-gradient(100deg, var(--color-primary) 35%, var(--color-secondary));' %}
     {# single_media_selection arrives as an already resolved media (url set) or as an id, like in the theme's own templates #}

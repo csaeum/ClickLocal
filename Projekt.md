@@ -1,9 +1,9 @@
-# Schaufenster
+# ClickLocal
 
 > Sulu-CMS-Projekt für Vereine, Werbegemeinschaften und Institutionen: Mitglieder-Seiten, Kontaktformulare und Monitor-Slideshow für Werbung.
 
 Erster Einsatz: Werbegemeinschaft Küps (https://einkaufen-kueps.de/)
-Repo: `Komplett-Projekte/SuluProjekt_Schaufenster`
+Repo: `Komplett-Projekte/SuluProjekt_ClickLocal`
 Basis: `Komplett-Projekte/SuluProjekt_Vorlage` (siehe Abschnitt 4)
 
 ---
@@ -90,7 +90,7 @@ Ein wiederverwendbares Sulu-Projekt, mit dem eine Gemeinschaft (Verein, Werbegem
 | Tracking | `wsc/sulu-walkeros-bundle` (standardmäßig aus, pro Webspace im Admin schaltbar) |
 | Formulare | `sulu/form-bundle` ^3.0.1, pro Mitglied ein Formular mit eigenem Empfänger |
 | Automation | `sulu/automation-bundle` ^3.0.1, Cron über das KAS des Hosters |
-| Slides/Monitore/Mitglieder | Eigenes Bundle `WSC_SuluBundle_Schaufenster` (Repo unter `Sulu-Bundles/`, Namespace `WSC\SuluSchaufenster`) mit Entities, Admin-Ansicht, Freigabe-Workflow, Benachrichtigungen und Slideshow-Controller samt kleinem JS-Slider. Das Projekt bindet es per Composer ein und hält nur Konfiguration, Templates und Theme. |
+| Slides/Monitore/Mitglieder | Eigenes Bundle `WSC_SuluBundle_ClickLocal` (Repo unter `Sulu-Bundles/`, Namespace `WSC\SuluClickLocal`) mit Entities, Admin-Ansicht, Freigabe-Workflow, Benachrichtigungen und Slideshow-Controller samt kleinem JS-Slider. Das Projekt bindet es per Composer ein und hält nur Konfiguration, Templates und Theme. |
 | Monitor-Adressen | `https://domain.de/monitor/<kennung>`: Die Kennung des Monitors steht im Pfad, eine Route im Bundle liefert die Slideshow. Keine Subdomains, deshalb keine KAS-Einträge und nur ein TLS-Zertifikat (Entscheidung 2026-12-19). |
 | Admin-Benachrichtigung | E-Mail an **alle Benutzer mit Admin-Rolle** (keine feste Adresse), zusätzlich Hinweis im Sulu-Admin. Optional eine zusätzliche Sammeladresse in den Einstellungen. |
 | Hosting | **Webspace per SSH** (Shared Hosting; Küps: All-Inkl), Deployment mit `rsync` und SSH-Befehlen. Kein Docker, kein Node, kein dauerhafter Prozess auf dem Server. Docker/Traefik aus der Vorlage bleibt optional. |
@@ -100,7 +100,7 @@ Ein wiederverwendbares Sulu-Projekt, mit dem eine Gemeinschaft (Verein, Werbegem
 | Vendor-Prefix | WSC |
 
 ### Regeln für neue Blöcke
-Neue Blöcke werden zuerst gegen die vorhandenen des Theme-Bundles und der Extrablocks geprüft. Ist ein Block allgemein brauchbar, kommt er nach `wsc_sulubundle_tailwindthemeextrablocks`. Nur wirklich Schaufenster-spezifische Blöcke (z. B. Mitglieder-Kacheln) bleiben in diesem Repo bzw. im Schaufenster-Bundle.
+Neue Blöcke werden zuerst gegen die vorhandenen des Theme-Bundles und der Extrablocks geprüft. Ist ein Block allgemein brauchbar, kommt er nach `wsc_sulubundle_tailwindthemeextrablocks`. Nur wirklich ClickLocal-spezifische Blöcke (z. B. Mitglieder-Kacheln) bleiben in diesem Repo bzw. im ClickLocal-Bundle.
 
 ### Bekannte Eigenheiten
 - **Locale-Bug im Theme-Bundle** (hartcodiertes `en` führt bei rein deutschen Webspaces zu 403): Geprüft am 2026-11-24. Auf `feat/3.0.0` (Commit `6b4078d`, von der Vorlage genutzt) **behoben**, auf `main` und im Stable-Release `v2.4.1` **noch vorhanden**. Beim Umstieg auf das getaggte `^3.0` neu prüfen.
@@ -132,7 +132,7 @@ Neue Blöcke werden zuerst gegen die vorhandenen des Theme-Bundles und der Extra
 - [ ] Wie werden Mitglieder angelegt (Admin manuell oder Selbstregistrierung)? Aktuell: Admin manuell plus CSV-Import
 - [ ] Domain der ersten Installation (Küps)
 
-Entschieden: Freigabe-Workflow, Kontingente (X = 100, Y = 5), Löschkaskade, Deaktivieren, Benachrichtigung per E-Mail und im Admin an alle Admins, eigene Installation je Verein, Hosting per SSH auf Webspace (Küps: All-Inkl), Monitore über den Pfad `/monitor/<kennung>` der Hauptdomain (keine Subdomains), Admin-Slides ohne X/Y-Grenzen, Entities und Slideshow in eigenem Bundle `WSC_SuluBundle_Schaufenster`.
+Entschieden: Freigabe-Workflow, Kontingente (X = 100, Y = 5), Löschkaskade, Deaktivieren, Benachrichtigung per E-Mail und im Admin an alle Admins, eigene Installation je Verein, Hosting per SSH auf Webspace (Küps: All-Inkl), Monitore über den Pfad `/monitor/<kennung>` der Hauptdomain (keine Subdomains), Admin-Slides ohne X/Y-Grenzen, Entities und Slideshow in eigenem Bundle `WSC_SuluBundle_ClickLocal`.
 
 ## 8. Meilensteine
 
@@ -156,9 +156,9 @@ Webspace, Theme, Domains, `Projekt.md`, `STATUS.md` und eigene Dateien, alles Ge
 
 | Domain | Webspace-Key | Theme | Locale | Dev-URL (DDEV) |
 |---|---|---|---|---|
-| example.com (Platzhalter bis die Domain feststeht) | `website` | `wsc/schaufenster` | `de` | https://sulu-schaufenster.ddev.site |
+| example.com (Platzhalter bis die Domain feststeht) | `website` | `wsc/clicklocal` | `de` | https://sulu-clicklocal.ddev.site |
 
 - Ein Webspace, `config/webspaces/website.xml`. Der Key `website` bleibt bewusst von der Vorlage übernommen, damit deren Doku und Merges passen.
-- DDEV-Projektname: `sulu-schaufenster`, Datenbank MariaDB 10.6 (wie All-Inkl).
+- DDEV-Projektname: `sulu-clicklocal`, Datenbank MariaDB 10.6 (wie All-Inkl).
 - Hosting-Ziel: Shared Hosting (All-Inkl), Ablauf in `docs/deployment.md`. Docker aus der Vorlage bleibt ungenutzt.
-- Das eigene Bundle `wsc/sulu-schaufenster-bundle` (Repo `Sulu-Bundles/wsc_sulubundle_schaufenster`) wird per Composer eingebunden, sobald es Inhalt hat. Es ist dann ein projektspezifisches Paket (siehe Konflikt-Hinweis in `docs/vorlage-updates.md`).
+- Das eigene Bundle `wsc/sulu-clicklocal-bundle` (Repo `Sulu-Bundles/wsc_sulubundle_clicklocal`) wird per Composer eingebunden, sobald es Inhalt hat. Es ist dann ein projektspezifisches Paket (siehe Konflikt-Hinweis in `docs/vorlage-updates.md`).

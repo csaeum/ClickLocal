@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "336bf4fd1d55acf5902894881cd4f76d",
+    "content-hash": "72eb66c50ff4898c7690ed8155856ae9",
     "packages": [
         {
             "name": "altcha-org/altcha",
@@ -13936,16 +13936,16 @@
         },
         {
             "name": "twig/twig",
-            "version": "v3.31.1",
+            "version": "v3.32.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/Twig.git",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132"
+                "reference": "8e37d923b298a6a82023b741ec49db46bf443689"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/Twig/zipball/6f6ec372231b53d1d564567a78beb8844cafa132",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132",
+                "url": "https://api.github.com/repos/twigphp/Twig/zipball/8e37d923b298a6a82023b741ec49db46bf443689",
+                "reference": "8e37d923b298a6a82023b741ec49db46bf443689",
                 "shasum": ""
             },
             "require": {
@@ -14000,7 +14000,7 @@
             ],
             "support": {
                 "issues": "https://github.com/twigphp/Twig/issues",
-                "source": "https://github.com/twigphp/Twig/tree/v3.31.1"
+                "source": "https://github.com/twigphp/Twig/tree/v3.32.1"
             },
             "funding": [
                 {
@@ -14012,8 +14012,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T12:48:40+00:00",
-            "published-time": "2026-11-24T12:48:53+00:00"
+            "time": "2026-12-21T07:59:46+00:00",
+            "published-time": "2026-12-21T08:00:16+00:00"
         },
         {
             "name": "wamania/php-stemmer",
@@ -14234,6 +14234,76 @@
             "published-time": "2022-01-30T20:14:18+00:00"
         },
         {
+            "name": "wsc/sulu-clicklocal-bundle",
+            "version": "v2026-12-11",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/csaeum/wsc_sulubundle_clicklocal.git",
+                "reference": "420e12332eb71d5015062430e58f02bfbd81b946"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/csaeum/wsc_sulubundle_clicklocal/zipball/420e12332eb71d5015062430e58f02bfbd81b946",
+                "reference": "420e12332eb71d5015062430e58f02bfbd81b946",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.4",
+                "sulu/form-bundle": "^3.0.1",
+                "sulu/sulu": "^3.0"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.75",
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpunit/phpunit": "^12.0"
+            },
+            "type": "symfony-bundle",
+            "autoload": {
+                "psr-4": {
+                    "WSC\\SuluClickLocal\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "WSC\\SuluClickLocal\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "cs-check": [
+                    "php-cs-fixer fix --dry-run --diff --config=.php-cs-fixer.dist.php"
+                ],
+                "cs-fix": [
+                    "php-cs-fixer fix --config=.php-cs-fixer.dist.php"
+                ],
+                "phpstan": [
+                    "phpstan analyse --configuration=phpstan.neon --memory-limit=1G"
+                ],
+                "test": [
+                    "phpunit"
+                ]
+            },
+            "license": [
+                "AGPL-3.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Christian Säum",
+                    "email": "Christian.Saeum@Web-SEO-Consulting.eu",
+                    "homepage": "https://web-seo-consulting.eu"
+                }
+            ],
+            "description": "Members, monitors and slideshow with approval workflow for Sulu 3 websites of clubs, trade associations and institutions",
+            "keywords": [
+                "digital-signage",
+                "members",
+                "slideshow",
+                "sulu",
+                "sulu-bundle"
+            ],
+            "time": "2026-12-20T18:28:52+00:00"
+        },
+        {
             "name": "wsc/sulu-form-altcha-bundle",
             "version": "v2026-12-2",
             "source": {
@@ -14391,76 +14461,6 @@
                 "sulu-bundle"
             ],
             "time": "2026-11-13T21:28:52+00:00"
-        },
-        {
-            "name": "wsc/sulu-schaufenster-bundle",
-            "version": "v2026-12-10",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/csaeum/wsc_sulubundle_schaufenster.git",
-                "reference": "9dc41c641c26deac200cd54db9918426fe2fb28b"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/csaeum/wsc_sulubundle_schaufenster/zipball/9dc41c641c26deac200cd54db9918426fe2fb28b",
-                "reference": "9dc41c641c26deac200cd54db9918426fe2fb28b",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=8.4",
-                "sulu/form-bundle": "^3.0.1",
-                "sulu/sulu": "^3.0"
-            },
-            "require-dev": {
-                "friendsofphp/php-cs-fixer": "^3.75",
-                "phpstan/phpstan": "^2.1",
-                "phpstan/phpstan-phpunit": "^2.0",
-                "phpunit/phpunit": "^12.0"
-            },
-            "type": "symfony-bundle",
-            "autoload": {
-                "psr-4": {
-                    "WSC\\SuluSchaufenster\\": "src/"
-                }
-            },
-            "autoload-dev": {
-                "psr-4": {
-                    "WSC\\SuluSchaufenster\\Tests\\": "tests/"
-                }
-            },
-            "scripts": {
-                "cs-check": [
-                    "php-cs-fixer fix --dry-run --diff --config=.php-cs-fixer.dist.php"
-                ],
-                "cs-fix": [
-                    "php-cs-fixer fix --config=.php-cs-fixer.dist.php"
-                ],
-                "phpstan": [
-                    "phpstan analyse --configuration=phpstan.neon --memory-limit=1G"
-                ],
-                "test": [
-                    "phpunit"
-                ]
-            },
-            "license": [
-                "AGPL-3.0-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "Christian Säum",
-                    "email": "Christian.Saeum@Web-SEO-Consulting.eu",
-                    "homepage": "https://web-seo-consulting.eu"
-                }
-            ],
-            "description": "Members, monitors and slideshow with approval workflow for Sulu 3 websites of clubs, trade associations and institutions",
-            "keywords": [
-                "digital-signage",
-                "members",
-                "slideshow",
-                "sulu",
-                "sulu-bundle"
-            ],
-            "time": "2026-12-19T19:28:07+00:00"
         },
         {
             "name": "wsc/sulu-walkeros-bundle",

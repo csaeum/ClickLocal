@@ -1,6 +1,6 @@
 <?xml version="1.0" ?>
 <!--
-    This file is part of SuluProjekt_Schaufenster.
+    This file is part of SuluProjekt_ClickLocal.
 
     (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
 
@@ -17,8 +17,8 @@
           xmlns:xi="http://www.w3.org/2001/XInclude"
           xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
 
-    <key>schaufenster_mitglied_a</key>
-    <view>pages/schaufenster_mitglied</view>
+    <key>clicklocal_mitglied_a</key>
+    <view>pages/clicklocal_mitglied</view>
     <controller>Sulu\Content\UserInterface\Controller\Website\ContentController::indexAction</controller>
     <cacheLifetime>604800</cacheLifetime>
 
@@ -28,10 +28,10 @@
     </meta>
 
     <properties>
-        <xi:include href="../fragments/schaufenster-mitglied-kopf.xml"
+        <xi:include href="../fragments/clicklocal-mitglied-kopf.xml"
                     xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:property)"/>
 
-        <xi:include href="../fragments/schaufenster-mitglied-felder.xml"
+        <xi:include href="../fragments/clicklocal-mitglied-felder.xml"
                     xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:section)"/>
 
         <!-- Deliberately short list: the member picks from a few blocks that always fit the layout.

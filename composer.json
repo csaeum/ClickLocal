@@ -1,6 +1,6 @@
 {
-    "name": "wsc/sulu-schaufenster",
-    "description": "WSC Schaufenster: Sulu 3 Projekt für Vereine und Werbegemeinschaften mit Mitglieder-Seiten und Monitor-Slideshow",
+    "name": "wsc/sulu-clicklocal",
+    "description": "WSC ClickLocal: Sulu 3 Projekt für Vereine und Werbegemeinschaften mit Mitglieder-Seiten und Monitor-Slideshow",
     "license": "AGPL-3.0-or-later",
     "type": "project",
     "homepage": "https://sulu.io/",
@@ -58,7 +58,7 @@
         "symfony/twig-bundle": "^7.4",
         "wsc/sulu-form-altcha-bundle": "^2026.12",
         "wsc/sulu-orestbida-cookie-consent-bundle": "^2026.11",
-        "wsc/sulu-schaufenster-bundle": "^2026.11",
+        "wsc/sulu-clicklocal-bundle": "^2026.11",
         "wsc/sulu-walkeros-bundle": "^2026.11",
         "wsc/sulubundle-tailwindthemeextrablocks": "^2026.11"
     },
@@ -218,9 +218,9 @@
         "type": "vcs",
         "url": "https://github.com/csaeum/wsc_sulubundle_altcha-captcha.git"
     },{
-        "name": "wsc-schaufenster",
+        "name": "wsc-clicklocal",
         "type": "vcs",
-        "url": "https://github.com/csaeum/wsc_sulubundle_schaufenster.git",
+        "url": "https://github.com/csaeum/wsc_sulubundle_clicklocal.git",
         "no-api": true
     },{
         "name": "wsc-walkeros",

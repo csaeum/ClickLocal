@@ -5,7 +5,7 @@
 So wird er eingebunden: Im Sulu-Admin eine normale Seite anlegen (z. B. „Nutzungsbedingungen Slides“, Adresse `/nutzungsbedingungen-slides`), den geprüften Text einfügen und veröffentlichen. Dann in `.env.local` die **vollständige** Adresse eintragen:
 
 ```
-WSC_SCHAUFENSTER_TERMS_URL="https://<domain>/nutzungsbedingungen-slides"
+WSC_CLICKLOCAL_TERMS_URL="https://<domain>/nutzungsbedingungen-slides"
 ```
 
 Das Slide-Formular der Mitglieder zeigt die Adresse über den Bestätigungen. Es kann nur Text zeigen, keinen anklickbaren Link: Das Mitglied kopiert die Adresse in den Browser.
