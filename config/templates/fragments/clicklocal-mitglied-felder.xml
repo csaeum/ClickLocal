@@ -1,6 +1,6 @@
 <?xml version="1.0" ?>
 <!--
-    This file is part of SuluProjekt_Schaufenster.
+    This file is part of SuluProjekt_ClickLocal.
 
     (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
 
@@ -10,7 +10,7 @@
     Fragment: the fixed member fields (master data, address and contact, opening hours),
     shared by the member templates A and B. Include it after the page header:
 
-        <xi:include href="../fragments/schaufenster-mitglied-felder.xml"
+        <xi:include href="../fragments/clicklocal-mitglied-felder.xml"
                     xpointer="xmlns(sulu=http://schemas.sulu.io/template/template) xpointer(/sulu:properties/sulu:section)"/>
 -->
 <properties xmlns="http://schemas.sulu.io/template/template">

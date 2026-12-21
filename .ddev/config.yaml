@@ -1,4 +1,4 @@
-name: sulu-schaufenster
+name: sulu-clicklocal
 type: symfony
 docroot: public
 php_version: "8.4"

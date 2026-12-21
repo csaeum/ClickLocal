@@ -1,5 +1,5 @@
 /*
- * This file is part of SuluProjekt_Schaufenster.
+ * This file is part of SuluProjekt_ClickLocal.
  *
  * (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
  *

@@ -2,7 +2,7 @@
 
 Jeder Verein bekommt eine **eigene Installation**: eigene Datenbank, eigener Webspace, eigene Domain. Der Code ist überall derselbe, die Unterschiede liegen in der Konfiguration.
 
-> **Stand 2026-11-25:** Entwurf. Der Weg „eigenes Repo je Verein“ ist ein Vorschlag und noch nicht entschieden (siehe „Offen“). Das Bundle `wsc/sulu-schaufenster-bundle` hat noch keine Funktionen, die Punkte zu Kontingenten und globalen Einstellungen kommen mit Milestone 3 und 5.
+> **Stand 2026-11-25:** Entwurf. Der Weg „eigenes Repo je Verein“ ist ein Vorschlag und noch nicht entschieden (siehe „Offen“). Das Bundle `wsc/sulu-clicklocal-bundle` hat noch keine Funktionen, die Punkte zu Kontingenten und globalen Einstellungen kommen mit Milestone 3 und 5.
 
 ## Was ist Konfiguration, was ist Code?
 
@@ -24,11 +24,11 @@ Was ein Verein ändern können soll, gehört in den Admin oder in die `.env.loca
 2. Wie bei der Vorlage (`docs/installation.md`, Abschnitt 0), aber mit diesem Projekt als Quelle:
 
    ```bash
-   git clone https://git.web-seo-consulting.eu/Komplett-Projekte/SuluProjekt_Schaufenster.git SuluProjekt_<Verein>
+   git clone https://git.web-seo-consulting.eu/Komplett-Projekte/SuluProjekt_ClickLocal.git SuluProjekt_<Verein>
    cd SuluProjekt_<Verein>
-   git remote rename origin schaufenster
+   git remote rename origin clicklocal
    git remote add origin https://git.web-seo-consulting.eu/Komplett-Projekte/SuluProjekt_<Verein>.git
-   git config remote.schaufenster.tagOpt --no-tags
+   git config remote.clicklocal.tagOpt --no-tags
    git tag -d $(git tag)
    ```
 
@@ -38,10 +38,10 @@ Was ein Verein ändern können soll, gehört in den Admin oder in die `.env.loca
 
 ## Updates
 
-- **Bundle:** `composer update wsc/sulu-schaufenster-bundle` im Verein-Projekt, dann Migrationen und Deployment.
-- **Projekt (Sulu, Symfony, Blöcke, CI, Doku):** `git fetch schaufenster && git merge schaufenster/main` auf einem eigenen Branch, wie in `docs/vorlage-updates.md` beschrieben. Das Schaufenster-Projekt holt seinerseits die Vorlage per `git merge vorlage/main`.
+- **Bundle:** `composer update wsc/sulu-clicklocal-bundle` im Verein-Projekt, dann Migrationen und Deployment.
+- **Projekt (Sulu, Symfony, Blöcke, CI, Doku):** `git fetch clicklocal && git merge clicklocal/main` auf einem eigenen Branch, wie in `docs/vorlage-updates.md` beschrieben. Das ClickLocal-Projekt holt seinerseits die Vorlage per `git merge vorlage/main`.
 
 ## Offen
 
-- Eigenes Repo je Verein (Vorschlag oben) oder ein Branch je Verein im Schaufenster-Repo? Ein Branch je Verein mischt Vereinsdaten in dieses Repo und macht Merges unübersichtlich, deshalb der Vorschlag mit eigenem Repo.
-- Ist Küps selbst das erste „Verein-Projekt“ (Ableitung von diesem Repo) oder läuft Küps direkt aus `SuluProjekt_Schaufenster`?
+- Eigenes Repo je Verein (Vorschlag oben) oder ein Branch je Verein im ClickLocal-Repo? Ein Branch je Verein mischt Vereinsdaten in dieses Repo und macht Merges unübersichtlich, deshalb der Vorschlag mit eigenem Repo.
+- Ist Küps selbst das erste „Verein-Projekt“ (Ableitung von diesem Repo) oder läuft Küps direkt aus `SuluProjekt_ClickLocal`?

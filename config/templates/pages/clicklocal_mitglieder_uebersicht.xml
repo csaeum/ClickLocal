@@ -1,6 +1,6 @@
 <?xml version="1.0" ?>
 <!--
-    This file is part of SuluProjekt_Schaufenster.
+    This file is part of SuluProjekt_ClickLocal.
 
     (c) Christian Säum <Christian.Saeum@Web-SEO-Consulting.eu> - Web-SEO-Consulting.eu
 
@@ -16,8 +16,8 @@
           xmlns:xi="http://www.w3.org/2001/XInclude"
           xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/template-1.0.xsd">
 
-    <key>schaufenster_mitglieder_uebersicht</key>
-    <view>pages/schaufenster_mitglieder_uebersicht</view>
+    <key>clicklocal_mitglieder_uebersicht</key>
+    <view>pages/clicklocal_mitglieder_uebersicht</view>
     <controller>Sulu\Content\UserInterface\Controller\Website\ContentController::indexAction</controller>
     <cacheLifetime>600</cacheLifetime>
 

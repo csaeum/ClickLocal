@@ -545,8 +545,8 @@
     "wsc/sulu-orestbida-cookie-consent-bundle": {
         "version": "v2026-11-2"
     },
-    "wsc/sulu-schaufenster-bundle": {
-        "version": "dev-local/ddev-schaufenster"
+    "wsc/sulu-clicklocal-bundle": {
+        "version": "v2026-12-11"
     },
     "wsc/sulu-walkeros-bundle": {
         "version": "v2026-11-7"

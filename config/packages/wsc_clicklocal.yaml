@@ -1,0 +1,8 @@
+# ClickLocal bundle: Werte je Installation kommen aus der Umgebung (.env.local), nicht aus dem Code
+parameters:
+    wsc_sulu_clicklocal.members_parent_page_uuid: '%env(WSC_CLICKLOCAL_MEMBERS_PARENT_PAGE)%'
+    wsc_sulu_clicklocal.mail_sender: '%env(WSC_CLICKLOCAL_MAIL_SENDER)%'
+    wsc_sulu_clicklocal.notify_address: '%env(WSC_CLICKLOCAL_NOTIFY_ADDRESS)%'
+    wsc_sulu_clicklocal.terms_url: '%env(WSC_CLICKLOCAL_TERMS_URL)%'
+    # The contact form of each member gets the Altcha field (bundle wsc/sulu-form-altcha-bundle)
+    wsc_sulu_clicklocal.form_captcha: true

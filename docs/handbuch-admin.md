@@ -6,7 +6,7 @@ das Handbuch für Mitglieder in `docs/handbuch-mitglieder.md`.
 
 > Stand: 2026-12-19. Bilder zu den einzelnen Schritten folgen (Issue #30).
 > Genauere technische Beschreibungen der Funktionen: `docs/einrichtung-projekt.md` im Bundle
-> (`Sulu-Bundles/wsc_sulubundle_schaufenster`).
+> (`Sulu-Bundles/wsc_sulubundle_clicklocal`).
 
 ## 1. Einmalig einrichten
 
@@ -15,8 +15,8 @@ Auf jeder neuen Installation (auch auf einer Stage) sind diese Schritte nötig. 
 1. **Elternseite „Mitglieder“ anlegen** (Webspaces → Website), Vorlage **Mitglieder-Übersicht**, und **veröffentlichen**
    (nicht nur als Entwurf speichern). Die UUID steht in der Adresszeile (`…/pages/de/<uuid>`).
 2. **Umgebungsvariablen** in der `.env.local` des Servers setzen (Cache danach leeren):
-   - `WSC_SCHAUFENSTER_MEMBERS_PARENT_PAGE="<uuid>"`
-   - `WSC_SCHAUFENSTER_MAIL_SENDER="<absender>"`: das Sende-Postfach, dasselbe wie `SULU_ADMIN_EMAIL`. Es muss
+   - `WSC_CLICKLOCAL_MEMBERS_PARENT_PAGE="<uuid>"`
+   - `WSC_CLICKLOCAL_MAIL_SENDER="<absender>"`: das Sende-Postfach, dasselbe wie `SULU_ADMIN_EMAIL`. Es muss
      beim Hoster als Absender erlaubt sein, SPF und DKIM müssen zur Domain passen.
    - `TRUSTED_HOSTS`: erlaubte Hostnamen als Regex, z. B. `'^(www\.)?domain\.de$'`. Ohne diesen Wert funktioniert
      „Passwort vergessen“ nicht (Fehler 501), mit einem falschen Wert antwortet jede Seite mit 400.
@@ -29,7 +29,7 @@ Auf jeder neuen Installation (auch auf einer Stage) sind diese Schritte nötig. 
 ## 2. Rechte der Admin-Rolle
 
 Neue Rechte vergibt Sulu nicht von selbst. Unter **Einstellungen → Benutzerrollen** die Admin-Rolle öffnen und im Block
-**Schaufenster** setzen, dann speichern und neu laden:
+**ClickLocal** setzen, dann speichern und neu laden:
 
 | Recht | Menüpunkt |
 |---|---|
@@ -80,12 +80,12 @@ Zum Start mit vielen Mitgliedern. Beide Befehle zeigen ohne `--apply` nur einen 
 
 ```bash
 # 1. Bericht (ändert nichts)
-php84 bin/adminconsole schaufenster:mitglieder:import mitglieder.csv
+php84 bin/adminconsole clicklocal:mitglieder:import mitglieder.csv
 # 2. Anlegen, Einladungen zurückhalten
-php84 bin/adminconsole schaufenster:mitglieder:import mitglieder.csv --apply --no-mail
+php84 bin/adminconsole clicklocal:mitglieder:import mitglieder.csv --apply --no-mail
 # 3. Später alle Einladungen gemeinsam senden (erst Liste, dann mit --apply)
-php84 bin/adminconsole schaufenster:mitglieder:einladungen-senden
-php84 bin/adminconsole schaufenster:mitglieder:einladungen-senden --apply
+php84 bin/adminconsole clicklocal:mitglieder:einladungen-senden
+php84 bin/adminconsole clicklocal:mitglieder:einladungen-senden --apply
 ```
 
 - Geprüft werden Pflichtfelder, gültige E-Mail, Doppelte (in der Datei und in der Datenbank) und unbekannte Branchen.
@@ -104,7 +104,7 @@ online: Prüfe den Entwurf und veröffentliche ihn.
 **Löschen:** Mitglied öffnen oder in der Liste markieren, „Löschen“. Das Bestätigungsfenster listet auf, was
 mitgelöscht wird (Seite, Benutzer, Rolle, Medien-Ordner mit Anzahl der Dateien, Organisation, Kontaktpersonen,
 Kontaktformular mit Einträgen, Slides und Protokoll). **Das kann nicht rückgängig gemacht werden.**
-Auf der Konsole: `bin/adminconsole schaufenster:mitglied:loeschen <ID>` zeigt nur die Liste, mit `--apply` wird gelöscht.
+Auf der Konsole: `bin/adminconsole clicklocal:mitglied:loeschen <ID>` zeigt nur die Liste, mit `--apply` wird gelöscht.
 
 **Backups:** Gelöschte Daten stehen weiter in älteren Sicherungen. Die Aufbewahrungsfrist der Sicherungen muss
 festgelegt und in der Datenschutzerklärung genannt werden (Issue #46). Wird eine Sicherung zurückgespielt, müssen
@@ -207,7 +207,7 @@ im Postfach des Mitglieds). Sie gilt für alle Mitglieder gleich und löscht nur
   der Besucher bekommt keine Kopie. Die Antwort geht per „Antworten“ an den Besucher.
 - **Spam-Schutz** (ohne Google, ohne Cookies): Honeypot, Mindestzeit und das Altcha-Kästchen „Ich bin kein Roboter“.
   Neue Mitglieder-Formulare bekommen das Altcha-Feld automatisch. Für Formulare, die vor dem Altcha-Release angelegt
-  wurden, gibt es den Befehl `php84 bin/websiteconsole schaufenster:formulare:captcha-ergaenzen --apply`
+  wurden, gibt es den Befehl `php84 bin/websiteconsole clicklocal:formulare:captcha-ergaenzen --apply`
   (ohne `--apply` nur eine Zählung, er ist beliebig oft wiederholbar).
 - Alle Einträge stehen unter **Formulare** im Admin. Das Mitglied sieht nur die eigenen.
 - **Mail-Texte** (Einladung, Ergebnis Slide und Seite, Ablauf, Prüfung nötig, Monitor-Ausfall) stehen in Twig-Dateien im
@@ -222,7 +222,7 @@ Der KAS kann nur URLs aufrufen. Zwei Cronjobs genügen, beide mit demselben `CRO
 | Adresse | Takt | Aufgabe |
 |---|---|---|
 | `https://<domain>/cron/task-run/<CRON_TOKEN>` | jede Minute | Aufgaben des Sulu-Automation-Bundles |
-| `https://<domain>/cron/schaufenster/<CRON_TOKEN>` | alle 15 Minuten | Hinweis „Slide abgelaufen“, Sammel-Mail „Zu prüfen“, Mail bei Monitor-Ausfall, Löschen alter Formular-Einträge (nur mit Löschfrist) |
+| `https://<domain>/cron/clicklocal/<CRON_TOKEN>` | alle 15 Minuten | Hinweis „Slide abgelaufen“, Sammel-Mail „Zu prüfen“, Mail bei Monitor-Ausfall, Löschen alter Formular-Einträge (nur mit Löschfrist) |
 
 Die Antwort ist `OK` (200) oder `ERROR` (500), bei falschem oder fehlendem Token 404. Ein Fehler in einem Job stoppt die
 anderen nicht, die Einzelheiten stehen im Log (`Cron job … failed`). Alle Jobs melden nur einmal oder drosseln sich selbst,
@@ -232,7 +232,7 @@ ein häufigerer Aufruf schadet nicht. Ohne den Cron kommen nur die ersten Mails,
 
 | Problem | Ursache und Lösung |
 |---|---|
-| „Die Einrichtung ist unvollständig“ beim Anlegen | `WSC_SCHAUFENSTER_MEMBERS_PARENT_PAGE` oder `WSC_SCHAUFENSTER_MAIL_SENDER` fehlt. Elternseite muss **veröffentlicht** sein. |
+| „Die Einrichtung ist unvollständig“ beim Anlegen | `WSC_CLICKLOCAL_MEMBERS_PARENT_PAGE` oder `WSC_CLICKLOCAL_MAIL_SENDER` fehlt. Elternseite muss **veröffentlicht** sein. |
 | Menüpunkt „Mitglieder“ oder „ClickLocal“ fehlt | Rechte der Admin-Rolle ergänzen (Abschnitt 2). |
 | „Keine Berechtigung“ bei „Meine …“ | Admin ohne Mitglied, kein Fehler. |
 | Neue Spalte zeigt Übersetzungsschlüssel | Nach dem Einspielen `bin/console cache:clear` **und** `bin/adminconsole cache:clear` ausführen. |
