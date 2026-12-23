@@ -162,3 +162,13 @@ Webspace, Theme, Domains, `Projekt.md`, `STATUS.md` und eigene Dateien, alles Ge
 - DDEV-Projektname: `sulu-clicklocal`, Datenbank MariaDB 10.6 (wie All-Inkl).
 - Hosting-Ziel: Shared Hosting (All-Inkl), Ablauf in `docs/deployment.md`. Docker aus der Vorlage bleibt ungenutzt.
 - Das eigene Bundle `wsc/sulu-clicklocal-bundle` (Repo `Sulu-Bundles/wsc_sulubundle_clicklocal`) wird per Composer eingebunden, sobald es Inhalt hat. Es ist dann ein projektspezifisches Paket (siehe Konflikt-Hinweis in `docs/vorlage-updates.md`).
+
+## 10. Dokumentation und Projektstand
+
+Abweichung von den globalen Regeln (`base.md`, `git.md`): Das **Wiki** (http://doku.clicklocal.de, MCP-Server `dokuclicklocal`) ist die einzige Quelle für Dokumentation und Projektstand.
+
+- **Im Wiki:** Handbücher (`mitglieder/`, `admin/`), Betrieb (`betrieb/`), Rechtliches (`rechtliches/`) und der Projektstand unter `intern/status`. Der Bereich `intern/` ist nicht öffentlich und wird bei Änderungen an den Seitenregeln neu gegen einen Gast-Abruf geprüft.
+- **Im Repo bleibt nur technische Doku:** `docs/` (Installation, Deployment, Docker, Vorlage-Updates, Seiten-Templates, Snippets), `README.md`, `SECURITY.md`, `Projekt.md`, `AGENTS.md`. Dokumentation, die im Wiki steht, wird nicht zusätzlich im Repo abgelegt.
+- **Sitzungsbeginn:** `intern/status` im Wiki lesen (ersetzt `STATUS.md`, die nur noch auf das Wiki verweist).
+- **Sitzungsende:** `intern/status` aktualisieren (nur der aktuelle Moment, Regeln wie in `base.md` zu `STATUS.md`).
+- **Schreiben im Wiki:** erst suchen, bestehende Seite ändern statt neue anlegen, Begründung angeben, Seitenversion mitgeben. Seiten löschen nur auf Zuruf. Keine Passwörter, Tokens oder Kundendaten, auch nicht im internen Bereich.
