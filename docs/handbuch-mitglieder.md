@@ -90,8 +90,22 @@ Mehr Blöcke gibt es für Mitglieder bewusst nicht. So bleibt das Design stabil.
 ### Bilder
 
 Alle Bilder wählst du aus deinen **eigenen Medien**. Bilder anderer Mitglieder siehst du nicht. Lade Bilder in
-guter Qualität hoch, die Seite erzeugt die kleineren Fassungen für Handy und Computer selbst. Pflege bei jedem Bild
-einen **Alternativtext** (Beschreibung des Bildes), das hilft sehbehinderten Besuchern.
+guter Qualität hoch, die Seite erzeugt die kleineren Fassungen für Handy und Computer selbst.
+
+**Bilder beschreiben (Alternativtext):** Sehbehinderte Besucher lassen sich Bilder vorlesen. Dafür braucht jedes
+Bild eine kurze Beschreibung.
+
+1. Öffne in **Meine Seite** das Bildfeld (zum Beispiel das Titelbild) und im Auswahlfenster deinen Ordner. Beim
+   Hochladen oder beim Bearbeiten des Bildes öffnen sich die Angaben zum Bild.
+2. Trage im Feld **Beschreibung** ein, was auf dem Bild zu sehen ist, zum Beispiel „Schaufenster mit Frühlingsdeko und
+   Blumenstrauß“. Speichere.
+3. Die Beschreibung wird auf allen Seiten verwendet, auf denen das Bild vorkommt, zuerst beim **Titelbild** deiner Seite.
+
+So gelingt eine gute Beschreibung:
+
+- Ein kurzer Satz, ohne „Bild von“ oder „Foto:“ am Anfang.
+- Nenne, was wichtig ist, nicht jedes Detail. Steht Text im Bild (Logo, Aktion), schreibe diesen Text hin.
+- Keine Dateinamen wie „IMG_1234“. Ohne Beschreibung gilt ein Titelbild als reine Dekoration und wird nicht vorgelesen.
 
 ### Speichern und Veröffentlichen
 
