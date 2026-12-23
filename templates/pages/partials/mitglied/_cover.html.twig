@@ -7,14 +7,16 @@
  # that is bundled with this source code in the file LICENSE.
  #}
 {# Cover image of the member (field "image"). Without an image a soft tint of the primary colour stands in.
-   cover_classes: size and shape of the box (height, rounded corners) #}
+   cover_classes: size and shape of the box (height, rounded corners)
+   Alt text: the description of the media item (maintained in the media overlay). Without one the image counts as
+   decorative (empty alt), never the file name that the theme would use as media title. #}
 <div class="relative overflow-hidden {{ cover_classes|default('h-56 md:h-80') }}"
      style="background-color: color-mix(in srgb, var(--color-primary) 12%, white);">
     {% if image %}
         {{ include('@ItechWorldSuluTailwindTheme/blocks/common/_image.html.twig', {
             media: image,
             format: 'iw_theme_16_9',
-            alt: '',
+            alt: image.description|default(''),
             sizes: '100vw',
             cover: true,
             pictureClasses: 'absolute inset-0 block h-full w-full',
