@@ -4,5 +4,9 @@ parameters:
     wsc_sulu_clicklocal.mail_sender: '%env(WSC_CLICKLOCAL_MAIL_SENDER)%'
     wsc_sulu_clicklocal.notify_address: '%env(WSC_CLICKLOCAL_NOTIFY_ADDRESS)%'
     wsc_sulu_clicklocal.terms_url: '%env(WSC_CLICKLOCAL_TERMS_URL)%'
+    # Link of the consent checkbox of the contact form to the privacy policy (full URL, empty = no link)
+    wsc_sulu_clicklocal.privacy_url: '%env(WSC_CLICKLOCAL_PRIVACY_URL)%'
+    # Default of the variable, so installations need no entry in .env
+    env(WSC_CLICKLOCAL_PRIVACY_URL): ''
     # The contact form of each member gets the Altcha field (bundle wsc/sulu-form-altcha-bundle)
     wsc_sulu_clicklocal.form_captcha: true
