@@ -135,3 +135,11 @@ Das Kontaktformular des Mitglieds liegt in einem `<dialog>` (`partials/mitglied/
 ## Mitglieder-Übersicht
 
 Die Kacheln auf der Übersichtsseite zeigen das Logo des Mitglieds neben dem Namen (nicht das Titelbild). Ohne Logo steht der Anfangsbuchstabe des Namens in einem getönten Quadrat.
+
+## Alt-Text der Bilder (Issue #130)
+
+Das Theme gibt bei Inhaltsbildern den **Titel** des Mediums als Alt-Text aus. ClickLocal nimmt stattdessen die **Beschreibung**, die Mitglieder unter „Meine Medien“ pflegen. Ohne Beschreibung gilt der Titel (Sulu setzt dafür beim Hochladen den Dateinamen ein, deshalb sollten Mitglieder Beschreibungen eintragen).
+
+- Der Baustein `blocks/common/_image.html.twig` des Themes ist die einzige Stelle, die Inhaltsbilder ausgibt (Galerie, Text mit Bild, Karten und weitere Blöcke). Das Projekt überschreibt ihn in `templates/bundles/ItechWorldSuluTailwindThemeBundle/blocks/common/_image.html.twig`. Es ist eine Kopie der Theme-Datei mit **einer geänderten Zeile** (`alt="…"`) und einem angepassten Kommentar. Nach Theme-Updates mit `vendor/itech-world/sulu-tailwind-theme-bundle/templates/blocks/common/_image.html.twig` vergleichen. Die Datei ist vom Twig-Lint ausgenommen (`.twig-cs-fixer.dist.php`).
+- Beschreibungen nur aus Leerzeichen zählen als leer. Ein Wert, den ein Block selbst übergibt (`alt:`), hat weiter Vorrang: Hintergrundbilder sind bewusst `alt=""`, das Titelbild der Mitglieder-Seite kommt aus `templates/pages/partials/mitglied/_cover.html.twig`.
+- Nicht erfasst sind Blöcke, die den Alt-Text selbst aus dem Titel bilden (Artikel-Karten, Artikel-Hero, Seiten-Hero `_page_hero`). Sie betreffen die Mitglieder-Seiten nicht.
