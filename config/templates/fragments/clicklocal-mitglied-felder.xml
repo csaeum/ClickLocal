@@ -65,10 +65,12 @@
                         <title lang="en">Tagline</title>
                     </meta>
                 </property>
-                <property name="logo" type="single_media_selection" colspan="6">
+                <property name="logo" type="single_media_selection" colspan="6" disabledCondition="_member">
                     <meta>
                         <title lang="de">Logo</title>
                         <title lang="en">Logo</title>
+                        <info_text lang="de">Wird unter „Meine Organisation“ gepflegt.</info_text>
+                        <info_text lang="en">Maintained under “My organisation”.</info_text>
                     </meta>
                     <params>
                         <param name="types" value="image"/>
@@ -106,34 +108,44 @@
                     </meta>
                 </property>
 
-                <property name="street" type="text_line" colspan="12">
+                <property name="street" type="text_line" colspan="12" disabledCondition="_member">
                     <meta>
                         <title lang="de">Straße und Hausnummer</title>
                         <title lang="en">Street</title>
+                        <info_text lang="de">Wird unter „Meine Organisation“ gepflegt.</info_text>
+                        <info_text lang="en">Maintained under “My organisation”.</info_text>
                     </meta>
                 </property>
-                <property name="postal_code" type="text_line" colspan="4">
+                <property name="postal_code" type="text_line" colspan="4" disabledCondition="_member">
                     <meta>
                         <title lang="de">PLZ</title>
                         <title lang="en">Postal code</title>
+                        <info_text lang="de">Wird unter „Meine Organisation“ gepflegt.</info_text>
+                        <info_text lang="en">Maintained under “My organisation”.</info_text>
                     </meta>
                 </property>
-                <property name="city" type="text_line" colspan="8">
+                <property name="city" type="text_line" colspan="8" disabledCondition="_member">
                     <meta>
                         <title lang="de">Ort</title>
                         <title lang="en">City</title>
+                        <info_text lang="de">Wird unter „Meine Organisation“ gepflegt.</info_text>
+                        <info_text lang="en">Maintained under “My organisation”.</info_text>
                     </meta>
                 </property>
-                <property name="phone" type="text_line" colspan="6">
+                <property name="phone" type="text_line" colspan="6" disabledCondition="_member">
                     <meta>
                         <title lang="de">Telefon</title>
                         <title lang="en">Phone</title>
+                        <info_text lang="de">Wird unter „Meine Organisation“ gepflegt.</info_text>
+                        <info_text lang="en">Maintained under “My organisation”.</info_text>
                     </meta>
                 </property>
-                <property name="website" type="text_line" colspan="6">
+                <property name="website" type="text_line" colspan="6" disabledCondition="_member">
                     <meta>
                         <title lang="de">Webseite (mit https://)</title>
                         <title lang="en">Website (with https://)</title>
+                        <info_text lang="de">Wird unter „Meine Organisation“ gepflegt.</info_text>
+                        <info_text lang="en">Maintained under “My organisation”.</info_text>
                     </meta>
                 </property>
             </properties>
