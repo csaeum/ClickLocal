@@ -10,3 +10,27 @@
     outline: 2px solid var(--color-primary, currentColor);
     outline-offset: 3px;
 }
+
+/* Skip link (WCAG 2.4.1, issue #44): out of sight until the keyboard focus reaches it. The theme bundle ships the markup but no style. */
+.iw-skip-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    padding: 0.75rem 1rem;
+    background: #fff;
+    color: #111;
+    font-weight: 600;
+    transform: translateY(-120%);
+}
+
+.iw-skip-link:focus {
+    transform: translateY(0);
+    outline: 2px solid var(--color-primary, currentColor);
+    outline-offset: 2px;
+}
+
+/* The target of the skip link gets the focus by script, a frame around the whole page content would only disturb */
+#main-content:focus {
+    outline: none;
+}
