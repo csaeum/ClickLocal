@@ -27,7 +27,7 @@
     {% endif %}
     {% if 'website' in wanted and website_ok %}
         {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- false positive: website_ok allows only values starting with http:// or https://, so a javascript: URI never reaches the href #}
-        <a class="iw-button iw-button--secondary inline-flex! items-center gap-2 whitespace-nowrap px-5 py-2.5 font-semibold" href="{{ website }}" rel="noopener noreferrer" target="_blank">
+        <a class="iw-button iw-button--secondary inline-flex! items-center gap-2 whitespace-nowrap px-5 py-2.5 font-semibold" href="{{ website_link }}" rel="noopener noreferrer" target="_blank">
             {{ include('pages/partials/mitglied/_icon.html.twig', {name: 'globe', size: 'h-4 w-4'}, with_context: false) }} Website
         </a>
     {% endif %}

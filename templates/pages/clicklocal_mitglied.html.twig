@@ -67,6 +67,8 @@
     {% set website = content.website|default('') %}
     {# Only http(s) links are output, everything else a member types is dropped #}
     {% set website_ok = website starts with 'https://' or website starts with 'http://' %}
+    {# The link to the website of the member carries the utm parameters (issue #138); the shown text stays the plain address #}
+    {% set website_link = website_ok ? wsc_clicklocal_outbound(website) : '' %}
     {# Phone link: digits and a leading plus only #}
     {% set phone = content.phone|default('') %}
     {% set phone_href = phone is not empty ? 'tel:' ~ phone|replace({' ': '', '/': '', '-': '', '(': '', ')': ''}) : '' %}
