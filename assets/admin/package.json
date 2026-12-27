@@ -30,6 +30,7 @@
         "sulu-website-bundle": "file:../../vendor/sulu/sulu/src/Sulu/Bundle/WebsiteBundle/Resources/js",
         "sulu-itech-world-sulu-tailwind-theme-bundle": "file:../../vendor/itech-world/sulu-tailwind-theme-bundle/public/js",
         "sulu-wsc-orestbida-cookie-consent-bundle": "file:../../vendor/wsc/sulu-orestbida-cookie-consent-bundle/src/Resources/js",
+        "sulu-wsc-clicklocal-bundle": "file:../../vendor/wsc/sulu-clicklocal-bundle/src/Resources/js",
         "sulu-wsc-walkeros-bundle": "file:../../vendor/wsc/sulu-walkeros-bundle/src/Resources/js"
     },
     "devDependencies": {
