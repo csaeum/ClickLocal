@@ -2,3 +2,4 @@
 import 'sulu-itech-world-sulu-tailwind-theme-bundle';
 import 'sulu-wsc-orestbida-cookie-consent-bundle';
 import 'sulu-wsc-walkeros-bundle';
+import 'sulu-wsc-clicklocal-bundle';
