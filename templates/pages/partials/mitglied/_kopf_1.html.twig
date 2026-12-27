@@ -33,7 +33,7 @@
                 {{ include('pages/partials/mitglied/_info_item.html.twig', {icon: 'phone', label: 'Telefon', lines: [phone], href: phone_href}, with_context: false) }}
             {% endif %}
             {% if website_ok %}
-                {{ include('pages/partials/mitglied/_info_item.html.twig', {icon: 'globe', label: 'Website', lines: [website|replace({'https://': '', 'http://': ''})|trim('/')], href: website}, with_context: false) }}
+                {{ include('pages/partials/mitglied/_info_item.html.twig', {icon: 'globe', label: 'Website', lines: [website|replace({'https://': '', 'http://': ''})|trim('/')], href: website_link}, with_context: false) }}
             {% endif %}
         </div>
     </div>

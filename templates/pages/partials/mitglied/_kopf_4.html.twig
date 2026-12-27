@@ -34,7 +34,7 @@
             {% endif %}
             {% if website_ok %}
                 {# nosemgrep: generic.html-templates.security.var-in-href.var-in-href -- false positive: website_ok allows only values starting with http:// or https:// #}
-                <li><a class="{{ chip }}" href="{{ website }}" rel="noopener noreferrer" target="_blank"><span style="color: var(--color-primary);">{{ include('pages/partials/mitglied/_icon.html.twig', {name: 'globe', size: 'h-4 w-4'}, with_context: false) }}</span>Website</a></li>
+                <li><a class="{{ chip }}" href="{{ website_link }}" rel="noopener noreferrer" target="_blank"><span style="color: var(--color-primary);">{{ include('pages/partials/mitglied/_icon.html.twig', {name: 'globe', size: 'h-4 w-4'}, with_context: false) }}</span>Website</a></li>
             {% endif %}
         </ul>
         {% if has_hours %}

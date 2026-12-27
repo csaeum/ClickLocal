@@ -13,6 +13,8 @@
 {% set website = content.website|default('') %}
 {# Only http(s) links are output, everything else a member types is dropped #}
 {% set website_ok = website starts with 'https://' or website starts with 'http://' %}
+{# The link to the website of the member carries the utm parameters (issue #138); the shown text stays the plain address #}
+{% set website_link = website_ok ? wsc_clicklocal_outbound(website) : '' %}
 {# single_media_selection arrives as an already resolved media (url set) or as an id, like in the theme's own templates #}
 {% set logo = content.logo|default(null) %}
 {% if logo and not (logo is iterable and logo.url is defined) %}{% set logo = sulu_resolve_media(logo.id|default(logo), app.request.locale) %}{% endif %}
