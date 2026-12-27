@@ -65,12 +65,10 @@
                         <title lang="en">Tagline</title>
                     </meta>
                 </property>
-                <property name="logo" type="single_media_selection" colspan="6" disabledCondition="_member">
+                <property name="logo" type="single_media_selection" colspan="6" visibleCondition="!_member">
                     <meta>
                         <title lang="de">Logo</title>
                         <title lang="en">Logo</title>
-                        <info_text lang="de">Wird unter „Meine Organisation“ gepflegt.</info_text>
-                        <info_text lang="en">Maintained under “My organisation”.</info_text>
                     </meta>
                     <params>
                         <param name="types" value="image"/>
