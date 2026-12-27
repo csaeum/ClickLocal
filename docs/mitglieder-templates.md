@@ -21,6 +21,8 @@ Dateien:
 | Adresse und Kontakt | Standort auf der Karte (Sulus Standortwähler mit Koordinaten), Straße, PLZ, Ort, Telefon, Webseite |
 | Öffnungszeiten | Montag bis Sonntag (je eine Zeile), Hinweis |
 
+**Logo, Straße, PLZ, Ort, Telefon und Webseite kommen aus „Meine Organisation“** (Issue #134): Das Bundle überträgt sie beim Speichern der Organisation auf diese Seitenfelder (Hauptadresse, erste Telefonnummer, erste Webseite). Für Mitglieder sind die Felder im Seitenformular gesperrt (`disabledCondition="_member"`), serverseitig setzt der `MemberPageGuardListener` sie zurück. Admins dürfen sie ändern, bis die Organisation das nächste Mal gespeichert wird. Die Templates lesen weiter die Seitenfelder.
+
 Der Seitentitel ist der Name des Mitglieds. Die **Branche** ist kein eigenes Feld, sondern die Sulu-Kategorie im Reiter „Excerpt“ der Seite (siehe Mitglieder-Übersicht unten). Die E-Mail-Adresse steht bewusst nicht auf der Seite. Kontakt läuft über das Kontaktformular (Milestone 4).
 
 Die Ausgabe maskiert alle Felder (HTML wird als Text angezeigt). Die Webseite wird nur als Link ausgegeben, wenn sie mit `https://` oder `http://` beginnt. Bilder kommen über das Theme (AVIF, WebP und Original, mehrere Breiten).
