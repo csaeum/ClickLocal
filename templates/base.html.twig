@@ -131,6 +131,8 @@
 </head>
 {# nosemgrep: generic.html-templates.security.unquoted-attribute-var.unquoted-attribute-var - wsc_elb_globals() returns a finished, escaped data-elbglobals="…" attribute (or nothing), not a raw value #}
 <body class="relative text-[var(--color-text)]" {{ wsc_elb_globals({template: template|default(null), page: uuid|default(null)}) }}>
+    {# Skip link as first element of the body (WCAG 2.4.1, issue #44): the project base replaces the one of the theme bundle, so it is included here again. Its target is the <main> below. #}
+    {{ include('@ItechWorldSuluTailwindTheme/components/_skip_link.html.twig') }}
     {# Site-wide background image (Sulu snippet, area "site_settings") - shows behind every page, fixed while scrolling #}
     {# site_logo/site_background_image are set outside the block: {% set %} inside a Twig block is not visible to sibling blocks (e.g. homepage's content block reads site_logo) #}
     {% set site_settings = sulu_snippet_load_by_area('site_settings') %}
@@ -206,7 +208,7 @@
     </form>
     #}
 
-    <main>
+    <main id="main-content" tabindex="-1">
         {% block content %}{% endblock %}
     </main>
 
