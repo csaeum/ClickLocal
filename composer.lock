@@ -14235,16 +14235,16 @@
         },
         {
             "name": "wsc/sulu-clicklocal-bundle",
-            "version": "v2026-12-18",
+            "version": "v2026-12-19",
             "source": {
                 "type": "git",
                 "url": "https://github.com/csaeum/wsc_sulubundle_clicklocal.git",
-                "reference": "67518b10723675b337af65163561c02e06e18a1c"
+                "reference": "f428bc73ee6dc4aacf3782ffacf2211e1d897771"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/csaeum/wsc_sulubundle_clicklocal/zipball/67518b10723675b337af65163561c02e06e18a1c",
-                "reference": "67518b10723675b337af65163561c02e06e18a1c",
+                "url": "https://api.github.com/repos/csaeum/wsc_sulubundle_clicklocal/zipball/f428bc73ee6dc4aacf3782ffacf2211e1d897771",
+                "reference": "f428bc73ee6dc4aacf3782ffacf2211e1d897771",
                 "shasum": ""
             },
             "require": {
@@ -14301,7 +14301,7 @@
                 "sulu",
                 "sulu-bundle"
             ],
-            "time": "2026-12-27T09:17:12+00:00"
+            "time": "2026-12-27T10:28:00+00:00"
         },
         {
             "name": "wsc/sulu-form-altcha-bundle",
