@@ -4,3 +4,9 @@
 @source "../../vendor/itech-world/sulu-tailwind-theme-bundle/templates";
 @source "../../vendor/wsc/sulubundle-tailwindthemeextrablocks/templates";
 @source "../../templates";
+
+/* Keyboard focus (WCAG 2.4.7, issue #44): the logo link in the header had no visible frame */
+.iw-menu__text:focus-visible {
+    outline: 2px solid var(--color-primary, currentColor);
+    outline-offset: 3px;
+}
